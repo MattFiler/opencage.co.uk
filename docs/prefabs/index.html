@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Prefabs</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE's prefab library: ready-made gameplay script built from the game's own patterns - an enemy spawner with loot and out-of-view respawns, an ally that doesn't fail the level, a hunter, a kill counter with an objective, a kill volume, spawn points and a safe despawn.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Prefabs" />
+	<meta name="twitter:description" content="OpenCAGE's prefab library: ready-made gameplay script built from the game's own patterns - an enemy spawner with loot and out-of-view respawns, an ally that doesn't fail the level, a hunter, a kill counter with an objective, a kill volume, spawn points and a safe despawn." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#inserting"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Inserting a Prefab</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#character">Character and Box Size</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#pins">Pins and Linking</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#library"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Prefabs</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#enemy-spawner">Enemy Spawner</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#ally">Ally</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#hunter">Hunter</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#safe-despawn">Safe Despawn</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#spawn-point">Out-of-View Spawn Point</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#kill-counter">Kill Counter + Objective</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#kill-volume">Kill Volume</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#example"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Putting Them Together</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#your-own"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Your Own Prefabs</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Prefabs</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A <b>prefab</b> is a ready-made piece of gameplay script you drop into your level: an enemy that respawns with loot, an ally that fights beside the player, a kill counter with an objective, a kill volume. Each one is built from the patterns the game's own levels use, with clearly named pins, and each one gets round an engine trap that otherwise only shows up as a crash or a silent failure in game - an ally that fails the level the first time an enemy shoots it, an NPC that crashes the game when it is despawned behind cover, an enemy that respawns right in front of the player.</p>
+		<p>Prefabs are <a href="/docs/composite-porting/">composite packages</a> (<code>.ocp</code> files) in the <code>Prefabs</code> folder beside OpenCAGE. Inserting one brings its composite into your level (if the level doesn't have it yet) and places an instance of it, which you link up and configure like any other composite instance. After that it's an ordinary composite in your level: open it to see how it works, or change it.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="inserting">
+    <header class="docs-header">
+<h1 class="docs-heading">Inserting a Prefab</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Open the composite you want the prefab in (usually your level's root), then choose <b>Create Entity → Insert Prefab...</b> - from the script editor's Create Entity button, or by right-clicking the flowgraph (the prefab's node then lands where you clicked).</p>
+		<p>The window lists the prefabs by category. Select one to read what it does, its pins and the trap it avoids. Give the instance a name if you like, then press <b>Insert</b> (or double-click the prefab).</p>
+		<p><img src="img/insert-prefab-window.png" alt="The Insert Prefab window: the prefabs by category on the left; on the right the Ally's description, pins and trap, its name, its Character, and a line saying its NPC will be brought in from PRODUCTION/TECH_HUB first." style="max-width:100%;width:760px"></p>
+		<p>The instance is placed at the origin of the composite: move it with the <a href="/docs/level-viewer/">Viewport</a>'s gizmo, or set its <b>position</b> in the inspector. Placing it is one step on the undo history (<i>Insert Prefab: ...</i>). Bringing the prefab's composite into the level the first time is an import, like any composite import, so it can't be undone - the level only keeps it when you save. A <a href="/docs/save-and-build/">Save and Build</a> makes it playable.</p>
+	</section>
+
+	<section class="docs-section" id="character">
+		<h2 class="section-heading">Character and Box Size</h2>
+		<p>The <b>Enemy Spawner</b> and the <b>Ally</b> each place an NPC. By default that is one of the game's own NPCs (a security guard with a pistol, and a civilian with a pistol). Pick another from <b>Character</b> - any NPC archetype your level has, an android say - and OpenCAGE makes a copy of the prefab for it (<code>Prefabs\EnemySpawner_Android_NPC</code>), once, and uses that copy for every placement of that character.</p>
+		<p>The game's characters are not part of the prefab packages: they are the game's own files. If your level doesn't have the prefab's NPC yet (a new level made with <a href="/docs/create-level/">Create Level</a>, say), Insert Prefab offers to bring it in from a level of your install that has it, exactly as <b>Import Composites → From Level</b> would:</p>
+		<ul>
+			<li><b>Enemy Spawner</b>: <code>Archetypes\NPCs\Human\Security\Grunt_NPC_Pistol</code> from <code>PRODUCTION/SCI_HUB</code> (or SCI_ANDROIDLAB, or TECH_COMMS, if SCI_HUB isn't installed).</li>
+			<li><b>Ally</b>: <code>Archetypes\NPCs\Human\Civilian\Worker_NPC_Pistol</code> from <code>PRODUCTION/TECH_HUB</code> (or SCI_ANDROIDLAB, HAB_AIRPORT or SCI_HUB).</li>
+		</ul>
+		<p>That brings the NPC with everything it uses (its weapon, its effects, the parts its look is made from). It loads the other level, so it takes a little while, and <b>like any import it can't be undone</b>: if you change your mind, close the level without saving. The window says before you insert when this will happen.</p>
+		<p>The <b>Kill Volume</b> lets you set its box size for this placement. It is stored the way the game's own levels store a per-placement change: an alias in your composite overriding the box inside this one instance, so every kill volume can have its own size.</p>
+	</section>
+
+	<section class="docs-section" id="pins">
+		<h2 class="section-heading">Pins and Linking</h2>
+		<p>Prefabs talk to the rest of your script through their pins, shown on the instance's node:</p>
+		<ul>
+			<li><b>Method pins</b> (in) - something your script calls, like <code>start</code>, <code>despawn</code> or <code>add_kill</code>.</li>
+			<li><b>Output pins</b> (out) - events the prefab fires, like <code>killed</code>, <code>finished_spawning</code> or <code>goal_reached</code>. Link them to whatever should happen next.</li>
+			<li><b>Input values</b> - settings you set on the instance in the inspector, like <code>respawn_delay</code> or <code>goal</code>. Each placement has its own.</li>
+			<li><b>Character pins</b> (<code>character</code>) - which NPC a prefab acts on. Link it to the NPC's <code>npc_reference</code>: an NPC archetype's, or an Enemy Spawner's or Ally's, which have the same pins as the game's own NPCs.</li>
+		</ul>
+		<p>Levels saved by an older OpenCAGE could lose composite pins in game (output pins that never fired, input values that read as zero). That's fixed: saving the level puts every composite's pins in the order the game searches them, and the <a href="/docs/level-check/">Level Check</a> warns about any that aren't.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="library">
+    <header class="docs-header">
+<h1 class="docs-heading">The Prefabs</h1>
+    </header>
+
+	<section class="docs-section" id="enemy-spawner" style="padding-top:0;">
+		<h2 class="section-heading">Enemy Spawner</h2>
+		<p>A hostile NPC that comes back. It spawns where it's placed when the level starts, carries loot (a medkit by default) that the player can take from its body, and some time after it dies it respawns at its placement - but, unless you turn <code>wait_out_of_view</code> off, only once that spot is out of the camera's view and at least <code>min_distance</code> from the player.</p>
+		<p><b>Pins</b>, named as the game's own NPCs name theirs: <code>npc_reference</code>, <code>spawn_npc</code>, <code>despawn_npc</code> (a safe despawn, see below), <code>finished_spawning</code>, <code>killed</code> (a couple of seconds after the death blow), <code>despawned</code>; and <code>dying</code> (the moment it dies - use it for sounds and effects), <code>respawn_on</code> / <code>respawn_off</code>. Settings: <code>spawn_on_reset</code>, <code>respawn_delay</code> (15 s), <code>wait_out_of_view</code>, <code>min_distance</code> (15 m), <code>loot_item</code> (<code>small_medikit</code>) and <code>loot_quantity</code> (1), <code>health_percent</code> (100).</p>
+		<p><b>The trap it avoids:</b> the game has room for 18 characters at once, the player included, and a dead body keeps its slot until it is despawned - the 19th character crashes the game. The spawner removes the body before the respawn rather than adding a second character beside it. Loot set only on the NPC is lost when it respawns unless its container is refreshed, which the spawner does on every spawn.</p>
+	</section>
+
+	<section class="docs-section" id="ally">
+		<h2 class="section-heading">Ally</h2>
+		<p>A friendly NPC that fights beside the player. It is more robust than an enemy (<code>health_percent</code> 200), aggressive, and whenever it gets more than <code>leash_distance</code> (25 m) from the player it runs back - gun raised at its target - until it is within <code>regroup_distance</code> (8 m). If it dies it respawns at its placement <code>respawn_delay</code> (10 s) later.</p>
+		<p><b>Pins:</b> the same NPC pins as the Enemy Spawner (<code>npc_reference</code>, <code>spawn_npc</code>, <code>despawn_npc</code>, <code>finished_spawning</code>, <code>killed</code>, <code>despawned</code>, <code>respawn_on</code> / <code>respawn_off</code>), and the settings above.</p>
+		<p><b>The trap it avoids:</b> the game ends the level with <i>"Your ally didn't make it"</i> the first time anyone but the player hurts an NPC that was the player's ally <i>when it finished spawning</i>. The Ally spawns neutral and becomes the player's ally half a second later, as the game's own allies do, so being shot by enemies never fails the level. Its own friendly-fire monitor keeps the player's stray shots from failing it too. The follow is a run to a marker attached to the player, because CMD_Follow doesn't reliably move an NPC.</p>
+	</section>
+
+	<section class="docs-section" id="hunter">
+		<h2 class="section-heading">Hunter</h2>
+		<p>Sends an NPC after the player and keeps it on them. Link <code>character</code> to the NPC and call <code>start</code>; <code>stop</code> lets it go back to its own AI. Link an Enemy Spawner's <code>finished_spawning</code> to <code>start</code> to hunt again after every respawn.</p>
+		<p><b>The trap it avoids:</b> forcing an NPC's combat target on its own leaves it <i>unaware</i> - it has a target but no idea where it is. The Hunter also makes it aggressive and gives it a sense of the player's position, every two seconds while the hunt lasts.</p>
+	</section>
+
+	<section class="docs-section" id="safe-despawn">
+		<h2 class="section-heading">Safe Despawn</h2>
+		<p>Removes an NPC without crashing the game. Link <code>character</code> to the NPC and call <code>despawn</code>; <code>despawned</code> fires once it's gone. (The Enemy Spawner's and Ally's own <code>despawn_npc</code> do the same.)</p>
+		<p><b>The trap it avoids:</b> despawning an NPC that is in the middle of moving into cover crashes the game. The prefab first holds the NPC with an idle command that overrides its AI - which ends what it was doing cleanly - and despawns it <code>hold_seconds</code> (0.8 s) later.</p>
+	</section>
+
+	<section class="docs-section" id="spawn-point">
+		<h2 class="section-heading">Out-of-View Spawn Point</h2>
+		<p>A place to put an NPC where the player can't see it appear. Link <code>character</code> to the NPC and call <code>try</code>: if the point is out of the camera's view and at least <code>min_distance</code> (12 m) from the player, the NPC is teleported onto it and <code>placed</code> fires; otherwise <code>busy</code> fires straight away. Put points on the navmesh, facing the way the NPC should stand.</p>
+		<p>Make a <b>spawn manager</b> by chaining points: link each point's <code>busy</code> to the next point's <code>try</code>, give them all the same <code>character</code>, and link an Enemy Spawner's <code>finished_spawning</code> to the first point's <code>try</code>. Each spawn then lands on the first point that is out of sight.</p>
+		<p><b>The trap it avoids:</b> the game runs script calls queued, so checking a flag that another call is about to set is no lock - two requests in one frame could both take the same point. Each point holds a lock (a LogicOnce) while it teleports. The view check follows whichever camera is in use, cut scene cameras included.</p>
+	</section>
+
+	<section class="docs-section" id="kill-counter">
+		<h2 class="section-heading">Kill Counter + Objective</h2>
+		<p>Counts kills toward a goal and tells the player. Link each enemy's <code>killed</code> to <code>add_kill</code>, and something to <code>start</code> (a trigger when the level begins). <code>start</code> shows a popup (<code>start_header</code>, <code>start_text</code>) and, with <code>show_objective</code> on, sets the primary objective to <code>objective_title</code>. At <code>goal</code> kills, <code>goal_reached</code> fires once and a second popup (<code>done_header</code>, <code>done_text</code>) shows. <code>kills</code> outputs the count; <code>reset</code> starts again.</p>
+		<p>The popups show the text as typed. The objective title is a key in the level's text database, not the text itself: add it with <a href="/docs/localisation-editor/">Level Text DBs / strings</a> first, or the objectives list shows the key.</p>
+		<p><b>The trap it avoids:</b> the count is compared in the same chain as the add, and the goal goes through a LogicOnce, so two kills landing in the same frame still fire the goal exactly once.</p>
+		<p><img src="img/kill-counter-inside.png" alt="The Kill Counter composite's flowgraph page: add_kill adds one to KILLS and compares it with goal; the goal fires once through a LogicOnce and shows the done popup; start shows the start popup and, with show_objective, sets the objective." style="max-width:100%;width:860px"></p>
+		<p>Open any prefab's composite to see how it works - this is the Kill Counter's page.</p>
+	</section>
+
+	<section class="docs-section" id="kill-volume">
+		<h2 class="section-heading">Kill Volume</h2>
+		<p>Kills the player the moment they step into a box - water, a pit, a long fall - with the game's normal death screen and checkpoint menu, the way the game's own levels kill the player. <code>enable</code> / <code>disable</code> switch it (it starts on); <code>player_entered</code> and <code>killed_player</code> fire as it happens. Set the box size when inserting it (the default box is 4 x 2 x 4 m).</p>
+		<p><b>The trap it avoids:</b> the game stands a trigger box <i>on</i> its position: the position is the floor of the box, which reaches up twice its half height, and it catches the player's feet up to about 10 cm above its top. Put the kill volume's position at the bottom of the pit or under the water line. Only the player sets off a player trigger box: NPCs and props never do.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="example">
+    <header class="docs-header">
+<h1 class="docs-heading">Putting Them Together</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A small arena that is a complete game mode:</p>
+		<ol>
+			<li>Insert three <b>Enemy Spawners</b> around the arena, an <b>Ally</b> next to the player start, a <b>Hunter</b>, a <b>Kill Counter</b> and a <b>Kill Volume</b> under the edge you can fall off.</li>
+			<li>Link each spawner's <code>killed</code> to the Kill Counter's <code>add_kill</code>, set its <code>goal</code>, and link your level-start trigger to its <code>start</code>.</li>
+			<li>Link the Hunter's <code>character</code> to one spawner's <code>npc_reference</code>, and that spawner's <code>finished_spawning</code> to the Hunter's <code>start</code>: there is always one enemy coming for the player.</li>
+			<li>Optionally, place a few <b>Out-of-View Spawn Points</b> and chain them from a spawner, so its respawns appear out of sight.</li>
+			<li>Link the Kill Counter's <code>goal_reached</code> to what comes next - stop the spawners (<code>respawn_off</code>), a cut scene, the next objective.</li>
+			<li>Save and Build, and play.</li>
+		</ol>
+		<p><img src="img/prefabs-in-game.jpg" alt="A test room built with Create Level: two security guards from Enemy Spawners firing from behind crates, the Ally beside the player, and the Kill Counter's start popup." style="max-width:100%;width:860px"></p>
+		<p>A test room made with <a href="/docs/create-level/">Create Level</a> and these prefabs: the Kill Counter's start popup, security guards from Enemy Spawners in cover, and the Ally fighting them. Its NPCs were brought in from the install when the prefabs were inserted.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="your-own">
+    <header class="docs-header">
+<h1 class="docs-heading">Your Own Prefabs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Any composite package is a prefab. Build a composite, export it with <b>File → Export Composites → To Disk</b> into the <code>Prefabs</code> folder (<b>Open Prefab Folder</b> in the Insert Prefab window takes you there), and it appears in the list under <b>My prefabs</b>, with the name and description you gave the package. Packages in a subfolder of <code>Prefabs</code> are listed too.</p>
+		<p>Give it clear pins (method pins in, output pins out, input values for its settings). A package carries everything its composites use, the game's own NPCs included - which can make it large. The prefabs that come with OpenCAGE leave the game's NPCs out and bring them in from your install instead (see <a href="#character">Character and Box Size</a>).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE lists the library with <code>list_prefabs</code> (each prefab's description, pins, trap, and whether the open level has it) and places one with <code>place_prefab</code>: where, its name, values for its input pins, a <code>character</code> (a spawn_npc kind such as <code>android</code>, or an archetype path) and a <code>box_half_dimensions</code> for the kill volume. It then links the pins with <code>add_links</code>.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/scripting-intro/">Scripting Introduction</a> - composites, pins and links</li>
+			<li><a href="/docs/composite-porting/">Composite Porting</a> - composite packages, and importing from other levels</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - making the level playable</li>
+			<li><a href="/docs/level-check/">Level Check</a> - the character cap, and pins the game can't find</li>
+			<li><a href="/docs/debug-menu/">Debug Menu</a> - characters, alliances and script activity in game</li>
+		</ul>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

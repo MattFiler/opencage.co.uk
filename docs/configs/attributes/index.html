@@ -80,7 +80,8 @@
         </div><!--//branding-->
     </header><!--//header-->
 	<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
-	
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#spare-records"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Used By &amp; Spare Records</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#health"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Health</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#behaviour"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Behaviour</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#stun"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Stun</a></li>
@@ -125,6 +126,12 @@
 		</div>
 	</section>
 
+
+<section class="docs-section" id="spare-records">
+	<h2 class="section-heading">Used By &amp; Spare Records</h2>
+	<p>Attribute sets are global: every level of the game, and every mod's level, reads the same files, so a change here changes every character that uses the set, and every set built on it. A set's file can name another as its template and takes from it every value it doesn't set itself: <code>CUTSCENE</code>, <code>INNOCENT</code>, <code>MELEE_HUMAN</code>, <code>SECURITY_GUARD</code> and <code>SPACESUIT_NPC</code> are built on <code>CIVILIAN</code>, and <code>RIOT_GUARD</code> on <code>SECURITY_GUARD</code>. The banner across the top of the editor says so.</p>
+	<p><b>Used By...</b> shows, for the selected set, the sets built on it and every character in every level's script that names it (a Character's <code>attribute_set</code>, or its class, which names the set of the same name). <b>Spare Records...</b> lists the sets nothing uses: on the game's own levels, <code>MELEE_HUMAN</code> and <code>CUTSCENE_ANDROID</code>. A character of your own that needs different values can take a spare set, so the game's own characters keep theirs. The window works as it does for <a href="/docs/configs/ammo/#spare-records">ammo types</a>; AI assistants ask the same with <code>find_spare_config_records</code>.</p>
+</section>
 
 <section class="docs-section" id="health">
    <h2 class="section-heading">Health</h2>

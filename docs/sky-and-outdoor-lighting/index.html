@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Sky and Outdoor Lighting</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to give a level a sky dome from a panorama picture, and light an outdoor area with a sun, sky fill and bounce that keep out of rooms, with OpenCAGE's Sky and Outdoor Lighting.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Sky and Outdoor Lighting" />
+	<meta name="twitter:description" content="How to give a level a sky dome from a panorama picture, and light an outdoor area with a sun, sky fill and bounce that keep out of rooms, with OpenCAGE's Sky and Outdoor Lighting." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#dome"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Sky Dome</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#dome-pictures">Pictures it takes</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#dome-placing">Size and the far plane</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#dome-look">Brightness and the horizon</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#dome-checks">What hides a sky</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#outdoor"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Outdoor Lighting</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#outdoor-sun">The sun</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#outdoor-sky">Sky fill and rooms</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#outdoor-budgets">Light and shadow budgets</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#limits"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Sky and Outdoor Lighting</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Alien: Isolation is set almost entirely indoors. No retail level has a sky of its own (the space views are the starfield at the far plane and a few planet models), and the engine has no sun: its lights are spots, omnis and strips. <b>Sky and Outdoor Lighting</b> gives a level both, from the <b>Sky and Outdoor Lighting...</b> button in the <a href="/docs/galaxy-editor/">Galaxy Editor</a> (<b>View &gt; Galaxy Editor</b>):</p>
+		<ul>
+			<li><b>Sky Dome</b> turns a panorama picture into a sky round the level: a dome seen from inside, glowing with the picture.</li>
+			<li><b>Outdoor Lighting</b> lights an outdoor area in one step: a sun with shadows, light from the sky that stays out of rooms, and sun light bounced off the ground.</li>
+		</ul>
+		<p><img src="img/window-sky.jpg" alt="The Sky Dome tab: the picture (a cube cross), layout, width, centre and radius (automatic), turn and brightness sliders, tint, below the horizon, show in reflections, draw it unlit, remove fog; Check / Add / Remove; the dome picture with its horizon, its middle and the sun found ringed; the report below." style="max-width:100%;width:760px"></p>
+		<p>On both tabs, <b>Check</b> / <b>Plan</b> only report what would be done (nothing changes); <b>Add</b> / <b>Apply</b> change the level, each as one undo step. Save and Build to see the result in game.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="dome">
+    <header class="docs-header">
+<h1 class="docs-heading">Sky Dome</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;" id="dome-pictures">
+		<h2 class="section-heading">Pictures it takes</h2>
+		<ul>
+			<li><b>Equirectangular</b> (latitude-longitude) panoramas, twice as wide as high: the usual format for sky photos and HDRIs.</li>
+			<li><b>Cube maps</b>: a cross four faces wide and three high (up over front; left, front, right, back; down under front), a cross three wide and four high, a strip of six faces in a row or a column (right, left, up, down, front, back - the order a DDS cube map stores them in), or a DDS cube map. <b>Six Faces...</b> takes six separate pictures, sorted by the words in their names (right/left/up/down/front/back, or posx/negx/posy/negy/posz/negz). Each face is as seen from inside, side faces upright: Direct3D's cube map convention, which the game's own environment maps use.</li>
+			<li>PNG, JPEG, BMP and TIFF are read directly; TGA, HDR and DDS go through the same converter as the Texture Editor.</li>
+		</ul>
+		<p>The middle of an equirectangular picture faces <b>+Z</b> in the level, and turning right moves right across the picture, as in a panorama viewer. <b>Turn</b> rotates the dome about the vertical.</p>
+		<p>The picture becomes the dome's texture (4096 x 2048 by default; 8192 wide is sharper and takes four times the memory). The dome is a sphere whose texture coordinates follow the direction of each point, so the picture's left and right edges meet without a seam and nothing has to be lined up by hand.</p>
+	</section>
+
+	<section class="docs-section" id="dome-placing">
+		<h2 class="section-heading">Size and the far plane</h2>
+		<p>The game's camera draws nothing further away than <b>1000 m</b> (its far plane). If any part of the dome is further than that from the camera, that part is cut away and the sky shows <b>black</b> there. So the dome has to fit inside 1000 m from every place the camera goes:</p>
+		<ul>
+			<li><b>Centre</b> defaults to the middle of the play area (the level's collision), at eye height over its floor: the picture's horizon sits at that height.</li>
+			<li><b>Radius</b> defaults to as big as fits: 990 m less the furthest the camera can get from the centre, and at most 900 m. A big level leaves a small dome; a small dome shows more parallax as you walk about and hides scenery further out.</li>
+		</ul>
+		<p>Cinematic cameras pick their clip planes by preset: MACRO and CLOSE draw only out to 10 and 100 m, so they never show the sky; MID (the default, 1000 m) and WIDE (5000 m) do.</p>
+	</section>
+
+	<section class="docs-section" id="dome-look">
+		<h2 class="section-heading">Brightness and the horizon</h2>
+		<p>The dome glows with its picture and is not lit by the level's lights. <b>Brightness</b> is how strongly it glows (the material's <code>EMISSIVE_MULT</code>); the game's automatic exposure adapts to what fills the screen, so judge it in game. A bright photographed sky wants less than a dim painted one. <b>Tint</b> colours the picture itself (the game replaces a material's own emissive tint per placed model, so a tint has to be in the picture).</p>
+		<p><b>Below</b>: keep the picture as it is under the horizon, or <b>mirror the sky</b> there - the sky reflected in calm water, darker the steeper you look down - for a level whose sea runs out to the dome. <b>Show in reflections</b> draws the dome in water and puddle reflections too.</p>
+		<p>The dome's material is a glowing environment material kept out of the lighting bake (a glowing dome in the bake would light the whole level from 900 m away), and the dome casts no shadows and has no collision. <b>Draw it unlit</b> (the default) draws it in the see-through pass, after the level's lighting: drawn with the lit, opaque surfaces instead, the game's screen-space effects read the far dome's coarse depth and drew rings and stripes over the sky (some graphics settings more than others).</p>
+	</section>
+
+	<section class="docs-section" id="dome-checks">
+		<h2 class="section-heading">What hides a sky</h2>
+		<p><b>Check</b> reads the picture and the level and reports:</p>
+		<ul>
+			<li><b>Distance fog</b>: any <code>FogSetting</code> in the level paints the dome one flat colour - even thin fog with a long reach. Tick <b>Remove the level's distance fog</b> to delete them.</li>
+			<li>The far plane, cinematic cameras on the MACRO / CLOSE presets, <code>ClipPlanesController</code>s that pull the far plane in, and scenery further out than the dome (it is hidden behind the dome).</li>
+			<li>The picture's <b>sun</b> (where it is and its colour), and the colours of its sky and ground. Outdoor Lighting uses these, so the light in the level matches the sky.</li>
+		</ul>
+		<p><img src="img/sky-right.jpg" alt="In game: a test sky from a cube cross on the dome, looking 45 degrees right of +Z - the F (front, +Z) on the left and the R (right, +X) on the right, over a test level with a 160 m ground." style="max-width:100%;width:760px"></p>
+		<p>Adding again updates the dome in place: a new picture, a new size or place, a new brightness. <b>Remove Sky Dome</b> takes it out of the level (its model, material and texture stay for a later add).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="outdoor">
+    <header class="docs-header">
+<h1 class="docs-heading">Outdoor Lighting</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Pick the <b>Area</b> - the whole level, or a box - and <b>Plan</b>. The area's floors, roofs and walls are read from the level's <b>collision</b>: where each floor sees the sky, which floors are in rooms, where the sun reaches. The plan's map shows it from above: rooms red, covered floor yellow or teal, open floor green (lighter where the sun reaches), the sky lights as white dots with their reach, sun patches as yellow squares and the sun in gold.</p>
+		<p><img src="img/window-lights.jpg" alt="The Outdoor Lighting tab: name and area, sun from the sky dome, sun light Automatic, sky fill and bounce settings, Plan / Apply / Remove; the plan map on the right; the report below." style="max-width:100%;width:760px"></p>
+		<p><b>Apply</b> puts every light in one composite, <code>Lighting\Outdoor_&lt;name&gt;</code>, placed in the level's root. Applying the same name again replaces it; <b>Remove</b> takes it out. Light colours are the light's own colour as the game takes it (sRGB, 0-255), so a colour picked from the sky picture goes straight in.</p>
+	</section>
+
+	<section class="docs-section" id="outdoor-sun">
+		<h2 class="section-heading">The sun</h2>
+		<p>The game has no directional light, so the sun is a <b>shadowed spot light</b> placed far out along the sun's direction (by default three times the area's size away), its cone fitted to the area and at full strength all over it. Because it casts shadows, roofs block it: rooms stay dark, and posts, walls and props throw shadows across the ground. Its reach is kept short of the sky dome, so the dome is not lit.</p>
+		<p><b>From the sky dome's sun</b> takes the direction and colour from the dome's picture. Otherwise give the azimuth (degrees from +Z towards +X) and elevation.</p>
+		<p>One shadow map covers the whole area, so the bigger the area, the coarser its shadows (the plan says how big a shadow texel is). Inside rooms, coarse shadows let thin lines of sun creep in along the tops of walls and the edges of floors: about 13 cm a texel (a 160 m area) leaves faint lines, 27 cm (300 m) lit bands. Changing the shadow's depth bias does not help (tested); a smaller area does.</p>
+		<p><b>Sun patches on the floors</b> instead tiles the sunlit floor with shadowless square lights shining straight down - worked out by tracing a ray from every floor cell towards the sun, so nothing lights a room's floor - and stops each one just under the floor it lights, so a room under a sunlit roof stays dark. They need no shadow maps, but they light floors only: walls and props get no direct sun. <b>Automatic</b> (the default) uses the shadowed spot, and switches to patches when the area holds rooms and its shadow map would be coarser than 18 cm a texel.</p>
+		<p><img src="img/outdoor-pillar.jpg" alt="In game: the sun from the sky shadows the room, the awning and a pillar across a sunlit test ground." style="max-width:100%;width:760px"></p>
+		<p><img src="img/room-out.jpg" alt="In game: inside the room next to it, looking out of its door - dark, with the sunlit ground beyond." style="max-width:100%;width:760px"></p>
+	</section>
+
+	<section class="docs-section" id="outdoor-sky">
+		<h2 class="section-heading">Sky fill and rooms</h2>
+		<p>Light from the sky comes from fill lights spread over the area: one over the most open floor of every cell (<b>one light per</b> 12 m by default), plus one for each covered level of a cell with no open floor of its own (under a canopy, on a deck). Their strength is set so open ground gets the <b>on open ground</b> value, and fills under cover are weaker in step with how much sky they see.</p>
+		<p>The game's lights cast no shadows unless asked, so a fill light next to a building lights the room inside it straight through the wall. So the planner finds the rooms - floors that see almost no sky and have walls round them - and cuts each fill's reach so that at most the <b>into rooms</b> share of its light (10% by default) reaches any point of a room it cannot see. Where the rooms are off to one side, the fill becomes a wide spot aimed away from them instead, keeping its full reach. The ground right beside a building would then get almost no sky, so extra fills there - one every half cell, 3 m up - are always spots aimed away from the building, washing the ground from its walls outwards, and every fill is then raised (at most 2.5 times) towards the target on its own patch of ground. The plan reports how much sky fill the rooms still get, and the ground within 8 m of them, as shares of what open ground gets.</p>
+		<p><b>Bounce</b> is the sun's light thrown back off sunlit ground: it is mixed into each fill's colour by how much of its cell is in the sun, so shaded walls next to sunny ground get warmer light.</p>
+	</section>
+
+	<section class="docs-section" id="outdoor-budgets">
+		<h2 class="section-heading">Light and shadow budgets</h2>
+		<ul>
+			<li><b>Lights in view</b>: the game crashes on the 2049th light without a shadow drawn in one view. The plan counts its lights and the ones already in and around the area, and warns when a view could hold too many. Wider fill spacing, bigger sun patches, zones or occluders bring it down.</li>
+			<li><b>Shadow maps</b>: the game gives 4 shadow maps a frame. A shadowed light that misses out is drawn <i>without</i> its shadow - for a sun, that lights every room under it. The plan warns when other shadowed lights are in and around the area; in game, the Debug Menu's <code>light.shadow_budget</code> shows which lights got a shadow map. The sun is given a high shadow priority.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="limits">
+    <header class="docs-header">
+<h1 class="docs-heading">Limits</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li>Rooms, roofs and sun visibility come from collision: geometry with no collision casts no sky shadow and does not count as a roof. The sun spot's own shadows use the real geometry.</li>
+			<li>The sky picture does not move. Animated skies (drifting clouds, lightning) need a changed material shader in the level's own shader package: that is a mods-only technique, not something OpenCAGE builds for you.</li>
+			<li>The sun spot covers its cone: ground beyond the area is not lit by it. Light an area that holds everything you can see in sunlight, or add more areas with different names.</li>
+			<li>Fill lights are runtime lights only: they are not part of the baked lighting.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/galaxy-editor/">Galaxy Editor</a>: the starfield the game draws at the far plane in every level</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a>: takes the dome and the lights into the game</li>
+			<li><a href="/docs/debug-menu/">Debug Menu</a>: <code>light.shadow_budget</code>, <code>light.list</code> and the light muting tools</li>
+			<li><a href="/docs/cathode-entities/#LightReference">LightReference</a>: the light entity every sun and fill light is</li>
+			<li>AI assistants: <code>add_sky_dome</code> and <code>add_outdoor_lighting</code> do the same as the two tabs</li>
+		</ul>
+	</section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

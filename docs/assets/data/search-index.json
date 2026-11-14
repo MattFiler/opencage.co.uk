@@ -22871,6 +22871,25 @@
         "title":  "Unresolvable Proxies"
     },
     {
+        "url":  "/docs/composite-porting/#missing-composites",
+        "description":  "On Composite Porting",
+        "type":  "symbol",
+        "category":  "Composite Porting",
+        "keywords":  [
+            "missing composites",
+            "missing composite",
+            "missing composite instance",
+            "instance",
+            "package",
+            "ocp",
+            "export",
+            "import",
+            "red node",
+            "composite porting"
+        ],
+        "title":  "Missing Composites"
+    },
+    {
         "url":  "/docs/composite-porting/#tips",
         "description":  "On Composite Porting",
         "type":  "symbol",
@@ -22968,6 +22987,25 @@
             "viewport"
         ],
         "title":  "Creating Entities"
+    },
+    {
+        "url":  "/docs/level-viewer/#brushes",
+        "description":  "On Viewport",
+        "type":  "symbol",
+        "category":  "Viewport",
+        "keywords":  [
+            "brushes",
+            "brush",
+            "greybox",
+            "blockout",
+            "hammer",
+            "box",
+            "plane",
+            "resize",
+            "grid texture",
+            "viewport"
+        ],
+        "title":  "Brushes (Greyboxing)"
     },
     {
         "url":  "/docs/level-viewer/#measure",
@@ -23242,6 +23280,25 @@
             "create level"
         ],
         "title":  "Creating a Level"
+    },
+    {
+        "url":  "/docs/create-level/#test-room",
+        "description":  "On Create Level",
+        "type":  "symbol",
+        "category":  "Create Level",
+        "keywords":  [
+            "test room",
+            "playable test room",
+            "greybox",
+            "brushes",
+            "player start",
+            "spawn",
+            "ceiling lights",
+            "RIPLEY_FP",
+            "SpawnPositionSelect",
+            "create level"
+        ],
+        "title":  "Playable Test Room"
     },
     {
         "url":  "/docs/create-level/#contents",
@@ -28152,5 +28209,2216 @@
             "making mods"
         ],
         "title":  "Technical Details"
+    },
+    {
+        "url":  "/docs/level-check/",
+        "description":  "OpenCAGE\u0027s Level Check: what in a level will crash the game or silently not work in it (the character cap, texture memory, sound banks, reflections and more), with fixes.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "level check",
+            "check level",
+            "warnings",
+            "crash",
+            "character cap",
+            "texture heap",
+            "texture memory",
+            "blocky textures",
+            "sound bank",
+            "dismiss",
+            "fix"
+        ],
+        "title":  "Level Check"
+    },
+    {
+        "url":  "/docs/level-check/#intro",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "intro",
+            "level check"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/level-check/#window",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "level check window",
+            "check now",
+            "go to"
+        ],
+        "title":  "The Level Check Window"
+    },
+    {
+        "url":  "/docs/level-check/#fixing",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "fix",
+            "undo",
+            "global"
+        ],
+        "title":  "Fixing a Finding"
+    },
+    {
+        "url":  "/docs/level-check/#dismissing",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "dismiss",
+            "bring back",
+            "show dismissed"
+        ],
+        "title":  "Dismissing a Finding"
+    },
+    {
+        "url":  "/docs/level-check/#checks",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "checks",
+            "sound bank never loads",
+            "planar reflection",
+            "unique_material",
+            "convergence",
+            "fake sense",
+            "random delay",
+            "cage animation tracks",
+            "havok world",
+            "sound environment marker",
+            "pin order"
+        ],
+        "title":  "What It Checks"
+    },
+    {
+        "url":  "/docs/level-check/#character-cap",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "character cap",
+            "18 characters",
+            "19th character",
+            "crash",
+            "npc limit"
+        ],
+        "title":  "The Character Cap"
+    },
+    {
+        "url":  "/docs/level-check/#textures",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "texture heap",
+            "streaming texture heap size",
+            "blocky textures",
+            "compact textures",
+            "dxt1",
+            "bc7",
+            "engine_settings"
+        ],
+        "title":  "Texture Memory"
+    },
+    {
+        "url":  "/docs/level-check/#script-checks",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "script checks",
+            "modified composites"
+        ],
+        "title":  "Script Checks"
+    },
+    {
+        "url":  "/docs/level-check/#retail",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "retail levels"
+        ],
+        "title":  "Retail Levels"
+    },
+    {
+        "url":  "/docs/level-check/#ai",
+        "description":  "On Level Check",
+        "type":  "symbol",
+        "category":  "Level Check",
+        "keywords":  [
+            "check_level",
+            "fix_level_check",
+            "set_texture_heap",
+            "mcp"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/launch-game/#crash-triage",
+        "description":  "On Launch Game",
+        "type":  "symbol",
+        "category":  "Launch Game",
+        "keywords":  [
+            "crash-triage",
+            "crash triage",
+            "crash",
+            "crashes",
+            "crash report",
+            "known crashes",
+            "19th character",
+            "certain",
+            "likely",
+            "possible",
+            "crash_triage",
+            "game crash log",
+            "crash log",
+            "crash dump",
+            "open dump",
+            "script debugger",
+            "launch game"
+        ],
+        "title":  "Crash Triage"
+    },
+    {
+        "url":  "/docs/launch-game/#crash-dumps",
+        "description":  "On Launch Game",
+        "type":  "symbol",
+        "category":  "Launch Game",
+        "keywords":  [
+            "crash-dumps",
+            "crash dumps",
+            "crash dump",
+            "dmp",
+            "localdumps",
+            "crashdumps",
+            "turn on",
+            "turn off",
+            "registry",
+            "launch game"
+        ],
+        "title":  "Crash Dumps"
+    },
+    {
+        "url":  "/docs/launch-game/#known-crashes-file",
+        "description":  "On Launch Game",
+        "type":  "symbol",
+        "category":  "Launch Game",
+        "keywords":  [
+            "known-crashes-file",
+            "adding crashes",
+            "known_crashes.txt",
+            "own crashes",
+            "crashtable",
+            "previous_crash",
+            "crash_triage",
+            "launch game"
+        ],
+        "title":  "Adding Crashes"
+    },
+    {
+        "url":  "/docs/ui-editor/#level-ui-overrides",
+        "description":  "On UI Editor",
+        "type":  "symbol",
+        "category":  "UI Editor",
+        "keywords":  [
+            "level-ui-overrides",
+            "level ui",
+            "ui overrides",
+            "per-level ui",
+            "custom ui",
+            "radial menu",
+            "hud",
+            "motion tracker",
+            "ui editor"
+        ],
+        "title":  "Level UI Overrides"
+    },
+    {
+        "url":  "/docs/ui-editor/#level-ui-files",
+        "description":  "On UI Editor",
+        "type":  "symbol",
+        "category":  "UI Editor",
+        "keywords":  [
+            "level-ui-files",
+            "ui folder",
+            "radialmenu.gfx",
+            "aggregate.gfx",
+            "motiontracker.gfx",
+            "gfx",
+            "ui editor"
+        ],
+        "title":  "Giving a Level Its Own UI"
+    },
+    {
+        "url":  "/docs/ui-editor/#level-ui-window",
+        "description":  "On UI Editor",
+        "type":  "symbol",
+        "category":  "UI Editor",
+        "keywords":  [
+            "level-ui-window",
+            "level ui overrides window",
+            "import",
+            "export game\u0027s",
+            "remove",
+            "ui editor"
+        ],
+        "title":  "The Level UI Overrides Window"
+    },
+    {
+        "url":  "/docs/ui-editor/#level-ui-launching",
+        "description":  "On UI Editor",
+        "type":  "symbol",
+        "category":  "UI Editor",
+        "keywords":  [
+            "level-ui-launching",
+            "launch game",
+            "launch mod",
+            "ui tweaks",
+            "put back",
+            "ui editor"
+        ],
+        "title":  "When the Game Uses Them"
+    },
+    {
+        "url":  "/docs/ui-editor/#level-ui-limits",
+        "description":  "On UI Editor",
+        "type":  "symbol",
+        "category":  "UI Editor",
+        "keywords":  [
+            "level-ui-limits",
+            "limits",
+            "outside opencage",
+            "steam",
+            "gog",
+            "epic",
+            "ui editor"
+        ],
+        "title":  "Level UI Limits"
+    },
+    {
+        "url":  "/docs/installing-mods/#launch-mod",
+        "description":  "On Installing Mods",
+        "type":  "symbol",
+        "category":  "Installing Mods",
+        "keywords":  [
+            "launch-mod",
+            "launch mod",
+            "play a mod",
+            "start level",
+            "level ui",
+            "installing mods"
+        ],
+        "title":  "Playing a Mod: Launch Mod"
+    },
+    {
+        "url":  "/docs/making-mods/#launch",
+        "description":  "On Making Mods",
+        "type":  "heading",
+        "category":  "Making Mods",
+        "keywords":  [
+            "launch",
+            "launch mod starts it in",
+            "start level",
+            "launch options",
+            "no hud",
+            "level ui",
+            "making mods"
+        ],
+        "title":  "How Launch Mod Starts It"
+    },
+    {
+        "url":  "/docs/launch-game/#level-ui",
+        "description":  "On Launch Game",
+        "type":  "symbol",
+        "category":  "Launch Game",
+        "keywords":  [
+            "level-ui",
+            "level ui",
+            "own ui",
+            "radial menu",
+            "ui overrides",
+            "launch game"
+        ],
+        "title":  "The Level\u0027s Own UI"
+    },
+    {
+        "url":  "/docs/prefabs/",
+        "description":  "OpenCAGE\u0027s prefab library: ready-made gameplay script built from the game\u0027s own patterns - an enemy spawner with loot and out-of-view respawns, an ally that doesn\u0027t fail the level, a hunter, a kill counter with an objective, a kill volume, spawn points and a safe despawn.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "prefab",
+            "prefabs",
+            "insert prefab",
+            "library",
+            "enemy spawner",
+            "respawn",
+            "ally",
+            "hunter",
+            "kill counter",
+            "objective",
+            "kill volume",
+            "spawn point",
+            "despawn",
+            "ocp"
+        ],
+        "title":  "Prefabs"
+    },
+    {
+        "url":  "/docs/prefabs/#intro",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "introduction",
+            "prefabs"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/prefabs/#inserting",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "inserting a prefab",
+            "prefabs"
+        ],
+        "title":  "Inserting a Prefab"
+    },
+    {
+        "url":  "/docs/prefabs/#character",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "character and box size",
+            "prefabs"
+        ],
+        "title":  "Character and Box Size"
+    },
+    {
+        "url":  "/docs/prefabs/#pins",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "pins and linking",
+            "prefabs"
+        ],
+        "title":  "Pins and Linking"
+    },
+    {
+        "url":  "/docs/prefabs/#library",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "the prefabs",
+            "prefabs"
+        ],
+        "title":  "The Prefabs"
+    },
+    {
+        "url":  "/docs/prefabs/#enemy-spawner",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "enemy spawner",
+            "prefabs"
+        ],
+        "title":  "Enemy Spawner"
+    },
+    {
+        "url":  "/docs/prefabs/#ally",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "ally",
+            "prefabs"
+        ],
+        "title":  "Ally"
+    },
+    {
+        "url":  "/docs/prefabs/#hunter",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "hunter",
+            "prefabs"
+        ],
+        "title":  "Hunter"
+    },
+    {
+        "url":  "/docs/prefabs/#safe-despawn",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "safe despawn",
+            "prefabs"
+        ],
+        "title":  "Safe Despawn"
+    },
+    {
+        "url":  "/docs/prefabs/#spawn-point",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "out-of-view spawn point",
+            "prefabs"
+        ],
+        "title":  "Out-of-View Spawn Point"
+    },
+    {
+        "url":  "/docs/prefabs/#kill-counter",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "kill counter + objective",
+            "prefabs"
+        ],
+        "title":  "Kill Counter + Objective"
+    },
+    {
+        "url":  "/docs/prefabs/#kill-volume",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "kill volume",
+            "prefabs"
+        ],
+        "title":  "Kill Volume"
+    },
+    {
+        "url":  "/docs/prefabs/#example",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "putting them together",
+            "prefabs"
+        ],
+        "title":  "Putting Them Together"
+    },
+    {
+        "url":  "/docs/prefabs/#your-own",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "your own prefabs",
+            "prefabs"
+        ],
+        "title":  "Your Own Prefabs"
+    },
+    {
+        "url":  "/docs/prefabs/#ai",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "for ai assistants",
+            "prefabs"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/prefabs/#related",
+        "description":  "On Prefabs",
+        "type":  "symbol",
+        "category":  "Prefabs",
+        "keywords":  [
+            "related docs",
+            "prefabs"
+        ],
+        "title":  "Related Docs"
+    },
+    {
+        "url":  "/docs/sound-events/#tune-event",
+        "description":  "On Sound Events",
+        "type":  "symbol",
+        "category":  "Sound Events",
+        "keywords":  [
+            "tune-event",
+            "tune event",
+            "tune sound event",
+            "tune_sound_event",
+            "volume",
+            "pitch",
+            "delay",
+            "start delay",
+            "fade",
+            "fade out",
+            "fade in",
+            "loop",
+            "attenuation",
+            "max distance",
+            "reach",
+            "stop event",
+            "level sound override",
+            "sound events"
+        ],
+        "title":  "Tuning an Event"
+    },
+    {
+        "url":  "/docs/compare-levels/",
+        "description":  "OpenCAGE\u0027s Compare Levels: what differs between two copies of a level - script, models, materials, textures, placements, lights, collision, physics, zones, navigation, sound, text, files and configs.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "compare levels",
+            "level diff",
+            "diff",
+            "what changed",
+            "compare backup",
+            "differences",
+            "report",
+            "compare_levels"
+        ],
+        "title":  "Compare Levels"
+    },
+    {
+        "url":  "/docs/compare-levels/#intro",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "intro",
+            "compare levels"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/compare-levels/#window",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "window",
+            "before",
+            "after",
+            "compare levels"
+        ],
+        "title":  "The Compare Levels Window"
+    },
+    {
+        "url":  "/docs/compare-levels/#sides",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "sides",
+            "backup",
+            "another level",
+            "another install",
+            "level folder",
+            "unsaved",
+            "compare levels"
+        ],
+        "title":  "What You Can Compare"
+    },
+    {
+        "url":  "/docs/compare-levels/#reading",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "reading",
+            "report",
+            "go to",
+            "save report",
+            "compare levels"
+        ],
+        "title":  "Reading the Report"
+    },
+    {
+        "url":  "/docs/compare-levels/#categories",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "categories",
+            "models",
+            "materials",
+            "textures",
+            "collision",
+            "physics",
+            "navmesh",
+            "sound",
+            "configs",
+            "files",
+            "compare levels"
+        ],
+        "title":  "What It Compares"
+    },
+    {
+        "url":  "/docs/compare-levels/#matching",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "matching",
+            "ids",
+            "renumbered",
+            "compare levels"
+        ],
+        "title":  "How Things Are Matched"
+    },
+    {
+        "url":  "/docs/compare-levels/#not-changes",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "not-changes",
+            "float rounding",
+            "global textures",
+            "defaults",
+            "compare levels"
+        ],
+        "title":  "Differences Nobody Made"
+    },
+    {
+        "url":  "/docs/compare-levels/#ai",
+        "description":  "On Compare Levels",
+        "type":  "symbol",
+        "category":  "Compare Levels",
+        "keywords":  [
+            "ai",
+            "compare_levels",
+            "mcp",
+            "compare levels"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/record-edits/",
+        "description":  "OpenCAGE\u0027s Record Edits: record your edits to a level as a recipe and replay it onto another copy of the level, or another level, with a dry run first.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "record edits",
+            "record",
+            "replay",
+            "recipe",
+            "macro",
+            "re-apply",
+            "dry run",
+            "record_edits",
+            "replay_recipe"
+        ],
+        "title":  "Record Edits"
+    },
+    {
+        "url":  "/docs/record-edits/#intro",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "intro",
+            "record edits"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/record-edits/#recording",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "recording",
+            "record",
+            "stop",
+            "discard",
+            "record edits"
+        ],
+        "title":  "Recording"
+    },
+    {
+        "url":  "/docs/record-edits/#what-is-recorded",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "what-is-recorded",
+            "recipe",
+            "net change",
+            "record edits"
+        ],
+        "title":  "What a Recipe Holds"
+    },
+    {
+        "url":  "/docs/record-edits/#not-carried",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "not-carried",
+            "imported models",
+            "textures",
+            "record edits"
+        ],
+        "title":  "What It Doesn\u0027t Carry"
+    },
+    {
+        "url":  "/docs/record-edits/#replaying",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "replaying",
+            "replay",
+            "apply",
+            "undo",
+            "record edits"
+        ],
+        "title":  "Replaying"
+    },
+    {
+        "url":  "/docs/record-edits/#dry-run",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "dry-run",
+            "conflict",
+            "already done",
+            "missing",
+            "record edits"
+        ],
+        "title":  "The Dry Run"
+    },
+    {
+        "url":  "/docs/record-edits/#ids",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "ids",
+            "remap",
+            "keep ids",
+            "another level",
+            "record edits"
+        ],
+        "title":  "Ids: Kept or New"
+    },
+    {
+        "url":  "/docs/record-edits/#checking",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "checking",
+            "compare",
+            "record edits"
+        ],
+        "title":  "Checking a Replay"
+    },
+    {
+        "url":  "/docs/record-edits/#file",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "file",
+            "ocrecipe",
+            "jsonl",
+            "record edits"
+        ],
+        "title":  "The Recipe File"
+    },
+    {
+        "url":  "/docs/record-edits/#ai",
+        "description":  "On Record Edits",
+        "type":  "symbol",
+        "category":  "Record Edits",
+        "keywords":  [
+            "ai",
+            "record_edits",
+            "replay_recipe",
+            "mcp",
+            "record edits"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/rotate-continuously/",
+        "description":  "Make a prop, a light or a composite instance turn for as long as the level runs (fans, rotors, beacons, turning gobo lights) with OpenCAGE\u0027s Rotate Continuously.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "rotate continuously",
+            "rotate",
+            "spin",
+            "turn",
+            "fan",
+            "rotor",
+            "beacon",
+            "gobo",
+            "RotateAtSpeed",
+            "add_rotation"
+        ],
+        "title":  "Rotate Continuously"
+    },
+    {
+        "url":  "/docs/rotate-continuously/#dialog",
+        "description":  "On Rotate Continuously",
+        "type":  "symbol",
+        "category":  "Rotate Continuously",
+        "keywords":  [
+            "axis",
+            "degrees per second",
+            "own axis",
+            "preview",
+            "stop turning"
+        ],
+        "title":  "The Dialog"
+    },
+    {
+        "url":  "/docs/rotate-continuously/#limits",
+        "description":  "On Rotate Continuously",
+        "type":  "symbol",
+        "category":  "Rotate Continuously",
+        "keywords":  [
+            "won\u0027t turn",
+            "CAGEAnimation",
+            "keyed instance",
+            "nested animation",
+            "collision"
+        ],
+        "title":  "When It Won\u0027t Turn"
+    },
+    {
+        "url":  "/docs/physics-editor/#spawned",
+        "description":  "On the Physics System Editor",
+        "type":  "symbol",
+        "category":  "Physics System Editor",
+        "keywords":  [
+            "spawned",
+            "AssetSpawner",
+            "physics prop",
+            "body name",
+            "Unable to create physics system",
+            "no matching collision",
+            "no matching display model",
+            "key_physics_bodies",
+            "spawn_physics_prop",
+            "falls",
+            "asleep"
+        ],
+        "title":  "Physics Props That Move"
+    },
+    {
+        "url":  "/docs/configs/ammo/#spare-records",
+        "description":  "On the Ammo editor",
+        "type":  "symbol",
+        "category":  "Ammo",
+        "keywords":  [
+            "used by",
+            "spare",
+            "global",
+            "AMMO_TYPE",
+            "SMG_NORMAL",
+            "new ammo",
+            "find_spare_config_records"
+        ],
+        "title":  "Used By \u0026 Spare Records"
+    },
+    {
+        "url":  "/docs/configs/attributes/#spare-records",
+        "description":  "On the Attributes editor",
+        "type":  "symbol",
+        "category":  "Attributes",
+        "keywords":  [
+            "used by",
+            "spare",
+            "global",
+            "attribute_set",
+            "template",
+            "CIVILIAN",
+            "find_spare_config_records"
+        ],
+        "title":  "Used By \u0026 Spare Records"
+    },
+    {
+        "url":  "/docs/cage-animation-editor/#deleting-targets",
+        "description":  "On the CAGEAnimation Editor",
+        "type":  "symbol",
+        "category":  "CAGEAnimation Editor",
+        "keywords":  [
+            "delete",
+            "tracks",
+            "unbound tracks",
+            "dead tracks",
+            "bindings"
+        ],
+        "title":  "Deleting What It Animates"
+    },
+    {
+        "url":  "/docs/cathode-entities/#SimpleWater",
+        "description":  "On SimpleWater",
+        "type":  "symbol",
+        "category":  "Entities",
+        "keywords":  [
+            "water",
+            "sea",
+            "culled",
+            "vanishes",
+            "disable_size_culling",
+            "don\u0027t cull",
+            "crash",
+            "renderable",
+            "no model"
+        ],
+        "title":  "SimpleWater: model and culling"
+    },
+    {
+        "url":  "/docs/model-editor/#double-sided",
+        "description":  "On the Model Editor",
+        "type":  "symbol",
+        "category":  "Model Editor",
+        "keywords":  [
+            "double sided",
+            "doubleSided",
+            "glTF",
+            "two-sided",
+            "leaves",
+            "net",
+            "back faces"
+        ],
+        "title":  "Double-sided glTF Materials"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/",
+        "description":  "Give a level HUD elements of its own - timers, bars, counters, objective text, reticles - drawn over the game\u0027s HUD and driven by the level\u0027s script, kept in the level\u0027s folder without touching the game\u0027s shared files.",
+        "type":  "page",
+        "category":  "UI",
+        "keywords":  [
+            "hud",
+            "hud overlay",
+            "overlay",
+            "hud overlay builder",
+            "timer",
+            "health bar",
+            "counter",
+            "objective text",
+            "reticle",
+            "crosshair",
+            "flashscript",
+            "flashinvoke",
+            "scaleform",
+            "gfx",
+            "custom hud"
+        ],
+        "title":  "HUD Overlay Builder"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#window",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "window",
+            "preview",
+            "slots",
+            "save to level",
+            "check",
+            "export gfx",
+            "hud overlay builder"
+        ],
+        "title":  "The HUD Overlay Builder Window"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#slots",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "slots",
+            "text",
+            "number",
+            "timer",
+            "bar",
+            "reticle",
+            "box",
+            "fonts",
+            "hud overlay builder"
+        ],
+        "title":  "HUD Overlay Slots"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#values",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "values",
+            "source",
+            "pin",
+            "player health",
+            "count up",
+            "show hide pins",
+            "hud overlay builder"
+        ],
+        "title":  "Where HUD Values Come From"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#script",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "script",
+            "composite",
+            "hud composite",
+            "flashscript",
+            "flashinvoke",
+            "hudset",
+            "hudshow",
+            "thinker",
+            "pins",
+            "hud overlay builder"
+        ],
+        "title":  "The Script a HUD Overlay Makes"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#game-hud",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "hide ammo counter",
+            "hide health bar",
+            "weaponstuff",
+            "game hud",
+            "battery meter",
+            "hud overlay builder"
+        ],
+        "title":  "Hiding Parts of the Game\u0027s HUD"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#check",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "safety check",
+            "validate",
+            "crash",
+            "root object",
+            "actionscript",
+            "verify",
+            "check ui movie",
+            "hud overlay builder"
+        ],
+        "title":  "The HUD Movie Safety Check"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#own-movies",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "import movie",
+            "own movie",
+            "flash",
+            "animate",
+            "swf",
+            "init",
+            "challengemapoverlay",
+            "hud overlay builder"
+        ],
+        "title":  "HUD Movies of Your Own"
+    },
+    {
+        "url":  "/docs/hud-overlay-builder/#limits",
+        "description":  "On HUD Overlay Builder",
+        "type":  "symbol",
+        "category":  "HUD Overlay Builder",
+        "keywords":  [
+            "limits",
+            "images",
+            "text database",
+            "cutscenes",
+            "hud overlay builder"
+        ],
+        "title":  "HUD Overlay Limits"
+    },
+    {
+        "url":  "/docs/alien-vents/",
+        "description":  "OpenCAGE\u0027s alien vents helper: give the alien vents to go backstage through - spots found under ceilings, the game\u0027s own vent composites placed, the backstage navmesh baked and checked - so a level with an alien doesn\u0027t crash when it retreats.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "alien",
+            "vents",
+            "vent",
+            "backstage",
+            "xenomorph",
+            "PathfindingAlienBackstageNode",
+            "VentTraversalMarker",
+            "VentTraversalMarker6M",
+            "VentTraversalMarker9m",
+            "crash",
+            "flamed",
+            "retreat",
+            "navmesh",
+            "withdraw"
+        ],
+        "title":  "Alien Vents"
+    },
+    {
+        "url":  "/docs/alien-vents/#intro",
+        "description":  "On Alien Vents: the alien moves through the ceiling; a level with an alien and no vents crashes when it retreats",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "introduction"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/alien-vents/#how-vents-work",
+        "description":  "PathfindingAlienBackstageNode, the backstage sheet 6 m over the vents, the link up into each",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "how",
+            "the",
+            "alien",
+            "uses",
+            "vents"
+        ],
+        "title":  "How the Alien Uses Vents"
+    },
+    {
+        "url":  "/docs/alien-vents/#kinds",
+        "description":  "VentTraversalMarker 4.25 m, VentTraversalMarker6M, VentTraversalMarker9m, brought in from TECH_HUB",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "the",
+            "vent",
+            "composites"
+        ],
+        "title":  "The Vent Composites"
+    },
+    {
+        "url":  "/docs/alien-vents/#networks",
+        "description":  "Network_ID: 3 or more vents not in a line, more than 10 m apart, on the navmesh",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "networks",
+            "and",
+            "the",
+            "backstage"
+        ],
+        "title":  "Networks and the Backstage"
+    },
+    {
+        "url":  "/docs/alien-vents/#adding",
+        "description":  "File \u003e Alien Vents: Find Spots, Place Ticked Vents, Save and Build",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "adding",
+            "vents"
+        ],
+        "title":  "Adding Vents"
+    },
+    {
+        "url":  "/docs/alien-vents/#spots",
+        "description":  "a ceiling a vent fits, a clear column, flat floor, no wall within 1 m, spread apart",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "how",
+            "spots",
+            "are",
+            "chosen"
+        ],
+        "title":  "How Spots Are Chosen"
+    },
+    {
+        "url":  "/docs/alien-vents/#options",
+        "description":  "vents to add, spacing, kind, network ID, kill traps, which composite",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "options"
+        ],
+        "title":  "Options"
+    },
+    {
+        "url":  "/docs/alien-vents/#build",
+        "description":  "the navmesh baker bakes the backstage",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "save",
+            "and",
+            "build"
+        ],
+        "title":  "Save and Build"
+    },
+    {
+        "url":  "/docs/alien-vents/#checks",
+        "description":  "no vents (crash), too few vents, in a line, too close, not baked, off the navmesh",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "level",
+            "check"
+        ],
+        "title":  "Level Check"
+    },
+    {
+        "url":  "/docs/alien-vents/#testing",
+        "description":  "ai.flags backstage, reached_top / reached_bottom, NPC_WithdrawAlien",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "testing",
+            "in",
+            "game"
+        ],
+        "title":  "Testing in Game"
+    },
+    {
+        "url":  "/docs/alien-vents/#ai",
+        "description":  "add_alien_vents, check_alien_vents",
+        "type":  "symbol",
+        "category":  "Alien Vents",
+        "keywords":  [
+            "for",
+            "ai",
+            "assistants"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/",
+        "description":  "Put a model of your own on a weapon or held item - first person, third person and pickup in one go - keeping its retail animation.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "weapon",
+            "weapons",
+            "gun",
+            "shotgun",
+            "pistol",
+            "revolver",
+            "flare",
+            "replace weapon model",
+            "first person",
+            "third person",
+            "pickup",
+            "pump",
+            "muzzle",
+            "held item"
+        ],
+        "title":  "Replace Weapon Model"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/#space",
+        "description":  "On Replace Weapon Model",
+        "type":  "symbol",
+        "category":  "Replace Weapon Model",
+        "keywords":  [
+            "weapon space",
+            "reference",
+            "export reference",
+            "blender",
+            "REF_"
+        ],
+        "title":  "Making the Model"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/#parts",
+        "description":  "On Replace Weapon Model",
+        "type":  "symbol",
+        "category":  "Replace Weapon Model",
+        "keywords":  [
+            "parts",
+            "bones",
+            "keep",
+            "hide",
+            "show",
+            "pump",
+            "shell"
+        ],
+        "title":  "Parts and Bones"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/#targets",
+        "description":  "On Replace Weapon Model",
+        "type":  "symbol",
+        "category":  "Replace Weapon Model",
+        "keywords":  [
+            "first person",
+            "third person",
+            "pickup",
+            "dropped",
+            "no_clip",
+            "muzzle",
+            "physics hull"
+        ],
+        "title":  "First Person, Third Person and Props"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/#npcs",
+        "description":  "On Replace Weapon Model",
+        "type":  "symbol",
+        "category":  "Replace Weapon Model",
+        "keywords":  [
+            "npc types",
+            "npc weapon",
+            "copies",
+            "variant"
+        ],
+        "title":  "Only for Some NPC Types"
+    },
+    {
+        "url":  "/docs/replace-weapon-model/#clearance",
+        "description":  "On Replace Weapon Model",
+        "type":  "symbol",
+        "category":  "Replace Weapon Model",
+        "keywords":  [
+            "clearance",
+            "poke through",
+            "shell",
+            "raise"
+        ],
+        "title":  "Clearance Check"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/",
+        "description":  "How to give a level a sky dome from a panorama picture, and light an outdoor area with a sun, sky fill and bounce that keep out of rooms.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "sky",
+            "skybox",
+            "sky dome",
+            "panorama",
+            "hdri",
+            "cubemap",
+            "equirectangular",
+            "sun",
+            "sunlight",
+            "outdoor",
+            "exterior",
+            "lighting",
+            "shadows",
+            "sky light"
+        ],
+        "title":  "Sky and Outdoor Lighting"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#intro",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "intro",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#dome",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "dome",
+            "sky dome",
+            "panorama",
+            "add_sky_dome",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Sky Dome"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#dome-pictures",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "dome-pictures",
+            "equirectangular",
+            "cube map",
+            "cross",
+            "dds",
+            "hdr",
+            "six faces",
+            "turn",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Pictures It Takes"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#dome-placing",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "dome-placing",
+            "far plane",
+            "1000 m",
+            "radius",
+            "centre",
+            "clip planes",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Size and the Far Plane"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#dome-look",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "dome-look",
+            "brightness",
+            "tint",
+            "horizon",
+            "mirror",
+            "reflections",
+            "unlit",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Brightness and the Horizon"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#dome-checks",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "dome-checks",
+            "fog",
+            "FogSetting",
+            "far plane",
+            "black sky",
+            "check",
+            "sky and outdoor lighting"
+        ],
+        "title":  "What Hides a Sky"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#outdoor",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "outdoor",
+            "outdoor lighting",
+            "plan",
+            "apply",
+            "area",
+            "add_outdoor_lighting",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Outdoor Lighting"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#outdoor-sun",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "outdoor-sun",
+            "sun",
+            "directional light",
+            "shadowed spot",
+            "sun patches",
+            "shadow texel",
+            "sky and outdoor lighting"
+        ],
+        "title":  "The Sun"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#outdoor-sky",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "outdoor-sky",
+            "sky fill",
+            "fill lights",
+            "rooms",
+            "bounce",
+            "light leaks",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Sky Fill and Rooms"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#outdoor-budgets",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "outdoor-budgets",
+            "2048 lights",
+            "shadow maps",
+            "light budget",
+            "shadow_budget",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Light and Shadow Budgets"
+    },
+    {
+        "url":  "/docs/sky-and-outdoor-lighting/#limits",
+        "description":  "On Sky and Outdoor Lighting",
+        "type":  "symbol",
+        "category":  "Sky and Outdoor Lighting",
+        "keywords":  [
+            "limits",
+            "animated sky",
+            "clouds",
+            "baked lighting",
+            "sky and outdoor lighting"
+        ],
+        "title":  "Limits"
+    },
+    {
+        "url":  "/docs/model-editor/#import-scene",
+        "description":  "Import a whole scene file (glTF, FBX, COLLADA, OBJ) into a level in one step: shared models for repeated meshes, materials, collision to match, physics props, lights, groups, a dry run with the budgets, one undo step.",
+        "type":  "symbol",
+        "category":  "Model Editor",
+        "keywords":  [
+            "import scene",
+            "scene import",
+            "bulk import",
+            "gltf scene",
+            "fbx scene",
+            "instances",
+            "instancing",
+            "shared models",
+            "KHR_lights_punctual",
+            "lights",
+            "collision",
+            "physics props",
+            "dry run",
+            "texture budget",
+            "import_scene",
+            "model editor"
+        ],
+        "title":  "Import a Whole Scene"
+    },
+    {
+        "url":  "/docs/breakables/",
+        "description":  "How to make a placed model break into physics debris when it is shot, hit or told to by a script - OpenCAGE\u0027s Make Breakable and Fracture into Debris.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "breakable",
+            "breakables",
+            "fracture",
+            "debris",
+            "destructible",
+            "break",
+            "shatter",
+            "pieces",
+            "physics",
+            "make breakable"
+        ],
+        "title":  "Breakables"
+    },
+    {
+        "url":  "/docs/breakables/#intro",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "introduction",
+            "breakables"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/breakables/#window",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "make breakable",
+            "window",
+            "pieces",
+            "cut faces",
+            "mass"
+        ],
+        "title":  "Make Breakable"
+    },
+    {
+        "url":  "/docs/breakables/#made",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "debris",
+            "assetspawner",
+            "physics system",
+            "collision",
+            "keyed"
+        ],
+        "title":  "What It Makes"
+    },
+    {
+        "url":  "/docs/breakables/#script",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "break pin",
+            "broken",
+            "script",
+            "damage",
+            "on_damaged"
+        ],
+        "title":  "Breaking It From Script"
+    },
+    {
+        "url":  "/docs/breakables/#debris",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "fracture into debris",
+            "model editor",
+            "spawn"
+        ],
+        "title":  "Fracture into Debris"
+    },
+    {
+        "url":  "/docs/breakables/#limits",
+        "description":  "On Breakables",
+        "type":  "symbol",
+        "category":  "Breakables",
+        "keywords":  [
+            "limits",
+            "performance",
+            "undo"
+        ],
+        "title":  "Limits"
+    },
+    {
+        "url":  "/docs/cinematic-shot-builder/",
+        "description":  "A page in the OpenCAGE docs",
+        "type":  "page",
+        "category":  "Cinematic Shot Builder",
+        "keywords":  [
+            "cinematic",
+            "cutscene",
+            "shot list",
+            "shot builder",
+            "cameras",
+            "cuts",
+            "depth of field",
+            "dof",
+            "rack focus",
+            "zoom",
+            "dolly",
+            "orbit",
+            "build_cinematic",
+            "get_cinematic"
+        ],
+        "title":  "Cinematic Shot Builder"
+    },
+    {
+        "url":  "/docs/cinematic-shot-builder/#built",
+        "description":  "On Cinematic Shot Builder",
+        "type":  "symbol",
+        "category":  "Cinematic Shot Builder",
+        "keywords":  [
+            "camera per shot",
+            "cut",
+            "activate_camera",
+            "deactivate_camera",
+            "DepthOfFieldSettings",
+            "HighSpecMotionBlurSettings",
+            "motion blur",
+            "Force_UI_Visibility",
+            "fov lag"
+        ],
+        "title":  "What the Shot Builder Builds"
+    },
+    {
+        "url":  "/docs/cinematic-shot-builder/#clips",
+        "description":  "On Cinematic Shot Builder",
+        "type":  "symbol",
+        "category":  "Cinematic Shot Builder",
+        "keywords":  [
+            "clip sync",
+            "ExternalTime",
+            "CMD_PlayAnimation",
+            "character clip drift",
+            "slow motion",
+            "sync_clips"
+        ],
+        "title":  "Characters in Shot"
+    },
+    {
+        "url":  "/docs/cage-animation-editor/#fly",
+        "description":  "On CAGEAnimation Editor",
+        "type":  "symbol",
+        "category":  "CAGEAnimation Editor",
+        "keywords":  [
+            "fly along a path",
+            "flight",
+            "bank",
+            "banking",
+            "coordinated turn",
+            "speed plan",
+            "fly-by",
+            "spline",
+            "animate_camera_path fly",
+            "path tools"
+        ],
+        "title":  "Fly Along a Path"
+    },
+    {
+        "url":  "/docs/cage-animation-editor/#ride-along",
+        "description":  "On CAGEAnimation Editor",
+        "type":  "symbol",
+        "category":  "CAGEAnimation Editor",
+        "keywords":  [
+            "ride along",
+            "rider",
+            "attach",
+            "follow",
+            "vehicle",
+            "passenger",
+            "pilot",
+            "ride_along",
+            "path tools"
+        ],
+        "title":  "Ride Along With"
+    },
+    {
+        "url":  "/docs/cage-animation-editor/#simplify",
+        "description":  "On CAGEAnimation Editor",
+        "type":  "symbol",
+        "category":  "CAGEAnimation Editor",
+        "keywords":  [
+            "simplify keys",
+            "reduce keys",
+            "key reduction",
+            "thin keys",
+            "tolerance",
+            "simplify_keys",
+            "path tools"
+        ],
+        "title":  "Simplify Keys"
+    },
+    {
+        "url":  "/docs/animation-editor/#bake-pose",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "bake pose",
+            "pose",
+            "static model",
+            "statue",
+            "frozen",
+            "freeze frame",
+            "posed model",
+            "bake_pose_model"
+        ],
+        "title":  "Baking a Pose into a Model"
+    },
+    {
+        "url":  "/docs/z-fighting/",
+        "description":  "A page in the OpenCAGE docs",
+        "type":  "page",
+        "category":  "Level Building",
+        "keywords":  [
+            "z-fighting",
+            "flicker",
+            "flickering",
+            "coplanar",
+            "decal",
+            "overlap",
+            "push",
+            "sink",
+            "find_z_fighting",
+            "fix_z_fighting"
+        ],
+        "title":  "Find Z-Fighting"
+    },
+    {
+        "url":  "/docs/model-editor/#import-rebind",
+        "description":  "On Model Editor",
+        "type":  "symbol",
+        "category":  "Model Editor",
+        "keywords":  [
+            "rebind",
+            "rebind onto a game skeleton",
+            "skinned",
+            "character import",
+            "mixamo",
+            "biped",
+            "foreign rig",
+            "hit collision",
+            "import_skinned_onto_rig",
+            "model editor"
+        ],
+        "title":  "Rebinding onto a Game Skeleton"
+    },
+    {
+        "url":  "/docs/animation-editor/#rigs",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "rigs",
+            "props",
+            "contexts",
+            "animation editor"
+        ],
+        "title":  "Rigs, Props \u0026 Contexts"
+    },
+    {
+        "url":  "/docs/animation-editor/#display-rigs",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "display rig",
+            "scaled character",
+            "small character",
+            "reference_skeleton",
+            "create_display_rig",
+            "proportions",
+            "animation editor"
+        ],
+        "title":  "Display Rigs"
+    },
+    {
+        "url":  "/docs/animation-editor/#animated-props",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "animated prop",
+            "environment animation",
+            "PlayEnvironmentAnimation",
+            "fan",
+            "hatch",
+            "import_environment_animation",
+            "animation editor"
+        ],
+        "title":  "Animated Props"
+    },
+    {
+        "url":  "/docs/animation-editor/#new-contexts",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "context",
+            "animation context",
+            "character_animation_context",
+            "WEAPON_HANDGUN",
+            "create_animation_context",
+            "list_animation_contexts",
+            "animation editor"
+        ],
+        "title":  "New Contexts"
+    },
+    {
+        "url":  "/docs/animation-editor/#mods",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "mods",
+            "ANIMATION.PAK",
+            "skeleton index",
+            "animation editor"
+        ],
+        "title":  "Making Mods with Them"
+    },
+    {
+        "url":  "/docs/texture-editor/#streaming",
+        "description":  "On Texture Editor",
+        "type":  "symbol",
+        "category":  "Texture Editor",
+        "keywords":  [
+            "texture streaming",
+            "keep loaded",
+            "never streamed",
+            "persistent",
+            "blurry textures",
+            "blocky textures",
+            "128 px",
+            "streamed textures",
+            "1024",
+            "texture slots",
+            "merge identical textures",
+            "duplicate textures",
+            "set_texture_streaming",
+            "texture_streaming",
+            "merge_identical_textures"
+        ],
+        "title":  "Texture Streaming"
+    },
+    {
+        "url":  "/docs/animation-editor/#import-marker",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "travels at a marker",
+            "cinematic clip",
+            "root motion",
+            "REFERENCE_ROOT",
+            "capsule",
+            "jitter",
+            "animation LOD",
+            "culled",
+            "walk",
+            "jump",
+            "make_clip_travel",
+            "marker_origin"
+        ],
+        "title":  "Clips That Travel at a Marker"
+    },
+    {
+        "url":  "/docs/animation-editor/#splicer",
+        "description":  "On Animation Editor",
+        "type":  "symbol",
+        "category":  "Animation Editor",
+        "keywords":  [
+            "clip splicer",
+            "splice",
+            "combine animations",
+            "crossfade",
+            "blend",
+            "retime",
+            "speed",
+            "sit stand",
+            "leap",
+            "new animation from clips",
+            "splice_clips"
+        ],
+        "title":  "Clip Splicer"
+    },
+    {
+        "url":  "/docs/cage-animation-editor/#sync-clip",
+        "description":  "On CAGEAnimation Editor",
+        "type":  "symbol",
+        "category":  "CAGEAnimation Editor",
+        "keywords":  [
+            "sync clip",
+            "ExternalTime",
+            "ExternalStartTime",
+            "CMD_PlayAnimation",
+            "character drift",
+            "cutscene sync",
+            "sync to a CAGEAnimation",
+            "sync_clip_to_animation"
+        ],
+        "title":  "Keeping a Character Clip in Step"
+    },
+    {
+        "url":  "/docs/character-looks/",
+        "description":  "How to make new looks for characters from existing ones with OpenCAGE: tinted variants, parts skinned to the rig (a gun in the hand), display models that keep working when copied or renamed, first-person bodies and the player\u0027s model.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "character",
+            "characters",
+            "display model",
+            "displaymodel",
+            "variant",
+            "tint",
+            "recolour",
+            "held part",
+            "gun in hand",
+            "first person",
+            "first-person body",
+            "player model",
+            "flightsuit",
+            "ripley_fp"
+        ],
+        "title":  "Character Looks"
+    },
+    {
+        "url":  "/docs/character-looks/#intro",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "introduction",
+            "display model",
+            "character look"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/character-looks/#variants",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "make variant",
+            "variant",
+            "copy a character",
+            "display model"
+        ],
+        "title":  "Look Variants"
+    },
+    {
+        "url":  "/docs/character-looks/#tint",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "tint",
+            "colour",
+            "recolour",
+            "diffuse_tint",
+            "red ally"
+        ],
+        "title":  "Tinting"
+    },
+    {
+        "url":  "/docs/character-looks/#held",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "held part",
+            "skinned to the rig",
+            "gun in hand",
+            "weapon bone",
+            "attach",
+            "prop"
+        ],
+        "title":  "Parts Skinned to the Rig"
+    },
+    {
+        "url":  "/docs/character-looks/#wear",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "display_model",
+            "custom_character_type",
+            "wear"
+        ],
+        "title":  "Wearing a Variant"
+    },
+    {
+        "url":  "/docs/character-looks/#shape",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "duplicate",
+            "rename",
+            "display model id",
+            "check display model",
+            "animated model",
+            "crash on spawn"
+        ],
+        "title":  "Copying \u0026 Renaming"
+    },
+    {
+        "url":  "/docs/character-looks/#first-person",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "first person",
+            "first-person body",
+            "fp body",
+            "head in view",
+            "cut"
+        ],
+        "title":  "First-Person Bodies"
+    },
+    {
+        "url":  "/docs/character-looks/#player-model",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "player model",
+            "player_fp",
+            "flightsuit",
+            "registercharactermodel",
+            "femalefp"
+        ],
+        "title":  "The Player\u0027s Model"
+    },
+    {
+        "url":  "/docs/character-looks/#limits",
+        "description":  "On Character Looks",
+        "type":  "symbol",
+        "category":  "Character Looks",
+        "keywords":  [
+            "limits",
+            "character looks"
+        ],
+        "title":  "Limits"
+    },
+    {
+        "url":  "/docs/scripting-intro/#wire-ties",
+        "description":  "On Cathode Scripting Introduction",
+        "type":  "symbol",
+        "category":  "Cathode Scripting Introduction",
+        "keywords":  [
+            "wire ties",
+            "wire tie",
+            "cable tie",
+            "tie links",
+            "untie",
+            "conduit",
+            "bundle links",
+            "group links",
+            "tidy links",
+            "flowgraph"
+        ],
+        "title":  "Wire Ties"
+    },
+    {
+        "url":  "/docs/scripting-intro/#comment-boxes",
+        "description":  "On Cathode Scripting Introduction",
+        "type":  "symbol",
+        "category":  "Cathode Scripting Introduction",
+        "keywords":  [
+            "comment boxes",
+            "comment box",
+            "add comment",
+            "comment",
+            "group nodes",
+            "label nodes",
+            "frame",
+            "note",
+            "annotate",
+            "flowgraph"
+        ],
+        "title":  "Comment Boxes"
     }
 ]

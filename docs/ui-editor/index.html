@@ -89,6 +89,11 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#export-replace">Export &amp; Replace</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#import-delete">Import, Delete &amp; Export All</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#launch-game"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Launch Game UI Tweaks</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#level-ui-overrides"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Level UI Overrides</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-ui-files">Giving a Level Its Own UI</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-ui-window">The Level UI Overrides Window</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-ui-launching">When the Game Uses Them</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-ui-limits">Limits</a></li>
 
 </ul></nav></div>
 <div class="docs-content"><div class="container">
@@ -191,7 +196,67 @@
     </header>
 
 	<section class="docs-section" style="padding-top:0;">
-		<p>The <a href="/docs/launch-game/#ui-mods">Launch Game</a> window's UI tweaks (Debug Checkpoints, Level Select, Quicker Loadscreen and Quit Option On Deathscreen) don't change anything Edit UI lists: they add OpenCAGE's own copies of the menus to <code>UI.PAK</code>, which Edit UI doesn't show, export or let you import over. While one of those boxes is ticked, though, the game shows OpenCAGE's menu instead of its own, so a change you make here to that menu (<code>PAUSEMENU.GFX</code>, <code>NEWFRONTENDMENU.GFX</code>, <code>LOADINGSCREEN.GFX</code> or <code>GAMEOVERMENU.GFX</code>) only shows in the game with the box unticked.</p>
+		<p>The <a href="/docs/launch-game/#ui-mods">Launch Game</a> window's UI tweaks (Debug Checkpoints, Level Select, Quicker Loadscreen and Quit Option On Deathscreen) don't change anything Edit UI lists: they add OpenCAGE's own copies of the menus to <code>UI.PAK</code>, which Edit UI doesn't show, export or let you import over. While one of those boxes is ticked, though, the game shows OpenCAGE's menu instead of its own, so a change you make here to that menu (<code>PAUSEMENU.GFX</code>, <code>NEWFRONTENDMENU.GFX</code>, <code>LOADINGSCREEN.GFX</code> or <code>GAMEOVERMENU.GFX</code>) only shows in the game with the box unticked. A level with its own version of one of those menus (see <a href="#level-ui-overrides">Level UI Overrides</a>) uses that instead, ticked or not.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="level-ui-overrides">
+    <header class="docs-header">
+<h1 class="docs-heading">Level UI Overrides</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A change made in Edit UI changes the game's UI everywhere: every level, the main campaign included. A level can instead carry <b>its own versions</b> of the game's UI movies - the radial menu, the HUD, the motion tracker's screen, the pause menu and the rest - which the game uses only while that level is played. Every other level, and the main campaign, keeps the game's own UI.</p>
+		<p>That's how a custom level, or a mod, gets a UI of its own. The game opens movies such as the radial menu itself, so until now the only way to change them was to change them for every level.</p>
+    </section>
+
+	<section class="docs-section" id="level-ui-files">
+		<h2 class="section-heading">Giving a Level Its Own UI</h2>
+		<p>A level keeps its own UI movies in a <code>UI</code> folder inside its own folder, each named as the game names the movie it replaces: <code>DATA/ENV/PRODUCTION/MY_LEVEL/UI/RADIALMENU.GFX</code>, or <code>DATA/ENV/MY_LEVEL/UI/RADIALMENU.GFX</code> for a level made with <a href="/docs/create-level/">Create Level</a>. Because they live with the level, they go wherever the level goes: a mod made from the level carries them, and players get them when they install it.</p>
+		<p>These are the movies a level can replace - the ones the game opens itself:</p>
+		<ul>
+			<li><code>RADIALMENU.GFX</code> - the radial menu (hold Q: inventory and items)</li>
+			<li><code>AGGREGATE.GFX</code> - the HUD (prompts, pickups, health, messages)</li>
+			<li><code>WEAPONSTUFF.GFX</code> - the weapon HUD (crosshair, ammo, reloading)</li>
+			<li><code>MOTIONTRACKER.GFX</code> - the motion tracker's screen</li>
+			<li><code>HUB.GFX</code> - the hub (Tab: map, inventory, logs, missions)</li>
+			<li><code>CRAFTINGSCREEN.GFX</code>, <code>SUBTITLES.GFX</code>, <code>PAUSEMENU.GFX</code>, <code>GAMEOVERMENU.GFX</code> and <code>LOADINGSCREEN.GFX</code></li>
+			<li>the computer terminal, keypad, access tuner, rewire, reaction and minigame screens, the video player on in-world screens, and the main menu, title, splash, brightness and credits screens</li>
+		</ul>
+		<p>Start from the game's own version: export it (here in Edit UI, or with <b>Export Game's...</b> in the window below), change it with a tool such as JPEXS, and give it to the level. A level's movie can still use the game's own images, as it's read from the same place in <code>UI.PAK</code> as the game's.</p>
+    </section>
+
+	<section class="docs-section" id="level-ui-window">
+		<h2 class="section-heading">The Level UI Overrides Window</h2>
+		<p>Open <b>View → Level Config → Level UI Overrides</b> for the level you have open, or click <b>Edit...</b> beside the level's UI line in <a href="/docs/launch-game/#level-ui">Launch Game</a> for the level picked there. It lists every movie a level can replace, and whether the level brings its own version - shown in bold - or uses the game's:</p>
+		<p><img src="img/level-ui-overrides.png" alt="The Level UI Overrides window for UIO_A: the radial menu shown in bold as the level's own, 159 KB, and every other movie as the game's own, with Open Folder, Import, Export Game's, Export, Remove and Close along the bottom." width="100%"></p>
+		<p class="text-muted small"><i>A level with its own radial menu: every other movie is the game's.</i></p>
+		<ul>
+			<li><b>Import...</b> (or double-click a row) - give the level its own version of the selected movie: a <code>.gfx</code>, or the <code>.swf</code> it is made from. It's copied into the level's <code>UI</code> folder under the game's name.</li>
+			<li><b>Export Game's...</b> - save the game's own version of the movie, as a starting point.</li>
+			<li><b>Export...</b> - save the level's version.</li>
+			<li><b>Remove</b> (or Delete) - take the level's version out: the game's own is used again.</li>
+			<li><b>Open Folder</b> - open the level's <code>UI</code> folder.</li>
+		</ul>
+		<p>A file in the folder that isn't named as one of the game's movies is listed above the table as not used. Changes are used from the next time the game is launched into the level.</p>
+    </section>
+
+	<section class="docs-section" id="level-ui-launching">
+		<h2 class="section-heading">When the Game Uses Them</h2>
+		<p>A level's own UI goes in when the game is launched into that level from OpenCAGE: with <a href="/docs/launch-game/#level-ui">Launch Game</a>, with <b>Launch Mod</b> in the <a href="/docs/installing-mods/#launch-mod">Mod Manager</a>, when <b>Open Game On Save</b> starts it after a save, or by the <a href="/docs/ai-assistants/">AI assistant</a> tools. Launch Game says which movies the level brings, under its UI tweaks:</p>
+		<p><img src="img/launch-game-level-ui.png" alt="The Launch Game window with UIO_A picked. Under the UI tweaks, a line reads: This level's own UI: Radial menu. An Edit link sits beside it." style="max-width:100%;width:462px"></p>
+		<p>They come out again as soon as anything else is launched, when the game closes (OpenCAGE watches the game it started, and takes them out a few seconds after it has gone), or the next time OpenCAGE starts if it was closed first - so a level's UI is only in the game while that level's launch is running. The game's own files in <code>UI.PAK</code> are never changed: the level's movies go in beside them under names of OpenCAGE's own, which Edit UI and the <a href="/docs/installing-mods/">Mod Manager</a> don't list, and which never end up in a mod you create.</p>
+		<p><b>UI tweaks.</b> Where a level brings its own version of a movie one of the <a href="#launch-game">Launch Game UI tweaks</a> also changes - the pause menu and Debug Checkpoints, the main menu and Level Select, the loading screen and Quicker Loadscreen, the game-over screen and Quit Option On Deathscreen - the level's version is used, and Launch Game says so ("Used instead of Debug Checkpoints").</p>
+    </section>
+
+	<section class="docs-section" id="level-ui-limits">
+		<h2 class="section-heading">Limits</h2>
+		<ul>
+			<li>The game has to be started from OpenCAGE for a level's UI to be used. Started from Steam, GOG Galaxy or the Epic Games launcher, it shows the game's own UI.</li>
+			<li>The UI is chosen when the game is launched: if the game moves on to another level in the same session, it keeps the UI it was launched with.</li>
+			<li>Only the movies listed above can be replaced. Movies those load themselves - the hub's pages, such as its inventory and map - and images of a level's own can't be added on their own yet.</li>
+			<li>Launching works with the Steam, GOG and Epic Games Store versions of the game.</li>
+		</ul>
     </section>
 </article>
 

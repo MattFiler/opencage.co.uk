@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Replace Weapon Model</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Put a model of your own on a weapon or held item - first person, third person and pickup in one go - keeping its retail animation.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Replace Weapon Model" />
+	<meta name="twitter:description" content="Put a model of your own on a weapon or held item - first person, third person and pickup in one go - keeping its retail animation." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#space"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Making the Model</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#window"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Window</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#parts">Parts and Bones</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#targets">First Person, Third Person and Props</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#npcs">Only for Some NPC Types</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#clearance">Clearance Check</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#changes"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>What It Changes</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#limits">Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Replace Weapon Model</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><b>Replace Weapon Model</b> puts a model of your own on one of the game's weapons or held items - the shotgun, the revolver, the flare, the medikit and the rest - in the player's hands, in NPCs' hands and as the pickup on the floor, all in one go. The weapon keeps everything else it had: its animations (a pump still racks when you fire, a flare's cap still comes off), its sounds, its damage and its scripts.</p>
+		<p>Open it by right-clicking a weapon's composite in the composite browser - <code>Required_Assets\Weapons\Shotgun\Base</code>, say - and choosing <b>Replace Weapon Model...</b>, or from <b>Level Tools → Replace Weapon Model...</b> in the <a href="/docs/model-editor/">Model Editor</a>.</p>
+		<p>It changes the weapon's composites in the open level (each level carries its own copies of them), so it never touches the game's shared files. It reaches the game with a <a href="/docs/save-and-build/">Save and Build</a>.</p>
+		<p><a href="img/replace-weapon-model.png" class="lightbox"><img class="figure-img img-fluid shadow rounded" src="img/replace-weapon-model.png" alt="The Replace Weapon Model window" title="The Replace Weapon Model window"/></a></p>
+    </section>
+</article>
+
+<article class="docs-article" id="space">
+    <header class="docs-header">
+<h1 class="docs-heading">Making the Model</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A weapon is drawn part by part - the shotgun's body, its pump, the shell the hand loads - and each part is carried by a bone of the weapon's own small skeleton, which the weapon's animations move. Your model has to be built where the retail weapon is, so that it sits in the hands the same way.</p>
+		<p>Press <b>Export Reference...</b> to write the retail weapon as a model file (glTF, FBX, OBJ or COLLADA): one mesh per part, named <code>REF_&lt;PART&gt;</code> (<code>REF_PUMP</code>, <code>REF_SHELL</code>...), the third-person model as <code>REF_TP_&lt;PART&gt;</code>, and an empty for each marker (<code>REF_MARKER_MUZZLE_POS_MARKER</code> is where shots come from). Open it in your modelling program and build or line up your weapon over it:</p>
+		<ul>
+			<li>Keep the reference's scale and position: don't move it, move your model.</li>
+			<li>Name a mesh after the part it should ride on - a mesh called <code>PUMP</code> is put on the shotgun's pump, so it racks with the gun. Everything else goes on the main body.</li>
+			<li>You can leave the reference meshes in the file: anything named <code>REF_...</code> is ignored when the model is read.</li>
+		</ul>
+		<p>Export it in the same format you imported the reference in, and pick it as the window's <b>Model</b>. Small corrections don't need a trip back to your modelling program: <b>Offset</b> and <b>Rotation</b> move the model in the weapon's space (for the guns X runs along the barrel and Z is up), and <b>Scale</b> resizes it.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="window">
+    <header class="docs-header">
+<h1 class="docs-heading">The Window</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Pick the <b>Weapon</b> and the <b>Model</b>. The three views on the right show the retail first-person weapon in grey (parts that will be hidden fade out) with your model over it in orange - side, top and front - with the markers as red dots, so you can see straight away whether the grip, the pump and the barrel line up.</p>
+		<p><b>Check Plan</b> works out everything the replace would do and lists it below without changing anything: what happens to each part, which models and materials are made, which markers move and where to, and the clearance check. <b>Replace</b> makes it. Imported models can't be undone (they stay in the level); the changes to the weapon's parts and markers are ordinary undo steps.</p>
+	</section>
+
+	<section class="docs-section" id="parts">
+		<h2 class="section-heading">Parts and Bones</h2>
+		<p>The table lists each part of the first-person weapon: the bone that carries it, the animations that move it (with how far), whether a script shows or hides it, whether it's shown now, and what will happen to it:</p>
+		<ul>
+			<li><b>replace</b> - the part draws your meshes. A mesh named after the part goes there by itself; type mesh names in the <b>Meshes</b> column to choose.</li>
+			<li><b>keep</b> - the retail part stays as it is. By default a loose object the animation carries is kept - the shell the shotgun's reload loads, a revolver's rounds, the medikit's needle, a part a script shows and hides - because the animation needs it whatever the gun looks like; the clearance check says if it pokes out of your model.</li>
+			<li><b>hide</b> - the retail part is hidden. By default the other parts are hidden, moving ones too (a pump's knobs, an ejection port cover): they are details of the retail shape. The table shows what moves them, so to keep a movement, put a mesh of yours on that part.</li>
+			<li><b>show</b> - a hidden part is shown again.</li>
+		</ul>
+		<p>The part keeps its place in the weapon - its bone - so your geometry is moved exactly as the retail part was. Hidden parts aren't deleted: set a part to <b>show</b> and press <b>Apply Visibility Only</b> to bring it back without importing anything.</p>
+	</section>
+
+	<section class="docs-section" id="targets">
+		<h2 class="section-heading">First Person, Third Person and Props</h2>
+		<p>A weapon is drawn by several composites, and the list under the table says which will change:</p>
+		<ul>
+			<li><b>first person</b> - <code>Base</code>, the player's weapon. Your model is imported for it with its own copies of its materials (named <code>..._FP</code>), set up the way the game's first-person weapons are, so it draws without clipping into walls and in front of the player's arms.</li>
+			<li><b>third person</b> - <code>Base_TP</code>, the weapon in NPCs' hands (for thrown items, also the one that flies and lands, and often the pickup). All of your model goes on its main part.</li>
+			<li><b>pickup</b> and <b>dropped</b> - props elsewhere that draw the same weapon, like <code>AYZ\_Props_\Inventory\Shotgun_Pickup</code> or the physics prop an NPC drops when it dies. Each prop draws its own copy of the weapon in its own position, so OpenCAGE lines the prop's retail model up with the first-person one to find where your model goes; the figure beside it says how well they matched. A prop that doesn't match well isn't ticked. Untick any you want left alone.</li>
+		</ul>
+		<p>A prop with a physics body of its own (a dropped gun, a thrown item) gets a new collision hull made from your model when its shape is very different from the retail one, so it lands and rests on your model's shape rather than the old one's (<b>Physics</b>: auto, hull or keep).</p>
+		<p><b>Muzzle</b>: with <b>auto</b>, where the shots come from - the muzzle marker, with the muzzle flash, smoke and lights placed within 12 cm of it, in the weapon and in the composites that place it - moves by as much as your barrel is longer or shorter than the retail one, measured along the line the muzzle marker points down. A barrel the same length moves nothing. <b>keep</b> leaves them where they are.</p>
+	</section>
+
+	<section class="docs-section" id="npcs">
+		<h2 class="section-heading">Only for Some NPC Types</h2>
+		<p>Every NPC carrying a weapon draws the same third-person composite, so by default they all get your model. To give it to some of them only, tick them in the list beside the targets. OpenCAGE copies the weapon those NPC types carry (<code>NPC_Shotgun_Standard</code>, say) and its <code>Base_TP</code> under the <b>Prefix</b> folder, switches just those NPC types to the copies (as Create Composite Variant does) and puts your model on the copy. Everything else about the weapon - damage, accuracy, reloads, sounds - stays the retail one.</p>
+	</section>
+
+	<section class="docs-section" id="clearance">
+		<h2 class="section-heading">Clearance Check</h2>
+		<p>The parts you keep still move with the weapon's animations - the shotgun's shell is carried from the hand into the gun on every reload. If your model is a different shape, a kept part can poke through it. The check plays every animation of the weapon's skeleton, frame by frame, and measures how far each kept part rises out of the top of your model, or out of its sides, while it is inside it - and the same on the retail weapon, so you can tell what retail already does. It says when and by how much, and how much to raise your model (Offset Z) to cover it; or set the part to hide.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="changes">
+    <header class="docs-header">
+<h1 class="docs-heading">What It Changes</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li>New models under the <b>Prefix</b> folder (<code>WEAPONS\SHOTGUN</code> by default): <code>FP_&lt;PART&gt;</code> for each first-person part you replace, <code>TP_&lt;PART&gt;</code>, and one per prop. Replacing again replaces them and removes the old ones once nothing draws them.</li>
+			<li>Materials made from your model's own, and their first-person copies (<code>..._FP</code>).</li>
+			<li>The weapon's parts draw the new models (the parts themselves, and the bones carrying them, are the retail ones); retail parts you hide are hidden; markers and effects near the muzzle move.</li>
+			<li>With NPC types chosen, copies of their weapon composites; with a new hull, a new physics system.</li>
+		</ul>
+		<p>All of it is in the open level: the game's shared files aren't touched, and other levels keep the retail weapon.</p>
+	</section>
+
+	<section class="docs-section" id="limits">
+		<h2 class="section-heading">Limits</h2>
+		<ul>
+			<li>The hands are the retail animation's: they grip where the retail grip, pump and trigger are, so build your grip and pump there.</li>
+			<li>NPCs hold their weapons on the gameplay skeleton's hand, whatever size they are drawn.</li>
+			<li>A skinned model comes in unskinned, as it sits in its file; a part only moves if the weapon's skeleton moves it, so moving parts the retail weapon doesn't have can't be added here.</li>
+			<li>Ammo, damage, sounds and the HUD icon are the weapon's own: change those in the <a href="/docs/configs/">configs</a> (shared by every level).</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE has the same feature as three tools: <code>describe_weapon</code> (every weapon of the level, or one with its parts, the bones and animations that move them, its markers, props and NPC types), <code>export_weapon_reference</code> (the retail weapon as a file to model against) and <code>replace_weapon_model</code> (the replace; <code>dry_run</code> lists the whole plan step by step with the clearance check; with no <code>path</code> it only shows or hides parts).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/model-editor/">Model Editor</a> - importing models and the formats it reads</li>
+			<li><a href="/docs/material-editor/">Material Editor</a> - the materials it makes, and draw passes</li>
+			<li><a href="/docs/physics-editor/">Physics Editor</a> - physics systems and hulls</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - taking it to the game</li>
+		</ul>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

@@ -98,6 +98,11 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#previewing">Previewing</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#in-game">Previewing in the Game</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#keyframing-viewport">Keyframing from the Viewport</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#path-tools"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Path Tools</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#fly">Fly Along a Path</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#ride-along">Ride Along With</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#simplify">Simplify Keys</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#sync-clip"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Keeping a Clip in Step</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#saving"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Saving &amp; Undo</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related</a></li>
 
@@ -324,6 +329,65 @@
 	</section>
 </article>
 
+<article class="docs-article" id="path-tools">
+    <header class="docs-header">
+		<h1 class="docs-heading">Path Tools</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><b>Path Tools</b> (the button beside <b>Bezier curves</b>, and the bottom of the track list's right-click menu) key whole moves for you: flying something along a path, making one thing ride along with another, and thinning out keys. Each is one undo step, and the window picks up the result straight away.</p>
+	</section>
+
+	<section class="docs-section" id="fly">
+		<h2 class="section-heading">Fly Along a Path</h2>
+		<p>Keys an entity (a camera, a ship's composite instance, a model) flying through points, the way an aircraft flies: its nose follows the path, it <b>banks into turns</b> (tilted so its "up" points along the lift the turn needs, like a coordinated turn, scaled and limited by <b>Max bank</b>), and its speed follows a plan. Keys only go where the curve needs one, within the <b>key tolerance</b>, so a 30 second loop is a few hundred keys rather than one a frame.</p>
+		<ul>
+			<li><b>Through</b>: the entity's own position keys (key a few rough positions, for example by moving it in <a href="#animation-mode">Animation Mode</a>, then fly it smoothly through them), or the points of a <code>SplinePath</code> in the same composite (draw one with the spline editor's Edit in Viewport).</li>
+			<li><b>Duration</b> (0 takes the span of its own keys) or <b>Speed</b>; <b>Closed loop</b> joins the end back to the start seamlessly, for an animation that restarts itself; <b>Ease</b> starts from rest and stops at the end.</li>
+			<li><b>Bank into turns</b>, <b>Max bank</b> and <b>Bank scale</b> (1 is the physical bank for the speed and the turn), <b>Keep the nose level</b> through climbs and dives, <b>Attitude lag</b> (a heavy craft's attitude trails the manoeuvre by this many seconds) and <b>Speed gained per m of dive</b> (dives fast, climbs slow).</li>
+		</ul>
+		<p>The result reports the flight's length and duration, its speed range, the biggest bank (and when), the load in g and how closely the keys follow it. The same is the <code>fly</code> option of the AI assistant tools <code>animate_camera_path</code> and <code>create_camera_animation</code>.</p>
+		<p><img src="img/path-tools-fly.jpg" alt="Fly Along a Path: the entity, through its own position keys, duration, speed, start, closed loop, ease, bank into turns, max bank, bank scale, keep the nose level, attitude lag, speed gained per metre of dive and the key tolerances; the result below." style="max-width:100%;width:560px"></p>
+		<p><img src="img/fly-pass.jpg" alt="In game: a test ship banked into its turn, with a seated character model and a box riding on it." style="max-width:100%;width:760px"></p>
+	</section>
+
+	<section class="docs-section" id="ride-along">
+		<h2 class="section-heading">Ride Along With</h2>
+		<p>Keys one entity with another's motion, so it moves, turns and banks with it frame for frame on the same clock: a pilot in a cockpit, a light or an emitter on a vehicle, a camera mounted on a ship. (A camera cannot be attached by a link, and an animated character trails a keyed vehicle by a frame or two - which is why a <a href="/docs/animation-editor/#bake-pose">baked pose</a> rides better.)</p>
+		<ul>
+			<li><b>Rider</b>: anything with a position directly in the animation's composite. <b>Rides with</b>: something the animation already moves.</li>
+			<li><b>Offset</b>: keep where the rider is now relative to the leader (at <b>Offset taken at</b>), or none - the rider was modelled in the leader's own space, so it simply takes the leader's keys, copied key for key.</li>
+		</ul>
+		<p>With an offset the rider's keys are worked out from the leader's motion and fitted within the key tolerance. Keys on an entity inside a composite instance apply in the animation's own composite's space (the instances in between do not move them), which is how the game plays them and how the editor's previews, Animation Mode and world-space tools show and write them; the AI assistant tool is <code>ride_along</code>. A composite instance that holds animations of its own (another CAGEAnimation, a <code>RotateInTime</code>) freezes them while it is keyed: Path Tools warns, as Level Check does.</p>
+	</section>
+
+	<section class="docs-section" id="simplify">
+		<h2 class="section-heading">Simplify Keys</h2>
+		<p>Thins the keys of every track (or one entity's) to the fewest of its own keys that play within a tolerance of how the animation plays now - checked 240 times a second as the game plays the curves, and at every key that goes. Positions in millimetres, angles in degrees, other values in their own units (by default 0.1% of each track's range). Stretches nothing was taken from keep their exact tangents, so they play exactly as before, and cuts (two keys a fraction of a second apart) are kept. <b>Check</b> reports what would go without changing anything. A key a frame from an exporter typically comes down to a tenth or less; the AI assistant tool is <code>simplify_keys</code>.</p>
+		<p><img src="img/path-tools-simplify.jpg" alt="Simplify Keys: tracks of, positions, angles and other values tolerances; the result - 121 keys down to a handful within the tolerance." style="max-width:100%;width:560px"></p>
+	</section>
+</article>
+
+<article class="docs-article" id="sync-clip">
+    <header class="docs-header">
+		<h1 class="docs-heading">Keeping a Character Clip in Step</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A character's clip (<code>CMD_PlayAnimation</code>) runs on a clock of its own, and the game lets it advance at most 1/24 of a second each frame, while a <code>CAGEAnimation</code> advances by the whole frame. Every frame that takes longer than that — a hitch, a slow PC — puts the character a little further behind the cutscene for good: an actor drifts off the vehicle it is riding, or lands after the camera has cut away.</p>
+		<p>Right-click a <code>CMD_PlayAnimation</code> in the flowgraph (or in the entity list) and choose <b>Sync to a CAGEAnimation…</b>. Pick a <code>CAGEAnimation</code> in the same composite and press <b>Sync</b>: the command's <code>ExternalTime</code> is linked to it, so the clip's time is the <code>CAGEAnimation</code>'s time on every frame, however the frame rate goes. <b>Clip starts at</b> plays the clip's first frame that many seconds into the <code>CAGEAnimation</code> (its <code>ExternalStartTime</code> is linked to a <code>VariableFloat</code> holding it, named after the command). <b>Unsync</b> takes the links off. It's one undo step.</p>
+		<p><img src="img/sync-clip.jpg" alt="The Sync to a CAGEAnimation dialog for LeapClip: the CAGEAnimation Cine chosen, the clip starting at 0 s, and notes saying it is synced, when the clip plays and that the command still has to be started." style="max-width:100%;width:536px"></p>
+		<p>In game, a synced clip's time is the <code>CAGEAnimation</code>'s exactly; with the game's steps forced to 15 a second (the Debug Menu's <code>game.fixed_step_fps</code>), an unsynced copy of the same clip started with it had fallen to 0.625 of the time (2.83 s against 4.53 s) — the drift a slow PC gets.</p>
+		<ul>
+			<li>The link sets the clip's clock, not when it plays: still start the command (through its <code>TriggerBindCharacter</code>) when the <code>CAGEAnimation</code> starts.</li>
+			<li>The command only fires <code>finished</code> once the <code>CAGEAnimation</code>'s time has passed the end of the clip, so the <code>CAGEAnimation</code> has to run that long; the dialog says when that is.</li>
+			<li>To hold a character in the clip's last pose rather than handing it back to its AI, keep its clock just short of the clip's end — link <code>ExternalTime</code> to a <code>VariableFloat</code> keyed in the <code>CAGEAnimation</code> that stops there, rather than to the <code>CAGEAnimation</code> itself: the command never finishes, so the character never snaps back. The XENO cutscene held its paired kill and climb clips that way.</li>
+			<li>Only <code>CMD_PlayAnimation</code> takes a clock. An additive clip — one that layers over what the character is doing — belongs on <code>CHR_PlaySecondaryAnimation</code>, and the dialog says so when the command plays one.</li>
+		</ul>
+		<p>A clip that moves the character somewhere also wants importing as one that <a href="/docs/animation-editor/#import-marker">travels at a marker</a>. The <a href="/docs/cinematic-shot-builder/">Cinematic Shot Builder</a>'s clip sync does the same for every character in a shot list. The AI assistant tool is <code>sync_clip_to_animation</code>; in game, the Debug Menu's <code>scripts.list_animations</code> (the <code>CAGEAnimation</code>'s time) and <code>anim.report</code> (the character's clip) read the same.</p>
+	</section>
+</article>
+
 <article class="docs-article" id="saving">
     <header class="docs-header">
 		<h1 class="docs-heading">Saving &amp; Undo</h1>
@@ -333,6 +397,7 @@
 		<p>There is nothing to save. Every edit — a keyframe moved, a track added, an event renamed, a binding changed — is written to the <code>CAGEAnimation</code> as you make it, and <code>anim_length</code> is kept up to date from the timeline. The inspector shows a new length, in bold as a changed value, a moment after you set it, while this window is still open. <b>Close</b> just closes the window (and leaves Animation Mode if it's on).</p>
 		<p>Each edit is an undo step in the main editor: <b>Edit → Undo</b> (or <b>Ctrl+Z</b> with the main window focused — the shortcut doesn't work inside this window) takes it back even while this window is open, and the window picks up the restored tracks. A gizmo drag in Animation Mode counts as one step, not one per value it recorded.</p>
 		<p>An event's pins on the <code>CAGEAnimation</code> node exist for as long as some keyframe uses that event name; removing the last one removes the forward and reverse pins. Deleting events (with the inspector's <b>Delete Event</b> button, the <b>Delete</b> key or the graph's right-click menu), or deleting a whole event track, warns first if any of the pins going away still have flowgraph connections. Renaming an event doesn't — so check the node after that.</p>
+		<p id="deleting-targets">Deleting an entity the animation keys, or an instance holding one, also takes the tracks that played on it: their bindings and the curves only they played go in the same undo step, from the editor's <b>Delete</b> and from an AI assistant's <code>delete_entities</code> alike. So a script that deletes and re-creates what it animates no longer leaves dead tracks behind that grow the animation every time. A curve another binding still plays stays, and so do event tracks, whose events are the animation's own pins. <b>Undo</b> puts the tracks back. Tracks left behind by deletes in older versions are listed by the <a href="/docs/level-check/">Level Check</a> as dead animation tracks.</p>
     </section>
 </article>
 

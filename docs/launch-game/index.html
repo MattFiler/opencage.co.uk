@@ -96,6 +96,10 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#unlock-mouse">Unlock Mouse</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#possess-characters">Possess Characters</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#ui-mods"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>UI Tweaks</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-ui">The Level's Own UI</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#crash-triage"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Crash Triage</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#crash-dumps">Crash Dumps</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#known-crashes-file">Adding Crashes</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#scripting-helpers"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Runtime Utils</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#keys"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Keys</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#settings-file"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Settings File</a></li>
@@ -126,8 +130,8 @@
 		<p>The window, shown below, has the level to start in along the top: <a href="#starting-level">Load straight into</a>, with the level list beside it. Under that are three groups of options, each in two columns:</p>
 		<ul>
 			<li><a href="#debug-tools">Debug tools</a>: <b>Debug Menu</b> and its key, <b>Don't write saves</b> set in beneath it, and <b>Hot reload</b> and its key on the left; <b>Debug entities</b>, <b>Live Link</b> and <b>Error log</b> (set in beneath it) on the right.</li>
-			<li><a href="#game-options">Game options</a>: <b>Cap FPS</b> and its frame rate, <b>Unlock mouse</b> and its key, and <b>Possess characters</b> and its key on the left; <b>Constant ambient lighting</b>, <b>No HUD</b> and <b>Current-gen script fixes</b> on the right.</li>
-			<li><a href="#ui-mods">UI tweaks</a>: <b>Debug Checkpoints (in Pause Menu)</b> and <b>Level Select (in Main Menu)</b> on the top row, <b>Quicker Loadscreen</b> and <b>Quit Option On Deathscreen</b> beneath them.</li>
+			<li><a href="#game-options">Game options</a>: <b>Cap FPS</b> and its frame rate, <b>Unlock mouse</b> and its key, and <b>Possess characters</b> and its key on the left; <b>Constant ambient lighting</b>, <b>No HUD</b>, <b>Current-gen script fixes</b> and <b>Allow larger animation memory</b> on the right.</li>
+			<li><a href="#ui-mods">UI tweaks</a>: <b>Debug Checkpoints (in Pause Menu)</b> and <b>Level Select (in Main Menu)</b> on the top row, <b>Quicker Loadscreen</b> and <b>Quit Option On Deathscreen</b> beneath them, then a line saying which UI movies the level picked brings of its own, with <b>Edit...</b> beside it (see <a href="#level-ui">The Level's Own UI</a>).</li>
 		</ul>
 		<p><b>Start Alien: Isolation</b> is the button along the bottom. Hover over any option for a line on what it does. The Debug tools, Cap FPS, Unlock mouse and Possess characters run in OpenCAGE's <a href="#scripting-helpers">runtime utils</a>, which work with the Steam, GOG and Epic Games Store versions only, so on other installs they're greyed out. A dropdown beside an option is greyed out until its box is ticked. On the Steam install pictured, everything is available.</p>
 		<p>The first time you open the window, <b>Debug Menu</b>, <b>Debug entities</b>, <b>Live Link</b>, <b>Current-gen script fixes</b>, <b>Cap FPS</b> and <b>Unlock mouse</b> are ticked, and the rest aren't. After that, each option stays as you last left it. <b>Load straight into</b> is ticked whenever you have a level open, with that level picked.</p>
@@ -235,6 +239,7 @@
 		<ul>
 			<li><b>Constant ambient lighting</b>: the game renders in “constant ambient” mode, with every surface evenly lit (essentially full-bright).</li>
 			<li><b>No HUD</b>: the game draws no HUD, which is useful for screenshots. It also hides UI popups, so some actions may become impossible.</li>
+			<li><b>Allow larger animation memory</b>: doubles the game's animation memory. A character only spawns once the resident clips of its animation set fit the game's 21.5 MB resident animation memory beside every other set in use (the player's, the humans', the alien's...); a set that doesn't fit never loads, and its characters silently never spawn. Custom animation sets and new animation contexts need this. It patches <code>AI.exe</code> (every level, from the game's next start), so players of a mod that needs it need it too: the mod declares it in its launch options. The Level Check (Save &amp; Build's warnings) adds up the sets a level's characters use and says when they need it, with a button that turns it on. MCP: <code>launch_options</code> <code>larger_animation_memory</code>.</li>
 			<li><b>Current-gen script fixes</b>: patches out the current-gen script optimisations, so script functionality they leave switched off in the PC build runs. The game wrongly still honours a “current gen” script flag; in the shipped levels the patch brings back things like additional dynamic lighting, monitors and effects. It's on by default, as edited levels need it.</li>
 		</ul>
 		<p>These three are written into the game executable the moment you tick or untick them, and again each time you open Launch Game or start the game, so a game file check or update doesn't lose them. OpenCAGE warns if it can't write, which usually means the game is still running.</p>
@@ -289,6 +294,54 @@
 		<p>Each one goes into <code>UI.PAK</code> as a file of OpenCAGE's own, beside the game's menu, and the game is pointed at it, so the game's own menu files are left as they are. The <a href="/docs/ui-editor/">UI Editor</a> doesn't list OpenCAGE's copies, and the <a href="/docs/installing-mods/">Mod Manager</a> doesn't count them as changes you've made, so they never end up in a mod you create. The change is made the moment you tick or untick a box, and made again each time OpenCAGE starts the game (a game file check puts the game's files back as they shipped), so it's in place whether you launch from this window or not. If a change can't be made in full, OpenCAGE says so and tries again the next time it starts the game. When OpenCAGE starts, any menus an older version of OpenCAGE copied over the game's are put back as the game shipped them (in the Mod Manager's copies of <code>UI.PAK</code> too), and the options you had ticked are set up this way instead.</p>
 		<p>Older versions called them <b>Enable Debug Checkpoints</b>, <b>Enable Level Selection</b>, <b>Enable Debug Loadscreen</b> and <b>Add Quit To Menu On Death</b>.</p>
     </section>
+
+	<section class="docs-section" id="level-ui">
+		<h2 class="section-heading">The Level's Own UI</h2>
+		<p>A level can carry its own versions of the game's UI movies - the radial menu, the HUD, the motion tracker's screen, the pause menu and more - kept in its own folder (see <a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a>). The line under the UI tweaks says which ones the level picked in <b>Load straight into</b> brings ("This level's own UI: Radial menu."), and <b>Edit...</b> opens that level's Level UI Overrides window.</p>
+		<p>Starting the game puts the level's movies in for that launch only: they come out again when the game closes, when anything else is started, or when OpenCAGE next starts, so every other level - the main campaign included - keeps the game's own UI. Where the level brings its own version of a menu one of the UI tweaks above also replaces, the level's is used, and the line says so ("Used instead of Debug Checkpoints").</p>
+    </section>
+</article>
+
+<article class="docs-article" id="crash-triage">
+    <header class="docs-header">
+<h1 class="docs-heading">Crash Triage</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>When a game started from OpenCAGE crashes, OpenCAGE reads the crash dump Windows saved of it. If it is a crash OpenCAGE knows, it tells you what happened and what to do about it. This works for games started from this window, from <a href="#related">Open Game On Save</a>, from the Mod Manager's <b>Launch Mod</b>, and by an AI assistant's <code>launch_game</code>. The <b>Game Crash Log</b> opens by itself when one crashes, and from the <b>Script Debugger</b> menu next to the <a href="/docs/live-link/#error-log">Runtime Error Log</a>. It lists the crashes newest first, with the level and how long the game ran, and the one picked shows the whole report: what happened, what to do, where in the game it crashed, and the dump it was read from. OpenCAGE keeps the last 20, so they are still there after OpenCAGE is closed and opened again.</p>
+		<p>In its toolbar, <b>Clear</b> empties the list (the dumps themselves are kept), <b>Open Dump...</b> reads any other crash dump of the game, such as one from a game started from Steam, <b>Show Dump File</b> shows the picked crash's dump in Explorer, and <b>Copy</b> copies its report. Turn off <b>Open on Crash</b> to stop it opening by itself.</p>
+		<p>OpenCAGE knows these crashes:</p>
+		<ul>
+			<li><b>The 19th character</b>: the game holds 18 characters at once, the player included, and a dead body keeps its place until it is despawned. Keep the characters that can be alive or lying dead at once to 18.</li>
+			<li><b>The alien has no vents to retreat into</b>: the alien tried to go backstage (after being flamed, sent away, or an ambush), but the level has no <code>PathfindingAlienBackstageNode</code>. Give it vents, then Save &amp; Build with the navmesh baker on. Save &amp; Build warns about this one.</li>
+			<li><b>A human NPC in combat with no cover data</b>: the level's cover grid is empty. Save &amp; Build the level in this version of OpenCAGE.</li>
+			<li><b>An NPC despawned while taking cover</b>: stop its AI first (<code>CMD_Idle</code> with <code>override_all_ai</code>), then despawn it about a second later.</li>
+			<li><b>A SimpleWater with no renderable</b>: the water has lost its model. Save &amp; Build in this version of OpenCAGE, or give the water its model again.</li>
+			<li><b>A HUD movie the game can't drive</b>: a replaced HUD movie lacks something the game calls in it. Put the game's own movie back, then fix the replacement.</li>
+			<li><b>A display model with no animated model</b>: import the display model again with its skeleton set, or point the character back at a retail display model.</li>
+			<li><b>Over 2048 lights drawn at once</b>: draw fewer lights at once, with zones, occluders, or fewer small lights.</li>
+			<li><b>A material with an empty texture slot</b>: Save &amp; Build in this version of OpenCAGE, or give the material a texture in that slot again.</li>
+			<li>A crash inside OpenCAGE's <a href="#scripting-helpers">runtime utils</a>, or inside the graphics driver.</li>
+		</ul>
+		<p>Each match says how sure it is. <b>Certain</b> means the game stopped at the very instruction this crash stops at. <b>Likely</b> means it crashed in the code this crash happens in. <b>Possible</b> means it crashed in code this crash goes through, but that alone does not prove it. A crash OpenCAGE doesn't know still gets where it happened (a place in <code>AI.exe</code> and which version of the game it is), and the addresses on its stack. It works for the Steam, GOG and Epic Games Store versions of the game.</p>
+	</section>
+
+	<section class="docs-section" id="crash-dumps">
+		<h2 class="section-heading">Crash Dumps</h2>
+		<p>Windows only saves a crash dump when its <b>LocalDumps</b> setting is on, which it isn't on most PCs. The line at the bottom of the Game Crash Log says whether it is on for the game. <b>Turn On Crash Dumps...</b> explains what it changes and asks first. When the game crashes, Windows then saves a <code>.dmp</code> file of about 30 MB to <code>%LOCALAPPDATA%\CrashDumps</code> and keeps the newest 10. The file holds the game's threads, the modules it had loaded and parts of its memory, which can include file paths on your PC. Nothing is sent anywhere. Turning it on adds one registry key for every copy of the game on the PC, <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\AI.exe</code>, so Windows asks for administrator permission. <b>Turn Off Crash Dumps...</b> removes that key again. Dumps already saved are kept.</p>
+	</section>
+
+	<section class="docs-section" id="known-crashes-file">
+		<h2 class="section-heading">Adding Crashes</h2>
+		<p>You can add crashes of your own to <code>%LOCALAPPDATA%\OpenCAGE\known_crashes.txt</code>, in the same plain text format as OpenCAGE's own list (see <code>Scripts\CrashTriage\CrashTable.cs</code> in the source). One with the same id replaces OpenCAGE's. Addresses are hex offsets from where <code>AI.exe</code> is loaded, and each version of the game needs its own. A <code>site</code> line is the stretch of code the crash happens in (its start, its length, then any exact addresses a real crash stopped at), and an optional <code>via</code> line is code found on the stack on the way to it:</p>
+<pre><code>[my_crash]
+title: What it is, in a few words
+cause: What happened.
+fix: What to do about it.
+site: gog 3D0420 3F0 3D04F6
+via: gog 30C080 180</code></pre>
+		<p>AI assistants have the same report: <code>launch_game</code> puts it in its error when a <code>wait_for</code> ends in a crash, and as <code>previous_crash</code> in the next launch's result. <code>crash_triage</code> reads the last crash, any dump, or the list of known crashes.</p>
+	</section>
 </article>
 
 <article class="docs-article" id="scripting-helpers">

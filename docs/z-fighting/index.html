@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Find Z-Fighting</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE&#39;s z-fighting finder: surfaces drawn over each other at the same depth flicker in game - find them between placed models or inside one model, see each one, and push the top one out or sink the one underneath, checked first and undone in one step.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Find Z-Fighting" />
+	<meta name="twitter:description" content="OpenCAGE&#39;s z-fighting finder: surfaces drawn over each other at the same depth flicker in game - find them between placed models or inside one model, see each one, and push the top one out or sink the one underneath, checked first and undone in one step." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#finding"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Finding It</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level">In the Level</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#model">In One Model</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#kinds">What Is Listed</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#fixing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Fixing It</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#push-sink">Push or Sink</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#what-moves">What Moves</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#preview">The Preview</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#how-close"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>How Close Is Too Close</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#edges"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Ground Meeting Walls</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Find Z-Fighting</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Two surfaces that face the same way and lie in (nearly) the same place are drawn at the same depth. The graphics card can't tell which is in front, so it picks one or the other from pixel to pixel, and the choice changes as the camera moves: the overlap <b>flickers</b> in stripes and speckles. This is called <b>z-fighting</b>. It happens when a poster is placed flat against a wall, a floor piece is laid at exactly the floor's height, two kit pieces overlap, a slab is tilted through the floor, or an imported model has a decal or a strip of ground modelled into the same plane as another mesh.</p>
+		<p>When the two are exactly level the game usually draws only the one it drew first, so the other one simply never shows - a sign laid on a floor at the floor's height is invisible. A few tenths of a millimetre apart, it stripes further away.</p>
+		<p><b>Level Tools → Find Z-Fighting...</b> in the <a href="/docs/model-editor/">Model Editor</a> finds these places among the models placed in your level, and <b>right-click → Find Z-Fighting...</b> in the <a href="/docs/model-editor/">Model Editor</a> finds them inside one model. Each one is shown, and <b>Fix</b> separates the two by a couple of millimetres - nobody can see the move, and the flicker is gone.</p>
+		<div class="figure"><a href="img/zfight-in-game.png"><img class="figure-img img-fluid" src="img/zfight-in-game.png" alt="Z-fighting in game before and after the fix" style="max-width:100%;"></a></div>
+    </section>
+</article>
+
+<article class="docs-article" id="finding">
+    <header class="docs-header">
+<h1 class="docs-heading">Finding It</h1>
+    </header>
+
+	<section class="docs-section" id="level">
+		<h2 class="section-heading">In the Level</h2>
+		<p>Open the Model Editor (<b>View → Model Editor</b>), click <b>Level Tools</b> under the model list and choose <b>Find Z-Fighting...</b>, pick where to search and press <b>Find</b>:</p>
+		<ul>
+			<li><b>The whole level</b> - every placed model.</li>
+			<li><b>Round the selected entity</b> - everything within the radius of the entity selected in the editor.</li>
+			<li><b>The composite on screen</b> - the composite you are editing, wherever it is placed.</li>
+		</ul>
+		<p>The search reads the level as it is in the editor, unsaved changes included: every ModelReference's drawn meshes at its place in the world. Models hidden at the start (<code>show_on_reset</code> off - a script shows them later) are left out unless <b>Models hidden at the start</b> is ticked; skinned meshes (characters) are always left out. Pairs inside one placed model are included while <b>Inside one model too</b> is ticked. Searching a whole campaign level (about 12,000 meshes and 3 million triangles) takes 20 seconds.</p>
+		<div class="figure"><a href="img/zfight-window.png"><img class="figure-img img-fluid" src="img/zfight-window.png" alt="The Find Z-Fighting window" style="max-width:100%;"></a></div>
+		<p><b>Closer than</b> is how close two surfaces have to be to count (0.5 mm by default - see <a href="#how-close">How Close Is Too Close</a>), <b>within ... degrees of parallel</b> how far from parallel they may be (3 degrees), and <b>at least ... cm&sup2;</b> leaves out overlaps smaller than that.</p>
+	</section>
+
+	<section class="docs-section" id="model">
+		<h2 class="section-heading">In One Model</h2>
+		<p>In the <a href="/docs/model-editor/">Model Editor</a>, right-click the model's tree and choose <b>Find Z-Fighting...</b>. This searches the model's own meshes against each other in the model's own space - what you want for a model you imported with decals, trim or ground modelled into it. A model's components are searched separately (they are not always drawn together).</p>
+		<div class="figure"><a href="img/zfight-model-window.png"><img class="figure-img img-fluid" src="img/zfight-model-window.png" alt="Find Z-Fighting for one model" style="max-width:100%;"></a></div>
+	</section>
+
+	<section class="docs-section" id="kinds">
+		<h2 class="section-heading">What Is Listed</h2>
+		<p>Each row is one pair of surfaces (and one way they face: a sticker wrapped round a corner is two rows). <b>Overlap</b> is the area that flickers, <b>Apart</b> how far the top one is in front of the other (negative is behind), <b>On top</b> the one lying on the other - a decal, a panel, the smaller one or the one more covered - and <b>Kind</b>:</p>
+		<ul>
+			<li><b>two placements</b> - two placed models (moved by a fix).</li>
+			<li><b>inside one model</b> - two meshes of one model (its vertices are moved by a fix).</li>
+			<li><b>crossing</b> - one passes through the other at a shallow angle: a jagged, flickering band where they cross.</li>
+			<li><b>copies</b> - each lies wholly on the other: the same thing placed twice in one place, or two versions of one object that a script shows one at a time (an open and a closed door). No move can separate copies; delete one if both are never meant to show.</li>
+		</ul>
+		<p><b>Mesh decals</b> - materials with the DECAL feature, in the 52-55 draw passes - are blended over whatever is behind them and never fight it; the game's own sit 0-3 mm off the surface they decorate. They are left out unless <b>Mesh decals on what they decorate</b> is ticked.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="fixing">
+    <header class="docs-header">
+<h1 class="docs-heading">Fixing It</h1>
+    </header>
+
+	<section class="docs-section" id="push-sink">
+		<h2 class="section-heading">Push or Sink</h2>
+		<p>Select one or more rows and press <b>Fix Selected</b>, or <b>Fix All Listed</b>. <b>Push the one on top out</b> moves the top surface forwards, along the way the other faces, until it is the clearance (2 mm by default) in front of it everywhere they overlap. <b>Sink the one underneath back</b> moves the other one away instead - lowering a ground slab under a floor, say. A crossing is cleared at its deepest point, so the whole of the moved surface ends up on its side.</p>
+		<p>The fix is one step on the undo history: <b>Edit → Undo</b> takes it all back. Save with a build to see it in game.</p>
+	</section>
+
+	<section class="docs-section" id="what-moves">
+		<h2 class="section-heading">What Moves</h2>
+		<ul>
+			<li><b>Between two placements</b>, the placement moves. Its own position is changed for an entity in the level's root, the alias that already moves it if there is one, or - for one placement of a composite placed several times - a new alias in the root that moves just that one. When both surfaces are inside the same composite every placement of it has the same problem, so the entity is moved inside the composite and every placement is fixed at once.</li>
+			<li><b>Inside one model</b>, the model's vertices move: the overlapping triangles' corners, with every vertex at the same spot so nothing tears. A mesh that lies mostly on the other one way moves whole; a mesh lying on it every way round (a copy) swells out of it instead. Positions are stored on the model's own grid, so the move is rounded up to a whole step of it. Every placement of the model changes.</li>
+			<li>A placement lying on another from opposite sides - two tiles overlapping, their tops and their undersides both level - moves the way of the bigger overlap, far enough to clear both: one pair ends up behind instead of in front, which separates it just as well.</li>
+			<li>Copies (each lying wholly on the other) are not moved: the fix tells you to delete one.</li>
+			<li>A placement is never moved more than 25 cm to clear a crossing; deeper than that, the fix says so and leaves it to you.</li>
+		</ul>
+	</section>
+
+	<section class="docs-section" id="preview">
+		<h2 class="section-heading">The Preview</h2>
+		<p>The picture shows the selected overlap straight on - the underneath surface grey, the one on top blue, where they fight red - and below it a cut through the two, now and after the fix. Before anything changes, the fix is checked by searching again with the moves made: the window says how much of the overlap would be left (nothing, normally) and whether a moved surface would land on something else, and <b>Fix All Listed</b> asks before making new overlaps.</p>
+		<div class="figure"><a href="img/zfight-preview.png"><img class="figure-img img-fluid" src="img/zfight-preview.png" alt="A planned fix" style="max-width:100%;"></a></div>
+	</section>
+</article>
+
+<article class="docs-article" id="how-close">
+    <header class="docs-header">
+<h1 class="docs-heading">How Close Is Too Close</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Measured in game with a row of panels laid over each other at 0, 0.1, 0.25, 0.5, 1, 2, 4 and 8 mm and filmed from 3 to 28 m with the camera moving: exactly level, the top panel never showed near by and striped further away; 0.1 mm apart it lost a band of itself 12 m away; 0.25 mm and more drew clean in every view. So the search looks within 0.5 mm, and the fix leaves 2 mm - the game's own overlays sit about 0.8 mm off what they decorate. In a very large outdoor level seen from far away, search with a larger gap.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="edges">
+    <header class="docs-header">
+<h1 class="docs-heading">Ground Meeting Walls</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A different problem with a similar look: ground (terrain) that runs straight into a rock or wall meets it in a hard line. Z-fighting fixes leave that line where it is. A soft edge is a strip of the ground's colour along the join, fading out up the wall.</p>
+		<p>The game's own <b>mesh decal</b> materials can draw such a strip: copy a decal material of your level (one with the DECAL feature, draw pass 52) with the <a href="/docs/material-editor/">Material Editor</a> or <code>create_material</code>, give it a diffuse texture whose <b>alpha</b> fades from opaque at the bottom to clear at the top, and place a thin strip model with it a millimetre or two off the wall, its bottom edge a little below the ground. The decal is blended over the wall and fades out with the texture's alpha. OpenCAGE does not build these strips for you yet.</p>
+		<div class="figure"><a href="img/blend-strip.png"><img class="figure-img img-fluid" src="img/blend-strip.png" alt="A faded decal strip at the foot of a wall" style="max-width:100%;"></a></div>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+<h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><code>find_z_fighting</code> (toolset <b>world</b>) - search a region (<code>region</code>, as the other world tools take it; default the whole level) or one model's own meshes (<code>model</code>). <code>gap_mm</code>, <code>max_angle</code>, <code>min_area_cm2</code>, <code>inside_models</code>, <code>include_hidden</code>, <code>decals</code>; <code>picture</code> writes a PNG of a fight. Changes nothing.</li>
+			<li><code>fix_z_fighting</code> - fix fights by the ids <code>find_z_fighting</code> gave (or <code>"all"</code>): <code>action</code> auto / push / sink, <code>clearance_mm</code>, <code>whole_mesh</code>, <code>in_composite</code>, <code>dry_run</code> to plan and check only, <code>picture</code>. One undo step; it refuses if the level changed since the search.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/model-editor/">Model Editor</a> - the model's meshes, and Find Z-Fighting for one model</li>
+			<li><a href="/docs/material-editor/">Material Editor</a> - draw passes, and why mesh decals don't fight</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - putting the fix in the game</li>
+			<li><a href="/docs/create-level/">Create Level</a> - a test room to try things in</li>
+		</ul>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

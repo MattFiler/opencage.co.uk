@@ -88,6 +88,7 @@
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#installing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Installing Mods</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#order">The Order of Your Mods</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#clashes">When Mods Change the Same Thing</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#launch-mod">Playing a Mod: Launch Mod</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#removing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Turning Mods Off</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#updating"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Updating a Mod</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#own-changes"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Your Own Changes</a></li>
@@ -167,7 +168,7 @@
 		<p><img src="img/applying.jpg" alt="A progress window saying OpenCAGE is combining two versions of BSP_TORRENS." style="max-width:100%;width:446px"></p>
 		<p>When it's done, you'll see a summary of what was combined and which version was used wherever two mods clashed:</p>
 		<p><img src="img/applied.jpg" alt="The Mods applied window, summarising that BSP_TORRENS was combined from several mods and which mod was used where two changed the same setting." style="max-width:100%;width:706px"></p>
-		<p>Your mods now show <b>Installed</b>. Start the game as you normally would and they'll be there.</p>
+		<p>Your mods now show <b>Installed</b>. Start the game as you normally would and they'll be there - or, for a mod that's made to be played, such as a new level, start it with <a href="#launch-mod">Launch Mod</a>.</p>
 		<p><img src="img/manager-installed.jpg" alt="The Mod Manager after applying: all five mods ticked and showing Installed." width="100%"></p>
 		<p>If something goes wrong part-way - a file is in use, say - nothing is changed: the Mod Manager puts everything back as it was and tells you why it stopped.</p>
     </section>
@@ -185,6 +186,18 @@
 		<p><img src="img/manager-clash.jpg" alt="Patient Alien selected. Its details list a clash: Patient Alien and Relentless Alien both change the alien's menace cooldown time, and the mod lower in the list wins." width="100%"></p>
 		<p>Everything else both mods change is still kept. If you'd rather have the other mod's version of the clashing setting, move that mod lower in the list and click <b>Apply</b> again.</p>
 		<p><b>Replacement mods.</b> The <b>Type</b> column shows how each mod installs. Most are <b>Combinable</b>, and work together as above. A <b>Replacement</b> mod installs exactly as its author made it, with nothing rebuilt, so it can't share what it changes: if another ticked mod changes the same level or file, the mod's details say so, and <b>Apply</b> won't go ahead until you untick one of them. If you've changed those levels or files yourself, your changes are set aside while the replacement mod is on, and come back when you turn it off.</p>
+    </section>
+
+	<section class="docs-section" id="launch-mod">
+		<h2 class="section-heading">Playing a Mod: Launch Mod</h2>
+		<p>Some mods are made to be played - a new level, say. Select the mod and click <b>Launch Mod</b>, beside <b>Apply</b>, and the game starts straight into the level its author chose, set up the way the mod needs:</p>
+		<p><img src="img/launch-mod.png" alt="The Mod Manager with the installed mod UI Override Test selected and the Launch Mod button beside Apply." width="100%"></p>
+		<ul>
+			<li><b>The level's own UI.</b> A mod can bring its own radial menu, HUD or other UI for its levels. It's used only while those levels are played, and the rest of your game - the main campaign included - keeps the game's own UI (see <a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a>).</li>
+			<li><b>Launch options the mod asks for</b>, such as no HUD, for that launch only: the next game you start has your own <a href="/docs/launch-game/">Launch Game</a> settings again.</li>
+		</ul>
+		<p>Launch Mod can be clicked once the mod is installed: ticked, applied, and with none of its files changed since (click <b>Repair</b> first if the Mod Manager asks). If the mod has several levels and its author didn't choose one, you're asked which to start in. Your other Launch Game settings, such as the Debug Menu or Live Link, apply as they always do, and the status line at the bottom says what was launched.</p>
+		<p>A mod's level UI only shows when the game is started into that level from OpenCAGE, with Launch Mod or Launch Game. When the game closes, or you start anything else, the game goes back to its own UI.</p>
     </section>
 </article>
 

@@ -107,6 +107,7 @@
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#level-sound-override"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Level Sound Override</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#import-wav">Importing a WAV</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#new-soundbank">Making a Soundbank</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#tune-event">Tuning an Event</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#level-sound-override-limits">What a Level Can't Replace</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#platforms"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Mac, Linux, iOS and Switch</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#metadata"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Soundbank Metadata</a></li>
@@ -285,6 +286,7 @@
 		<ul>
 			<li><b>Import WAV…</b> — makes a sound for the level from a <code>.wav</code>, in place of one of the game's or as a stream of its own — see <a href="#import-wav">Importing a WAV</a>. With a sound selected it starts on that sound; with a soundbank selected, on that soundbank's sounds. Double-clicking a row does the same.</li>
 			<li><b>New Soundbank…</b> — makes a soundbank of the level's own, with sound events new to the game — see <a href="#new-soundbank">Making a Soundbank</a>. With a soundbank made this way selected it reads <b>Edit Soundbank…</b>, to add events to it or take them out; double-clicking the soundbank does the same.</li>
+			<li><b>Tune Event…</b> — changes how one of the game's sound events plays on this level: its volume, pitch, start delay, fades, what its stop reaches, looping and how far away it can be heard — see <a href="#tune-event">Tuning an Event</a>. Events the level tunes are listed under their soundbank as <i>Tuned event</i> rows, with what changed; double-clicking one opens it, and <b>Remove</b> puts it back as the game ships it.</li>
 			<li><b>Add Files…</b> — puts a soundbank (<code>.bnk</code>, built with the game's version of Wwise) or a stream (<code>.wem</code> named for its id, such as <code>123456789.wem</code>) into the package as it is, in place of anything there with the same id.</li>
 			<li><b>Export…</b> — saves the selected soundbank, stream or sound out of the package: a soundbank as a <code>.bnk</code>, a stream or a sound from inside a soundbank as Wwise audio (<code>.wem</code>) or, decoded, as a <code>.wav</code>.</li>
 			<li><b>Remove</b> (or <b>Delete</b>) — takes the selected soundbanks and streams out of the package, so on this level the game reads the shared file of the same id again, and puts the base game's audio back in place of the selected sounds in soundbanks. A soundbank that ends up the same as the base game's comes out of the package, and a package with nothing left in it is deleted.</li>
@@ -311,6 +313,7 @@
 		<ul>
 			<li><b>Surround.</b> The game's codebooks only cover mono and stereo, so a 5.1 original gets stereo audio, and a surround <code>.wav</code> is mixed down.</li>
 			<li><b>Size.</b> Audio held in a soundbank stays in memory for as long as the bank is loaded. A replacement several times the size of the original, or a large one, is pointed out; mono, a lower sample rate, a lower quality or a shorter sound make it smaller.</li>
+			<li><b>Shared audio.</b> Several events can play one piece of audio — three different "sting" events can be one sound. Replacing it changes all of them, so <b>Import</b> lists the events that share it and asks before it writes.</li>
 			<li><b>Loops and markers.</b> Whether a sound loops is up to the game, which repeats the whole of the new audio where it loops the sound — unless the <code>.wav</code> has a loop region of its own (a <code>smpl</code> chunk, as most audio editors write one), which is carried over, so it plays through once and then repeats just that part, the way some of the game's music does. Markers (cue points) aren't carried; the summary says when the original had a loop region or markers.</li>
 		</ul>
 		<p>Import WAV changes the audio behind sounds the game already has. For sound events of your own — names no soundbank of the game's declares — make a soundbank: see <a href="#new-soundbank">Making a Soundbank</a>.</p>
@@ -338,6 +341,29 @@
 		<div class="docs-caveat">
 			<p><b>The soundbank and its events belong to this level.</b> They're in the level's own sound package and sound event table, so another level doesn't have them — make the soundbank there too. The audio is held in the soundbank, so it stays in memory for as long as the bank is loaded: keep long sounds short, mono, or at a lower sample rate. A sound of the game's whose 3D positioning follows a path, or that isn't Vorbis audio, can't be borrowed from; pick another.</p>
 		</div>
+	</section>
+
+	<section class="docs-section" id="tune-event">
+		<h2 class="section-heading">Tuning an Event</h2>
+		<p><b>Tune Event…</b> changes how one of the game's sound events plays on this level alone — no audio is replaced, no Wwise is needed, and every other level keeps the event as it ships. Use it to stop a piece of music waiting before it starts, to make music fade out when it's stopped rather than cut, to turn a sound up or down, or to change how far away it can be heard.</p>
+		<ol>
+			<li>Type the event's name (a <a href="/docs/cathode-entities/#Sound">Sound</a> entity's <code>sound_event</code>; the box suggests names as you type) and press <b>Read</b>. The window fills in each setting as the level plays the event now, with what the game ships beside it, and lists the soundbanks that carry it.</li>
+			<li>Change any of the settings. Each one you change is ticked; only the ticked ones are written.</li>
+			<li><b>Apply</b>. <b>Put Back</b> gives the event the game's own settings again.</li>
+		</ol>
+		<ul>
+			<li><b>Volume (dB)</b> and <b>Pitch (cents)</b> — of what the event plays. The volume is its own: the containers above it add theirs, as in Wwise. 6 dB is about half or double; 1200 cents is an octave.</li>
+			<li><b>Start delay (ms)</b> — how long after the event is played its sound starts. Some of the game's events wait a long time: <i>Play_Music_TwoTeams_ExploreLoop</i> waits 38 seconds. A random delay range the game gave the event is cleared, so the delay is exactly what you set.</li>
+			<li><b>Fade in (ms)</b> — how long the sound takes to come in.</li>
+			<li><b>Fade out (ms)</b> and <b>Stop reaches</b> — what happens when the event is stopped. These belong to the event that stops it: for <i>Play_X</i> they're set on <i>Stop_X</i>, and the window says so. A stop can reach <b>its own sound</b> (as shipped), <b>everything under its actor-mixer</b> — the other tracks of a music system, say — or <b>everything on its bus</b>.</li>
+			<li><b>Loop</b> — every sound the event plays plays once, repeats for ever (until it's stopped), or a number of times.</li>
+			<li><b>Reach (m)</b> — how far away the event can be heard. Its distance curves are copied for this event alone and stretched to end at the new distance; the curves other sounds share are left as they are. An event that plays in 2D has no distance.</li>
+		</ul>
+		<p>The change goes in the level's own copy of each soundbank that carries the event (copied into the level's sound package the first time, as <a href="#replace-level">Replace → For This Level Only</a> does), so it travels with the level and the Mod Manager ships it. The Level Sound Override window lists every event the level tunes as a <i>Tuned event</i> under its soundbank, with what changed; a soundbank copy that ends up the same as the game's again comes out of the package.</p>
+		<div class="docs-caveat">
+			<p><b>Things to know.</b> An event in a <a href="#level-sound-override-limits">permanent soundbank</a> can't be tuned for one level: that copy is loaded before the level's package. Volume, pitch, loop and reach belong to what the event plays, so when other events play the same sound (the window lists them) they change too, and when that sound is also in a permanent soundbank those four stay as shipped — the delay, fades and stops are the event's own and always apply. A fade out is only heard when the sound is stopped by its stop event: give the Sound entity a <code>stop_event</code>, as <code>stop</code> on its own cuts the sound at once. Tuning is for the PC, Mac and Linux soundbanks.</p>
+		</div>
+		<p>The AI assistant does the same with the <code>tune_sound_event</code> tool (<code>get</code>, <code>set</code>, <code>revert</code>, or <code>list</code> for every event the level tunes).</p>
 	</section>
 
 	<section class="docs-section" id="level-sound-override-limits">

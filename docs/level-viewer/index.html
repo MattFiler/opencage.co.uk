@@ -92,6 +92,7 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#deep-select">Deep Select</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#transform-gizmo">Moving Entities</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#create-mode">Creating Entities</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#brushes">Brushes (Greyboxing)</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#measure">Measuring Distances</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#copy-paste">Copy &amp; Paste</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#hiding-entities">Hiding Entities</a></li>
@@ -260,6 +261,17 @@
 		<p>With <a href="/docs/live-link/">Live Link</a> connected, the running game builds what you place straight away (instances of composites the level already has, and lights), so you can dress a room or position a light while watching the game draw it: see <a href="/docs/live-link/#level-building">Build and Dress the Level</a> and <a href="/docs/live-link/#lights">Lighting in Real Time</a>.</p>
 	</section>
 
+	<section class="docs-section" id="brushes">
+		<h2 class="section-heading">Brushes (Greyboxing)</h2>
+		<p>Brushes are boxes and planes you make and resize right in the Viewport, the way brushes work in Hammer: quick level geometry to block out a space, walk around it in game and change it as you go. Each one is a <b>ModelReference</b> drawing a model OpenCAGE builds for it, so it saves, builds and plays like any imported model, with solid collision made from its own shape — walked on, shot at, and giving footstep sounds and <a href="#zones">zones</a> (as retail, its <code>BALLISTIC</code> collision sits on a <code>&lt;name&gt;_Ballistic</code> sibling).</p>
+		<p>To make one, pick <b>Brush: Box</b> or <b>Brush: Plane</b> from the <b>Create</b> dropdown and click in the Viewport (see <a href="#create-mode">Creating Entities</a>), or right-click where it should go and choose <b>Create Brush → Box</b> or <b>Plane</b>. A new box is 2 × 2 × 2 m standing on the point you clicked; a plane is 4 × 4 m lying on it. Both start with the grey grid texture (<code>OPENCAGE\BRUSH_GRID</code>, made in the level the first time it is needed), lined up with the world at one repeat every 2 m, so the grids of neighbouring brushes meet. Moving or turning a brush afterwards carries its texture with it.</p>
+		<p>Select a box brush and a square handle appears on each of its faces; drag one to push that face in or out (a plane has a handle on each edge). With <b>Transform Snap</b> on, the face lands on the grid. A wire box shows the new size while you drag; let go and the brush is rebuilt at it, as one undo step. Press <b>Escape</b> mid-drag to leave it as it was.</p>
+		<p>A brush reshaped into a free-form mesh (an AI assistant's <code>edit_brush_mesh</code> does this) has a handle on each corner instead, with its edges drawn over it. Drag a corner to move it across the view, facing you; with <b>Transform Snap</b> on, each coordinate it changes lands on the grid. Let go and the brush is rebuilt, as one undo step.</p>
+		<p><b>Edit Brush</b> (the inspector's function button, or the right-click menu with a brush selected) opens the brush's settings: its size (a box keeps its bottom centre), its collision (<b>solid</b>, <b>world</b>, <b>ballistic</b> or <b>none</b>), and for each face the material it draws with — the grid, or any material in the level — with a texture scale, offset and rotation. <b>Align Texture to World</b> lines the grid up with the world again after the brush has been moved. Changes go in with <b>Apply</b>, as one undo step.</p>
+		<p>Brushes stay editable after a save: OpenCAGE keeps what each one is in the level. A copied or duplicated brush is a brush too; the first time you change it, it gets a model of its own and the original is left alone. Brushes can also be made and changed by AI assistants (<code>create_brush</code>, <code>edit_brush</code>, <code>list_brushes</code>, and <code>edit_brush_mesh</code> to reshape one as an editable mesh — move vertices, scale, clip, extrude: see <a href="/docs/ai-assistants/">AI Assistants</a>). A level saved by an older OpenCAGE loses the brush records (the models and collision stay, as plain ModelReferences).</p>
+		<p><b>Create Collision to Match</b>, on the right-click menu with one or more ModelReferences selected, does the same for any model: it gives each solid collision made from the triangles it draws (glass, decals and other see-through parts left out), with the material covering most of it deciding its footstep and impact sounds, replacing any collision it had. When you give a ModelReference a different model in its <b>Resources</b> window and it has no collision, OpenCAGE offers the collision that model already has elsewhere in the level, or to make some to match.</p>
+	</section>
+
 	<section class="docs-section" id="measure">
 		<h2 class="section-heading">Measuring Distances</h2>
 		<p><b>Measure</b>, between <b>Create</b> and <b>Show State Info</b> on the Viewport toolbar, turns the view into a ruler: how far apart two points are, and how much of that is up and down. Press it, and the cursor over the Viewport becomes a crosshair, and a left click puts down a point instead of selecting:</p>
@@ -313,7 +325,7 @@
 		<ul>
 			<li><b>Box volumes</b> — semi-transparent boxes for triggers, nav areas, collision barriers, fog boxes, and similar volume entities. A new one starts with a <code>half_dimensions</code> of 0.5 × 1 × 0.5, the size it's drawn at, rather than zero</li>
 			<li><b>Position markers</b> — torus-and-axis gizmos for position markers, pathfinding nodes, and related point entities</li>
-			<li><b>Character previews</b> — simple capsule figures for character entities</li>
+			<li><b>Character previews</b> — simple capsule figures for character entities, with a dark visor on the head and an arrow on the ground showing the way the character faces</li>
 			<li><b>Spline paths</b> — point markers, connecting lines, and direction arrows. A SplinePath's points can be moved here with <b>Edit in Viewport</b> in its <b>Edit Spline</b> window — see <a href="/docs/scripting-intro/#inspector">The Entity Inspector</a></li>
 			<li><b>Icon billboards</b> — icons for sounds, lights, particles, cameras, sound objects, and UI icons</li>
 			<li><b>Spheres and pyramids</b> — for impact spheres, fog spheres, surface effect spheres, UI selection spheres, and similar radius-based entities</li>

@@ -104,9 +104,16 @@
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#export"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Exporting</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#export-rig">Choosing a Rig</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#export-mode">Export Modes</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#bake-pose">Baking a Pose into a Model</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#import"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Importing</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#import-options">Import Options</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#import-retarget">Retargeting</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#import-marker">Clips That Travel at a Marker</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#rigs"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Rigs, Props &amp; Contexts</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#display-rigs">Display Rigs</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#animated-props">Animated Props</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#new-contexts">New Contexts</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#splicer"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Clip Splicer</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#replace"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Replacing an Animation</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#metadata"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Editing Metadata</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#delete"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Deleting an Animation</a></li>
@@ -213,7 +220,7 @@
 		<ul>
 			<li><b>Play</b> / <b>Pause</b>, a frame and time readout, a scrub ruler along the top of the timeline, and a <b>Speed</b> dropdown from 0.1x to 2x</li>
 			<li><b>Loop</b> — repeat rather than stopping at the end</li>
-			<li><b>Root motion</b> — let the clip carry the character across the scene instead of holding it on the spot</li>
+			<li><b>Root motion</b> — let the clip carry the character across the scene instead of holding it on the spot. The character is placed the way the game places it, every frame, so the game's own travelling clips (a vault, a cover entry, a ladder) travel here too; the cyan ring with an arrow on the floor is the character's capsule and which way it faces, and a cyan cross marks the marker the clip started on (see <a href="#import-marker">Clips That Travel at a Marker</a>)</li>
 			<li><b>Show mesh</b>, <b>Show rig</b>, <b>Show textures</b> — draw the model, the skeleton, and the model's materials</li>
 			<li><b>Parts of the mesh</b> — show or hide individual pieces, grouped by LOD with each piece's vertex count; the first LOD starts on and the rest off. <b>Show all</b> / <b>Hide all</b> flip the lot</li>
 		</ul>
@@ -256,6 +263,17 @@
 		</div>
 		<p>An animation you've edited in Blender can come back in as an FBX saved with Blender's default export settings. Blender thins out the keys as it saves, so set <b>Simplify</b> (under <b>Bake Animation</b>) to 0 in its FBX export options if you want every key kept as you left it.</p>
 	</section>
+	<section class="docs-section" id="bake-pose">
+		<h2 class="section-heading">Baking a Pose into a Model</h2>
+		<p><b>Bake Pose...</b> in the preview window freezes the model shown, at the frame shown, into a <b>static model</b> in the open level: every vertex is moved by its bones at that frame and the weights are dropped, and the model comes in through the ordinary import with environment materials made from the character's own textures (optionally placed in the level's root). Hit-collision parts and lower levels of detail are left out; parts that are not skinned cannot be posed and are listed.</p>
+		<ul>
+			<li><b>Marker</b> space (the default) places the pose where the game draws a character playing that clip at a marker, so the model put at the same marker matches the character at that frame. <b>Preview</b> space is what the preview window shows.</li>
+			<li><b>Check</b> reports the parts, the size and how well the posed mesh sits on its bones, importing nothing.</li>
+		</ul>
+		<p>A frozen pose is what to use for a character riding a moving vehicle: an animated character trails a keyed vehicle by a frame or two, a static model keyed with the vehicle's own motion does not (see the CAGEAnimation editor's <a href="/docs/cage-animation-editor/#ride-along">Ride Along With</a>). Statues, corpses in a pose and set-dressing extras are the same job. The AI assistant tool is <code>bake_pose_model</code>.</p>
+		<p><img src="img/bake-pose.jpg" alt="The Animation Preview with Bake Pose: O'Neal crouched at frame 21 of cower_low_idle, and the Bake Pose dialog - the new model's name, marker space, placed in the level's root at a position and facing, and the report of parts, vertices, size and fit." style="max-width:100%;width:760px"></p>
+		<p><img src="img/bake-pose-ingame.jpg" alt="In game: O'Neal frozen mid-gesture as a static model, standing in a test room with his own textures." style="max-width:100%;width:760px"></p>
+	</section>
 </article>
 
 <article class="docs-article" id="import">
@@ -279,7 +297,7 @@
 			<li><b>Play it by</b> — the name the set will use to reference the clip. Defaults to the filename, sanitised and in lower case.</li>
 			<li><b>Stored as</b> — the path the clip takes inside the PAK.</li>
 			<li><b>Rig</b> — the skeleton the animation is built against. The rigs the chosen set can use are offered.</li>
-			<li><b>Root bone</b> — what to do with the rig's root, which belongs to the engine rather than the rig. <b>Automatic - carry the character only if the file moves the root</b> is the default and is usually right; <b>Leave the root to the game, whatever the file does</b> forces it; <b>Keep as authored, root motion and all</b> writes out root motion exactly as the file has it.</li>
+			<li><b>Root bone</b> — what to do with the rig's root, which belongs to the engine rather than the rig. <b>Automatic - carry the character only if the file moves the root</b> is the default and is usually right; <b>Leave the root to the game, whatever the file does</b> forces it; <b>Keep as authored, root motion and all</b> writes out root motion exactly as the file has it. <b>Travels at a marker (cinematic)</b> and <b>Travels at a marker - the file's own origin is the marker</b> are for a clip that moves the character somewhere — see <a href="#import-marker">Clips That Travel at a Marker</a>.</li>
 			<li><b>Frame rate</b> — <b>As the file says</b>, or force 24, 25, 30 or 60 fps.</li>
 			<li><b>Layer over what is already playing</b> — makes the clip additive rather than replacing whatever else is running.</li>
 		</ul>
@@ -298,6 +316,91 @@
 		<p>There is nothing to switch on. The conversion is applied when the file looks like a rig OpenCAGE recognises, the <b>Rig</b> you chose is one it can build onto, and the file's names don't show it is already on that rig: none of its nodes match a bone, or they only match because the file's own rig uses the same joint names (a Mixamo export without its <code>mixamorig:</code> prefix). A file that really is on the rig, such as an OpenCAGE export, is imported as-is. If converting fails where matching by name worked, the file is matched by name and the summary warns you. One that matches nothing and can't be converted is reported as <b>This can't be imported</b>, with the reason.</p>
 		<p>Both the humanoid rigs and the alien are supported targets. Bones the game's rig has and the file's rig doesn't — the alien's tail, spikes and jaw, a human's armour bones — keep their rest shape and ride their parent, which is normal rather than an error. In the screenshot above the mannequin drives 20 of the alien's 127 bones. The game's rig keeps its own bone lengths, too; only the angles come across. If the two rigs turn out to be mirror images of each other, the summary says so; that's also normal and is handled.</p>
 	</section>
+
+	<section class="docs-section" id="import-marker">
+		<h2 class="section-heading">Clips That Travel at a Marker</h2>
+		<p>A walk across a room, a jump off a ledge, a character climbing out of a vehicle in a cutscene: a clip that moves the character somewhere has to say so the way the game expects, or it goes wrong in game. A <code>CMD_PlayAnimation</code> with a <code>Marker</code> places the character at the marker and moves it by a bone called <code>REFERENCE_ROOT</code>, not by its hips. The game's own travelling clips — vaults, cover entries, ladders, many cutscene walks — keep the body over the spot and put the opposite of the journey on <code>REFERENCE_ROOT</code>. An animation made in a 3D package almost never does: its hips travel and <code>REFERENCE_ROOT</code> stays put, so in game</p>
+		<ul>
+			<li>the body travels but the character's <b>capsule</b> stays behind at the marker — and the capsule is what the game's animation detail, culling and AI measure from, so far from the marker the character is only updated ten times a second (it judders) and vanishes whenever the marker is out of view;</li>
+			<li>or, when the travel is on the rig's root bone, the motion cancels out and the body stays at the marker;</li>
+			<li>and when the clip ends, the character snaps back to its capsule.</li>
+		</ul>
+		<p>Pick <b>Travels at a marker (cinematic) - the capsule follows the body, starting on the marker</b> as the <b>Root bone</b> setting and OpenCAGE rebuilds the clip the game's way: the root is left to the game, a capsule frame follows the body — over the hips, at the height of the feet, turned the way the body faces — and <code>REFERENCE_ROOT</code> carries the opposite of it, with the body stored relative to it. Where the body is drawn doesn't change; the capsule now rides along underneath, so the character is updated every frame, stays visible, and is standing where the clip left it when the clip ends. Travel on the file's root bone is taken as the body's travel too. The clip starts on the marker, with the file's forward pointing along the marker's.</p>
+		<p><img src="img/travel-preview.jpg" alt="Two Animation Previews of the same run and leap at the same frame, root motion ticked: imported Automatic, the cyan capsule ring sits back at the start while O'Neal is in mid-air metres away; imported Travels at a marker, the ring is under his feet." style="max-width:100%;width:1320px"></p>
+		<p class="text-muted small"><i>The same run-up and leap mid-air in the preview: imported <b>Automatic</b> (left), the capsule (the ring) stays behind at the start; imported <b>Travels at a marker</b> (right), it is under him.</i></p>
+		<p><img src="img/travel-ingame.jpg" alt="In game, two O'Neal NPCs played the same leap at markers side by side: both have landed (top); once the clip ends (bottom), the one imported Automatic has snapped back to where it started, the one imported Travels at a marker is still standing where he landed." style="max-width:100%;width:960px"></p>
+		<p class="text-muted small"><i>In game, the same leap played by two characters side by side: both land (top), then the clip ends (bottom) — the Automatic import snaps back to its capsule at the marker, the one that travels at a marker stays where it landed. The Debug Menu's <code>menu.characters</code> shows its capsule following it all the way.</i></p>
+		<p><b>Travels at a marker - the file's own origin is the marker</b> does the same but keeps the file's origin as the marker, for several characters' clips made together in one scene: give them all the same marker.</p>
+		<p>The summary reports how far the capsule travels, where it ends up from the marker, how far it turns and rises, and how close the body stays to it compared with how far it would have strayed. <b>Preview…</b> with <b>Root motion</b> ticked shows it as the game will: the ring is the capsule.</p>
+		<p>To play it, use a <code>CMD_PlayAnimation</code> with a <code>Marker</code> (the AI assistant's <code>play_character_animation</code> with <code>at</code> builds the lot). In a cutscene, keep its clock locked to the <code>CAGEAnimation</code> with <a href="/docs/cage-animation-editor/#sync-clip">Sync to a CAGEAnimation</a>, so it never drifts from the camera.</p>
+		<div class="docs-caveat">
+			<p><b>Additive clips don't travel.</b> A clip that layers over what's playing (<b>Layer over what is already playing</b>, shown as <b>additive</b> in the list) holds changes, not a pose: it belongs on <code>CHR_PlaySecondaryAnimation</code>, not <code>CMD_PlayAnimation</code>, and can't be imported this way.</p>
+		</div>
+		<p>A clip that's already in the game can be rebuilt the same way with the AI assistant's <code>make_clip_travel</code>; <code>import_animation</code> takes <code>root</code> <code>marker</code> or <code>marker_origin</code>.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="rigs">
+    <header class="docs-header">
+<h1 class="docs-heading">Rigs, Props &amp; Contexts</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Right-click a set in the set list for four tools that add to the game's animation data rather than to one level: <b>Create display rig from this set's rig...</b>, <b>New context in this set...</b>, <b>Point a context's lines at clips</b> and <b>Import animated prop...</b>. Like an import, each writes <code>ANIMATION.PAK</code> the moment you confirm it, for every level, and needs the game closed. A mod that uses what they make has to carry <code>ANIMATION.PAK</code> (see <a href="#mods">below</a>).</p>
+	</section>
+
+	<section class="docs-section" id="display-rigs">
+		<h2 class="section-heading">Display Rigs</h2>
+		<p>A <b>display rig</b> is a resized or re-proportioned copy of a character's skeleton. The character keeps playing, and thinking, on the original (its <b>gameplay rig</b>, such as MALE), and the game draws it on the display rig. OpenCAGE writes a pair of skeleton mappings with it, so every animation of the gameplay rig, and of every set retargeted onto it, plays on the display rig too: a MALE rig at 0.6 walks, aims and reacts as MALE does, at three fifths of the size.</p>
+		<p>Choose the set whose rig to copy and pick <b>Create display rig from this set's rig...</b>. Give the rig a <b>Name</b> (it's what <code>reference_skeleton</code> will hold) and a <b>Size</b>. For different proportions rather than a different size, the table scales single bones (a bone's scale multiplies its distance from its parent, so 1.3 on both upper legs makes long legs) or moves them by an offset in metres; the stick figure beside it shows the result against the gameplay rig. The root, the hand and foot markers and the reference root stay at the gameplay rig's size, because the game measures movement by them.</p>
+		<p><b>Also make a display model for it from:</b> takes a <code>DisplayModel:</code> composite of the open level and makes a copy sized to the new rig, its hit-collision part resized with it, under the name beside it. The box underneath takes NPC archetypes (one composite path per line): each gets <code>reference_skeleton</code> set to the new rig, and <code>display_model</code> to the new model, on the archetype and on every placement that passes a value of its own, since a placement's value wins over the archetype's. To put a single character on it, set those two parameters yourself (an NPC archetype also wants <code>custom_character_type</code> <code>NONE</code>). The Debug Menu's <code>anim.report</code> shows which skeleton a character is drawn on in game.</p>
+		<div class="docs-caveat">
+			<p><b>What a display rig can't change.</b> Everything the game works out from the skeleton still comes from the gameplay rig: a held weapon or attachment sits where the gameplay rig's hand would be (a gun floats beside a small character), feet slide by the difference in stride, and the character's collision, eye height and cover poses are a full-size character's. The rig keeps the gameplay rig's ragdoll, as the game's own resized rigs do, so a resized character's corpse is posed on gameplay-size joints and comes out spindly.</p>
+		</div>
+		<p>From an AI assistant, the MCP tool <code>create_display_rig</code> does the same (<code>dry_run</code> reports first).</p>
+	</section>
+
+	<section class="docs-section" id="animated-props">
+		<h2 class="section-heading">Animated Props</h2>
+		<p><b>Import animated prop...</b> brings in a prop that moves: a fan, a hatch, a machine arm. Point it at an FBX or glTF whose parts are animated as objects (each part its own node, with keys on it) or whose mesh is skinned to an armature. The prop gets a rig and an animation set of its own, named in the <b>Rig and set name</b> box (for example <code>PROP_FAN</code>), with each animation in the file as a clip of the set; then it comes into the open level as a composite (by default <code>PROPS\</code> and the same name) that plays a clip from the start of the level, looping if <b>Loop it</b> is ticked. <b>Check</b> reads the file and reports the bones, parts and clips it found without writing anything; <b>Import</b> writes <code>ANIMATION.PAK</code> and makes the composite, and saving the level puts it in game.</p>
+		<p>Each part of a rigid prop becomes a ModelReference in the composite, placed where its bone rests, which the animation then moves; a skinned prop is imported skinned to its rig. The composite's EnvironmentModelReference carries the rig, and its PlayEnvironmentAnimation (<code>AnimationSet</code> and <code>Animation</code>) plays the clip on it, as the game's own props do. Each part also gets a collision mapping with no shape: it collides with nothing, but the game only moves a part that has one (every moving part of the game's own props has one), so keep it; give a part a real shape in the Resources dialog or with <code>set_collision</code> if it should block. To play another clip, or start it from a trigger instead, add another PlayEnvironmentAnimation in the prop's composite and start it from <code>apply_start</code> (from another composite, link its <code>geometry</code> to the prop's instance). The new set appears on the <b>Environment animations</b> tab, where its clips preview and export like any other.</p>
+		<p>The rig is laid out on one of the game's own environment rigs with at least as many bones, so a prop can have as many moving parts as the largest of those. From an AI assistant, the MCP tool <code>import_environment_animation</code> does the same, and can also place the prop.</p>
+	</section>
+
+	<section class="docs-section" id="new-contexts">
+		<h2 class="section-heading">New Contexts</h2>
+		<p>A context is a named group of clip lines a set swaps in while a character is in that state; MALE's <code>WEAPON_HANDGUN</code> and <code>WEAPON_TRACKER</code> are the ones it uses while holding the pistol and the motion tracker (see <a href="#structure">How Animations are Organised</a>). <b>New context in this set...</b> adds one: give it a name in capitals (such as <code>WEAPON_FLARE</code>) and choose what it starts as: <b>(empty)</b>, <b>(the set's own lines)</b>, or a copy of one of the set's contexts, so it behaves as that one until you change it. The window says how much of the game's resident animation memory the set already takes up: a character only spawns when every resident clip of the sets in use fits it, but lines copied from another context reuse the same clips, and imported clips are streamed, so neither adds to it.</p>
+		<p>A context's lines are the <b>slots the animation trees ask for by name</b> (<code>held_weapon_layer_idle</code>, <code>aim_centre</code> and so on), and while a character is in the context each one replaces the set's own line of that name. So a context is filled by pointing its lines at clips: <b>Point a context's lines at clips</b> lists the set's named contexts and, for the one you pick, asks for a line (its existing ones are offered, since those are the slots its trees use) and a clip of the set to play there. Import new clips with <b>Import…</b> as usual, into the set's own lines. Two limits: the trees don't stream clips in, so a line they play should point at one of the set's <i>resident</i> clips, and imported clips are streamed; and a script command such as <b>CMD_PlayAnimation</b> only reaches the set's own lines, never a line that exists only in a context (none of the game's 1,147 commands across four levels does, and the game rejects one that tries with <i>Attempt to load bad animation data</i>).</p>
+		<p>The game chooses a context by name, from what the character holds: each weapon's <b>AIMED_WEAPON</b> (or <b>AIMED_ITEM</b>, <b>MELEE_WEAPON</b>) entity names one in <code>character_animation_context</code>, as the pistol's <code>PISTOL_LOGIC</code> names <code>WEAPON_HANDGUN</code>. Set it on one placement's weapon (an override on that NPC's path down to the entity) to put just that character in your context while it holds the weapon. From an AI assistant, <code>create_animation_context</code> makes a context and points its lines at clips (<code>existing</code> points the lines of one the set already has), and <code>list_animation_contexts</code> lists a set's contexts with their lines and the memory report.</p>
+	</section>
+
+	<section class="docs-section" id="mods">
+		<h2 class="section-heading">Making Mods with Them</h2>
+		<p>Display rigs, prop rigs, new contexts and imported clips all live in <code>DATA\GLOBAL\ANIMATION.PAK</code>, which every level shares, not in a level's own files. A mod that uses them has to carry its changes to that file: the <a href="/docs/making-mods/">Mod Exporter</a> lists them change by change, so a mod need only carry its own rigs, clips and contexts. At install the <a href="/docs/installing-mods/">Mod Manager</a> merges clip lines, animation trees and the clip index between mods, and new files sit side by side, but the skeleton index (<code>DATA\ANIM_SYS\SKELE\DB.BIN</code>, which every new rig is added to) is taken from one mod and reported as a conflict, so of two mods that each add a rig, only one mod's rigs will work. The levels that use them carry the rest as usual: the display model, the prop's model and composite, and the NPC settings.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="splicer">
+    <header class="docs-header">
+        <h1 class="docs-heading">Clip Splicer</h1>
+    </header>
+    <section class="docs-section" style="padding-top:0;">
+		<p>The <b>Clip Splicer</b> makes a new character animation out of pieces of the game's own — sit, stand, step, reach, leap, land — without a 3D package. Right-click a clip in the list for <b>Add to the Clip Splicer</b> (it becomes the next piece) or <b>Clip Splicer…</b> to open it; <b>Add Clip…</b> in the splicer picks one from any set.</p>
+		<p><img src="img/clip-splicer.jpg" alt="The Clip Splicer: four MALE pieces - a seated idle, standing up, a step to a door slowed to 0.9 with a 0.3 s blend, and a look round - with the timeline under the list and the Check report giving each piece's frames, time, travel and how its join came out." style="max-width:100%;width:956px"></p>
+		<p class="text-muted small"><i>Sit, stand, step and look round spliced from four of the game's clips. The timeline shows each piece over the result's time, the crossfade hatched; the report says how each join came out. Played on a character in game.</i></p>
+		<p>Each row is a piece: a range of the clip's frames, played at a <b>Speed</b> (0.5 takes twice as long), optionally <b>held</b> on its last frame for a while. Each piece <b>carries on</b> from where the last one got to — it is laid down where the previous one's capsule is, turned the way it faces — and fades in over its <b>Blend</b> time, the end of the previous piece overlapping the start of this one. Clips the game made to follow one another (<code>trav_leap_in_2_5m</code> → <code>trav_leap_2_5m</code> → <code>trav_leap_2_5m_out</code>, <code>jb_se_idle_base01</code> → <code>jb_se_exit</code>) meet exactly: give those a blend of 0. <b>Turn</b> adds a turn at a join; <b>Carry fwd</b> adds travel over a piece, because the game's own leaps and vaults jump on the spot and leave the distance to the game's traversal code — a leap over a 2.5 m gap carries about 2.3 m.</p>
+		<ul>
+			<li><b>Keep the travel</b> — the result travels the way the game's own clips do (see <a href="#import-marker">Clips That Travel at a Marker</a>): the capsule follows the body, whether or not it plays at a marker. Untick to play the whole thing on the spot.</li>
+			<li><b>Start on the marker</b> — it starts where the character stands, or on the marker it plays at.</li>
+			<li><b>Lock planted feet</b> (on by default) — a foot that is on the floor on both sides of a join is put down on the same spot and held there through the crossfade until it lifts, by bending the leg (two-bone IK) with the foot keeping its angle. Without it, a blend between two stances slides the foot across the floor.</li>
+			<li><b>Context</b> — file it as a line of one of the set's contexts instead of its own lines (a script command only plays the set's own lines).</li>
+		</ul>
+		<p><b>Check</b> builds it, draws the timeline under the list (each piece a bar across the result's time, its crossfade with the one before hatched) and reports each piece's frames and time, how far it travels and, at each join, how far the pose would jump with no blend, the largest step after splicing (against the largest step the motion itself makes) and how far a planted foot slides. <b>Preview</b> plays it in the Animation Preview (tick <b>Root motion</b> to see it travel). <b>Save</b> adds it to the set and writes <code>ANIMATION.PAK</code>, as an import does.</p>
+		<p>All the pieces have to be authored on the same rig — the <b>Authored on</b> column says which — so MALE's own clips go together. Additive clips can't be pieces. The AI assistant tool is <code>splice_clips</code>.</p>
+		<div class="docs-caveat">
+			<p><b>Hands are not locked.</b> A hand on a handhold or a door can drift through a blend: keep blends short there, or pick frames where the poses match.</p>
+		</div>
+    </section>
 </article>
 
 <article class="docs-article" id="replace">

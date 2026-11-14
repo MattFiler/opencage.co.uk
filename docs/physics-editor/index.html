@@ -87,6 +87,7 @@
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#edit-body"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Editing a Body</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#import"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Importing a System</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#assigning"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Assigning a System</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#spawned"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Physics Props That Move</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#saving"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Saving</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Tools</a></li>
 
@@ -187,6 +188,24 @@
 	<section class="docs-section" style="padding-top:0;">
 		<p>Opened from <b>Set Physics...</b>, the window starts with the entity's current system selected. Select another (a new import is already selected) and click <b>Select System</b>, or double-click its row, to give it to the entity and close the window. Opened from <b>View</b>, <b>Select System</b> is hidden and a double-click only selects the row.</p>
 		<p><a href="/docs/save-and-build/#gen-physics">Save and Build</a> then puts the system in the world wherever the PhysicsSystem entity is.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="spawned">
+    <header class="docs-header">
+<h1 class="docs-heading">Physics Props That Move</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The game's own loose props, the bottles, cans, boxes and books that fall and get knocked about, are set up in a particular way. A prop of your own has to be set up the same way to move:</p>
+		<ul>
+			<li><b>Spawned, not placed.</b> Every one of the game's moving props is spawned when the level loads, by an <code>AssetSpawner</code> (with <code>spawn_on_load</code>, <code>spawn_on_reset</code> and <code>allow_physics</code> ticked) whose <code>asset</code> is linked to an instance of the prop marked <code>is_template</code>. A moving prop placed straight into the level stays where it was put, asleep, however hard it is pushed. A spawned prop also starts at rest where it is put, so stand it on something: once it is pushed, shot or knocked it falls, settles and can be pushed again. (Doors, lids and cameras are placed directly: the game moves their bodies itself, not through physics.)</li>
+			<li><b>Keyed by name.</b> A spawned body finds the model it moves by its name: the game looks for the ModelReference whose resource is keyed by the hash of the body's name. If none matches, the <a href="/docs/debug-menu/">error log</a> says <code>Havok physics object [NAME] has no matching display model</code>.</li>
+			<li><b>Collision of its own.</b> That model needs collision under the same key, as the game's props have: their own shape, ballistic, and ghosted and frozen until the prop is spawned. Without it the log says <code>Havok physics object [NAME] has no matching collision</code>.</li>
+		</ul>
+		<p>If any of these is missing, the log also says <code>Unable to create physics system for ...</code>, and the prop never moves.</p>
+		<p>OpenCAGE handles all three. Giving a PhysicsSystem entity a system with <b>Set Physics...</b> keys the composite's ModelReferences by their bodies' names (an AI assistant's <code>import_physics_system</code> does the same), and an AI assistant's <code>make_physics_prop</code> gives the prop collision and places it through a spawner. For a prop made before, or placed directly, use the <a href="/docs/level-check/">Level Check</a>, or an AI assistant's <code>key_physics_bodies</code> and <code>spawn_physics_prop</code>. The spawner is a composite named after the prop with <code>_Spawned</code> on the end. It is made once and used by every placement of the prop.</p>
+		<p>Keep a body's ModelReference named after the body (the import names the body after it). Three of the game's own props don't follow the naming rule (<code>9mm_Pistol_Ammo</code>, <code>FaceHuggerLegDebris</code> and <code>Toy_Viewman_Template</code>), and the shipped Torrens logs <code>Unable to create physics system</code> for its toy as it starts. The Level Check leaves those three alone.</p>
 	</section>
 </article>
 

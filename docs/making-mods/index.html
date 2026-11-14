@@ -87,6 +87,7 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#choosing">Choosing What Goes In</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#details">Name, Description and Picture</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#installs">How It Installs</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#launch">How Launch Mod Starts It</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#new-version">A New Version of Your Mod</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#sharing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Sharing Your Mod</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#working-together"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Mods That Work Together</a></li>
@@ -165,6 +166,17 @@
 			<li><b>Combines with other mods</b> - a <i>combinable mod</i>. Only what you tick goes in, down to a single script or setting. When players install it alongside other mods that change the same levels and files, every mod's changes are kept (see <a href="#how-combined">How Mods Are Combined</a>). The trade-off is time: a level other mods change too is put back together with all of their changes when they're installed together, which takes a while if the level needs its lighting and navigation rebuilt.</li>
 		</ul>
 		<p><b>Combines with other mods</b> is chosen to start with. Either way, which text databases a level loads goes in with the level, and is kept alongside every other mod's levels whichever way they install. With <b>Replaces what it changes</b> chosen, ticking anything in a level, a settings file or a packed file ticks all of it. A new version of a mod installs the same way as the one before it, unless you change it.</p>
+    </section>
+
+	<section class="docs-section" id="launch">
+		<h2 class="section-heading">How Launch Mod Starts It</h2>
+		<p>Players can start your mod with <b>Launch Mod</b> in their Mod Manager (see <a href="/docs/installing-mods/#launch-mod">Playing a Mod</a>). Under <b>How it installs</b>, <b>Launch Mod starts it in</b> chooses where the game starts:</p>
+		<ul>
+			<li><b>Not set (its only level, or the player picks)</b> - your mod's level, if it has just one; with several, the player is asked which.</li>
+			<li><b>The main menu</b>, or any level - normally one of your mod's own. The level you have open is at the top of the list.</li>
+		</ul>
+		<p>The boxes beneath it are launch options for that launch: <b>No HUD</b>, <b>Current-gen script fixes</b>, <b>Constant ambient lighting</b> and <b>Allow larger animation memory</b>. A tick turns the option on and an empty box turns it off; the square they start with leaves it as the player has it in <a href="/docs/launch-game/">Launch Game</a>. Whatever you choose only lasts for that launch: the player's next game has their own settings again. A new version of your mod launches as the one before it did, unless you change it.</p>
+		<p><b>Your level's own UI.</b> Give your level its own radial menu, HUD or other UI movies with <a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a> before you make the mod. They're kept in the level's own folder, so they go in with the level, and players see them whenever the game is started into it from OpenCAGE - with Launch Mod, say - while every other level, the main campaign included, keeps the game's own UI.</p>
     </section>
 
 	<section class="docs-section" id="new-version">

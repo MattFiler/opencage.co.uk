@@ -141,7 +141,15 @@
 
 	<section class="docs-section" id="features">
 		<h2 class="section-heading">Features</h2>
-		<p>Feature checkboxes toggle ubershader feature flags — dirt maps, detail normals, parallax, alpha blending, and so on, depending on the ubershader type. The same box holds the material's <b>Render priority</b>: 70 is the world pass that draws geometry lit, opaque and textured (retail's hand-held weapons use it too), and lower values are special passes — 52 translucent, 39 unlit, 31 untextured over everything — so a first-person model left at a world priority draws behind the player's hands.</p>
+		<p>Feature checkboxes toggle ubershader feature flags — dirt maps, detail normals, parallax, alpha blending, and so on, depending on the ubershader type. The same box holds the material's <b>Draw pass</b> (its render priority), picked by name with the number beside it for any other value. It decides how the material draws, whatever its features say:</p>
+		<ul>
+			<li><b>70 - lit opaque</b> — world geometry, props and characters: lit, opaque and textured. Most materials are here.</li>
+			<li><b>52 - mesh decal</b> — blended onto the surface behind it and lit as that surface (decals, terrain strips). Glass here draws flat pale white.</li>
+			<li><b>42 - see-through (late)</b> — where retail puts its <code>*_PREPASS</code> window glass, fog planes and water. Prefer 39 for glass.</li>
+			<li><b>39 - see-through</b> — glass, visors and particles, blended over what's behind them. Retail's glass is <code>FORCE_TO_ALPHA</code> here; an opaque material at 39 draws unlit, near-black.</li>
+			<li><b>31 - first person</b> — held items, drawn over the world and in front of the arms. Retail's first-person weapons are <code>NO_CLIP</code> materials at 31 (some throwables at 52, none above).</li>
+		</ul>
+		<p>A see-through (<code>FORCE_TO_ALPHA</code>) material in the lit opaque pass doesn't draw at all in game, and a first-person (<code>NO_CLIP</code>) one above 52 draws behind the player's hands. Either is shown in red under the picker, with a button to move it to the pass retail uses. Materials generated from an imported model's see-through glass (a glTF <code>BLEND</code> material less than fully opaque) are put at 39 for you.</p>
 		<p>A feature isn't just a switch inside one shader. Every combination of features is a <b>separate compiled shader</b>, and toggling one binds the material to a different one. That's why the checkboxes used to do nothing useful: the permutation you were asking for generally wasn't in the level.</p>
 		<p><img src="img/features.jpg" alt="The Features box for a CA_ENVIRONMENT material: the permutation mask, a render priority of 70, a note that only combinations the game data ships are available, the Change combination button and a long list of greyed-out feature checkboxes with a few ticked." style="max-width:100%;width:496px"></p>
 		<p class="text-muted small"><i>CIRCUITBOARD's Features box. For CA_ENVIRONMENT and most other families the checkboxes are read-only, and Change combination… picks from the 1,223 combinations the game ships for the family.</i></p>

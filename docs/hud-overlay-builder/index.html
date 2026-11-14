@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: HUD Overlay Builder</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Give a level HUD elements of its own - timers, bars, counters, objective text, reticles - drawn over the game's HUD and driven by the level's script, without touching the game's shared files.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: HUD Overlay Builder" />
+	<meta name="twitter:description" content="Give a level HUD elements of its own - timers, bars, counters, objective text, reticles - drawn over the game's HUD and driven by the level's script, without touching the game's shared files." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#window"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Window</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#slots">Slots</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#values">Where Values Come From</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#script"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Script It Makes</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#game-hud">Hiding Parts of the Game's HUD</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#check"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Safety Check</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#own-movies">Movies of Your Own</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#limits">Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">HUD Overlay Builder</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The <b>HUD Overlay Builder</b> gives a level HUD elements of its own - a timer, a health bar, a kill counter, objective text, a crosshair, a panel behind them - drawn over the game's own HUD while the level is played, and driven by the level's script.</p>
+		<p>Open it from <b>View &gt; Level Config &gt; HUD Overlay Builder</b> with the level open. Lay the elements out, press <b>Save to Level</b>, link the values you want shown to the pins of the composite it makes, save the level and play.</p>
+		<p>The overlay is a Scaleform movie OpenCAGE makes for you and keeps in the level's own folder (<code>DATA/ENV/&lt;level&gt;/UI/OVERLAYS/&lt;NAME&gt;.GFX</code>). The level's script loads it from there: nothing shared by other levels is changed (not <code>UI.PAK</code>, not the game's exe), so every other level and the retail campaign keep the game's HUD, and it works however the game is started. A mod carries the overlay as one of the level's files.</p>
+		<p><a href="img/hud-overlay-builder.png" class="lightbox"><img class="figure-img img-fluid shadow rounded" src="img/hud-overlay-builder.png" alt="The HUD Overlay Builder" title="The HUD Overlay Builder"/></a></p>
+		<p><a href="img/hud-in-game.jpg" class="lightbox"><img class="figure-img img-fluid shadow rounded" src="img/hud-in-game.jpg" alt="A level's own HUD overlay in the game" title="A level's own HUD overlay in the game"/></a></p>
+    </section>
+</article>
+
+<article class="docs-article" id="window">
+    <header class="docs-header">
+<h1 class="docs-heading">The Window</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>At the top, <b>Overlay</b> picks the level's overlay to edit (a level shows one - see <a href="#script">The Script It Makes</a>); <b>New</b> starts one from an example (an objective, a timer, a health bar and a counter), and <b>Import Movie...</b> brings in a movie made elsewhere (see <a href="#own-movies">Movies of Your Own</a>).</p>
+		<p>On the left is the list of slots - the elements of the overlay - with <b>Add</b>, <b>Copy</b>, <b>Remove</b>, <b>Up</b> and <b>Down</b> (slots later in the list draw over earlier ones). The first entry is the overlay itself: its name, whether it shows as the level starts, and the parts of the game's own HUD to hide.</p>
+		<p>The middle is the preview: the overlay's 1280x720 design space. In the game it is scaled to fit the screen and centred, whatever the resolution (on a 16:9 screen it fills it). Drag a slot to move it, drag its corner handle to resize it, or use the arrow keys (Shift for steps of 10). The preview draws with Windows fonts in place of the game's own, so text sizes are close but not exact.</p>
+		<p>On the right are the selected slot's settings. Below, <b>Check</b> builds the movie and checks it without writing anything, <b>Save to Level</b> writes it and makes its script, <b>Export .gfx...</b> saves the checked movie elsewhere and <b>Remove from Level</b> takes the overlay out.</p>
+	</section>
+
+	<section class="docs-section" id="slots">
+		<h2 class="section-heading">Slots</h2>
+		<ul>
+			<li><b>Text</b> - one or more lines; with several, the slot's value picks which shows (0 is the first). Good for objectives that change.</li>
+			<li><b>Number</b> - a prefix, the value with up to 3 decimals, and a suffix (<code>KILLS 3 / 10</code>).</li>
+			<li><b>Timer</b> - the value in seconds as <code>m:ss</code>, optionally with tenths.</li>
+			<li><b>Bar</b> - filled by value / <b>Max</b>, growing right, left, up or down, over a backing, with an optional outline; below <b>Low at</b> (a fraction) the fill takes the <b>Low colour</b>. A Max of 0 means "the largest value seen so far", which suits health: it starts full.</li>
+			<li><b>Reticle</b> - a cross (with a gap), circle, dot or corner brackets filling the slot's box.</li>
+			<li><b>Box</b> - a plain panel, with an optional outline, to put behind other slots.</li>
+			<li><b>Image</b> - a picture: pick a PNG (up to 1024x1024) as its <b>Image file</b>; it is stretched to the slot's box, and its pixels are kept in the overlay itself.</li>
+		</ul>
+		<p>Text uses the game's own fonts (<code>$JixellationBold</code>, <code>$JixellationReg</code>, <code>$Isolation</code>, <code>$JectRexBold</code>, <code>$NostromoBoldCond</code>), with an optional dark outline so it reads over anything. Every slot has a colour, an alpha and a <b>Visible</b> setting for how it starts.</p>
+	</section>
+
+	<section class="docs-section" id="values">
+		<h2 class="section-heading">Where Values Come From</h2>
+		<p>Each slot that shows a value has a <b>Source</b>:</p>
+		<ul>
+			<li><b>Pin</b> - a float input pin on the overlay's composite, named after the slot. Link any number to it on the instance (a counter, a variable, a calculation).</li>
+			<li><b>PlayerHealth</b> - the player's health, read every tenth of a second (for a bar).</li>
+			<li><b>CountUp</b> - seconds since the level started, paused with the game (for a timer or a number).</li>
+			<li><b>None</b> - shown as designed.</li>
+		</ul>
+		<p>Tick <b>Show/hide pins</b> on a slot to get <code>Show &lt;slot&gt;</code> and <code>Hide &lt;slot&gt;</code> pins for it.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="script">
+    <header class="docs-header">
+<h1 class="docs-heading">The Script It Makes</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><b>Save to Level</b> makes (or remakes) a composite <code>HUD\&lt;Name&gt;</code>, as one undo step, and places an instance of it in the level's root the first time. Inside it:</p>
+		<ul>
+			<li>a <code>FlashScript</code> that loads the overlay's movie on the game's <code>ChallengeMapOverlay</code> layer as the level starts;</li>
+			<li><code>show</code> and <code>hide</code> pins for the whole overlay (it starts shown or hidden as <b>Show at start</b> says), the value pins and any <code>Show / Hide &lt;slot&gt;</code> pins;</li>
+			<li>a <code>Thinker</code> that sends every value to the movie ten times a second, with a <code>FlashInvoke</code> per slot calling <code>hudSet(slot, value)</code>; the show/hide pins call <code>hudShow(slot, on)</code> (slot <code>-1</code> is the whole overlay). Slots are numbered from 0 in the list's order.</li>
+		</ul>
+		<p><b>One overlay per level.</b> The overlay goes on the game's <code>ChallengeMapOverlay</code> layer: that is the only layer the game loads a script's movie on as soon as the level makes it (on a layer of any other name the movie is never loaded, so nothing would show). A level has one such layer, so a level shows one overlay - put all its elements in one design - and a challenge map that has its own challenge overlay can't have one; <b>Save to Level</b> says so and writes nothing. The layer is hidden while the game is paused, and the overlay answers the calls the game makes on that layer.</p>
+		<p>Remaking it replaces everything inside the composite but keeps the pins that are still wanted, so links you made to them on the instance stay. Keep your own logic outside the composite. The script only needs a plain save - no build.</p>
+		<p>Copied or renamed the level? Its overlays came with it, but the FlashScript still names the old folder: saving the overlay again from the builder points it at the level's own (so does the AI assistant tool's <code>fix_paths</code>).</p>
+	</section>
+
+	<section class="docs-section" id="game-hud">
+		<h2 class="section-heading">Hiding Parts of the Game's HUD</h2>
+		<p>On the overlay's settings, <b>Hide ammo counter</b> and <b>Hide health bar</b> take those parts off the game's weapon HUD (the torch battery meter is part of the health bar). The game shows the ammo counter again after every shot, so a plain hide never sticks: the composite takes the part off the weapon HUD's display list instead, and does it again every half second so it stays off after a checkpoint. The rest of the game's HUD is untouched.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="check">
+    <header class="docs-header">
+<h1 class="docs-heading">The Safety Check</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>When the game loads an overlay it makes the movie's root object and then calls methods on it - <code>Init</code> as the layer loads, and every <code>FlashInvoke</code> of the level - without checking that the object exists. If the movie's ActionScript can't be loaded, there is no root object, and the game crashes on its first call. A Halo HUD built by hand did exactly that: two members of one class shared the name <code>haloAim</code>, so the whole class was refused and the game crashed as the level opened.</p>
+		<p>So every movie is checked before it is written, the way the game's ActionScript machine would load it: the file and its tags, every class and its members (no two of one name), and every method's code - each instruction, every branch, the stack and scope depths along every path, the locals. A movie that fails is never written; the window (or the tool) says why. The check passes every movie the game ships with, and refuses that Halo HUD movie for its two <code>haloAim</code> members.</p>
+		<p>It then checks the calls the level will make: a <code>FlashInvoke</code> on the overlay's layer naming a method the movie doesn't have, or with the wrong number of arguments, does nothing in the game (no crash), and is listed as a note.</p>
+	</section>
+
+	<section class="docs-section" id="own-movies">
+		<h2 class="section-heading">Movies of Your Own</h2>
+		<p><b>Import Movie...</b> uses a movie made in Flash / Animate (or another tool) as one of the level's overlays. It is checked first and refused if it fails. It gets a composite with the <code>FlashScript</code> and show / hide pins; call your movie's own methods with <code>FlashInvoke</code> (layer <code>ChallengeMapOverlay</code>, the method's name, and an invoke type passing 0 to 3 ints or floats). The game calls <code>Init(layer name)</code> on the root as the layer loads, so that is a good place to set the movie up. On that layer the game also calls <code>init_image_substitution</code>, <code>resizeListener</code> and <code>refresh_leaderboard_timer</code> on the root: give your movie those methods (they can do nothing) - the check notes any it lacks.</p>
+		<p>An overlay movie made by the builder keeps its design inside it, so importing one (from another level, or an exported <code>.gfx</code>) opens its design for editing.</p>
+	</section>
+
+	<section class="docs-section" id="limits">
+		<h2 class="section-heading">Limits</h2>
+		<ul>
+			<li>Values reach the overlay ten times a second; counting up adds a tenth of a second each time, so a long timer can drift slightly from the clock.</li>
+			<li>Texts are fixed when the overlay is built (a text slot can switch between its lines): the game's text database keys don't show in an overlay's text.</li>
+			<li>The overlay draws under the game's menus and pause screen layers as any HUD layer does; hide it yourself during cutscenes (the <code>hide</code> pin).</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE has the builder as <code>hud_overlay</code>: <code>example</code> (a design to start from), <code>set</code> (build, check, write the movie and make the composite; <code>dry_run</code> only checks), <code>get</code>, <code>list</code> (the level's overlays, their check and what loads them), <code>import</code>, <code>remove</code> and <code>fix_paths</code>. <code>check_ui_movie</code> checks any movie - an overlay, a level's own UI movie or the game's - and lists its root's methods.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/ui-editor/">UI Editor</a> - the game's own UI movies, and a level's own versions of them</li>
+			<li><a href="/docs/scripting-intro/">Scripting</a> - linking values to the overlay's pins</li>
+			<li><a href="/docs/launch-game/">Launch Game</a> - playing the level</li>
+		</ul>
+    </section>
+</article>
+
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

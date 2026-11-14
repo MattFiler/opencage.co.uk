@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Alien Vents</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE&#39;s alien vents helper: give the alien vents to go backstage through - spots found under ceilings, the game&#39;s own vent composites placed, the backstage navmesh baked and checked - so a level with an alien doesn&#39;t crash when it retreats.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Alien Vents" />
+	<meta name="twitter:description" content="OpenCAGE&#39;s alien vents helper: give the alien vents to go backstage through - spots found under ceilings, the game&#39;s own vent composites placed, the backstage navmesh baked and checked - so a level with an alien doesn&#39;t crash when it retreats." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#how-vents-work"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>How the Alien Uses Vents</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#kinds">The Vent Composites</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#networks">Networks and the Backstage</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#adding"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Adding Vents</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#spots">How Spots Are Chosen</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#options">Options</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#build">Save and Build</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#checks"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Level Check</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#testing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Testing in Game</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Alien Vents</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The alien moves through the ceiling. It climbs up into a vent, travels unseen, and drops out of another vent somewhere else - to hunt, to escape when it is flamed, to leave when the script sends it away. In your own level it can only do that through <b>vents</b>: the game's vent composites, placed under ceilings, and the backstage navmesh a Save and Build bakes from them.</p>
+		<div class="docs-caveat"><p><b>A level with an alien and no vents crashes the game</b> the first time the alien retreats - when it is flamed, sent away by the script, or after an ambush - because it asks for the nearest vent and there is none. <a href="/docs/level-check/">Level Check</a> and Save and Build say so.</p></div>
+		<p><b>File → Alien Vents...</b> finds spots for vents, places the game's own vent composites there, and checks that the alien will be able to use them.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="how-vents-work">
+    <header class="docs-header">
+<h1 class="docs-heading">How the Alien Uses Vents</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A vent is a composite holding a <code>PathfindingAlienBackstageNode</code>: the point on the floor where the alien stands to climb in (and lands when it drops out), the clips it plays going up and coming down, and the vent's kill trap. The composite's origin is the vent itself, in the ceiling; the node stands the vent's height below it, on the floor.</p>
+		<p>While the alien is in the vents it is "backstage": hidden, moving over a sheet of navmesh that Save and Build makes 6 m above the vents' floor points, joined to the floor by a link up into each vent. That sheet and those links are what let it travel from one vent to another.</p>
+	</section>
+
+	<section class="docs-section" id="kinds">
+		<h2 class="section-heading">The Vent Composites</h2>
+		<p>The game's levels use three, and the helper picks between them by the height of the ceiling over each spot:</p>
+		<ul>
+			<li><b>4.25 m</b> - <code>Archetypes\Jobs\VentTraversalMarker</code>, the most common (corridors, low rooms). For ceilings 3.2 to 5.1 m up.</li>
+			<li><b>6 m</b> - <code>Archetypes\Jobs\VentTraversalMarker6M</code>. For ceilings 5.1 to 7.6 m up.</li>
+			<li><b>9 m</b> - <code>Archetypes\Jobs\VentTraversalMarker9m</code>, for tall halls. For ceilings 7.6 to 12 m up.</li>
+		</ul>
+		<p>A vent doesn't need its ceiling at exactly its height: once the alien is in the ceiling it is hidden, so the game's own levels mix them freely. The composites are the game's own, so they aren't shipped with OpenCAGE: when your level doesn't have one yet it is brought in from a level of your game install that has it (<code>PRODUCTION/TECH_HUB</code> has all three), the way <a href="/docs/composite-porting/">Import Composites From Level</a> does - with its effects and sounds. Like any import that can't be undone; the vents you place can.</p>
+	</section>
+
+	<section class="docs-section" id="networks">
+		<h2 class="section-heading">Networks and the Backstage</h2>
+		<p>Each vent has a <b>Network_ID</b> (0 unless you change it). The backstage sheet is made for each network on its own, over that network's vents - so the alien only travels between vents of one network. A network needs:</p>
+		<ul>
+			<li><b>3 or more vents, not in a line</b>. With fewer, no sheet can be made: the alien climbs into a vent and has nowhere to go.</li>
+			<li><b>Vents more than 10 m apart</b>. When the alien breaks out it goes to a vent more than 10 m from where it went in.</li>
+			<li>Each vent's floor point <b>on the navmesh</b> the alien walks, or the link up into it joins nothing.</li>
+		</ul>
+		<p>Spread the vents over the area the alien hunts: it uses them to close in on the player, too.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="adding">
+    <header class="docs-header">
+<h1 class="docs-heading">Adding Vents</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Save and Build your level once first (the helper looks for spots on its navmesh), then open <b>File → Alien Vents...</b> - or, if Level Check says <i>"The alien has no vents to retreat into"</i>, press its <b>Add vents...</b> button.</p>
+		<p><img src="img/alien-vents-window.png" alt="The Alien Vents window: what the level has (its vents per network, the backstage sheet, the saved navmesh), the options, the spots found with their ceiling height, vent kind and facing, and the buttons Find Spots, Check Vents, Place Ticked Vents and Save and Build." style="max-width:100%;"></p>
+		<ol>
+			<li>The top of the window says what the level has: whether the alien can spawn without vents, its vents and networks, and what the saved navmesh has baked.</li>
+			<li>Press <b>Find Spots</b>. The spots appear in the list, each with its ceiling height and the vent that fits it, and the line below says how many were wanted and why the others were turned down.</li>
+			<li>Untick any you don't want, then press <b>Place Ticked Vents</b>. They are placed in the composite shown under <b>Put them in</b> (the root, or the one on display), named <code>AlienVent_1</code>, <code>AlienVent_2</code> and so on, on a flowgraph page called <i>AlienVents</i>. It's one step on the undo history.</li>
+			<li>Press <b>Save &amp; Build</b> - it is the editor's own Save and Build - to bake the backstage.</li>
+		</ol>
+		<p>Placed vents are ordinary entities: move one with the <a href="/docs/level-viewer/">Viewport</a> gizmo or its <b>position</b> (the vent itself; its floor point is the vent's height below), delete one, or set its pins in the inspector.</p>
+	</section>
+
+	<section class="docs-section" id="spots">
+		<h2 class="section-heading">How Spots Are Chosen</h2>
+		<p>The helper samples the navmesh the alien walks on (big areas only - not the tops of crates) and keeps a spot when:</p>
+		<ul>
+			<li>there is a ceiling over it, facing down, 3.2 to 12 m up, that one of the three vents fits;</li>
+			<li>the column up to it is clear - the same ceiling 0.7 m round, not its edge, no beam, pipe or stairs in the way;</li>
+			<li>the floor round it is flat (no drop or step within 1 m) and there is no wall or prop within 1 m.</li>
+		</ul>
+		<p>From those it picks the spots farthest apart: first the one farthest from the middle, then each time the one farthest from every vent so far - your level's own vents included - until it has enough, or no spot is <b>Spacing</b> metres from every vent. Each vent faces the most open way, toward the middle of the area. It reads your level's collision as it is now (unsaved edits included) and the navmesh as the last Save and Build made it.</p>
+	</section>
+
+	<section class="docs-section" id="options">
+		<h2 class="section-heading">Options</h2>
+		<ul>
+			<li><b>Vents to add</b> - 0 adds as many as the floor area calls for (about one per 250 m², 3 to 12, counting the network's own).</li>
+			<li><b>Spacing</b> - the least distance between two vents (8 m).</li>
+			<li><b>Kind</b> - by the ceiling over each spot, or one of the three for every vent.</li>
+			<li><b>Network ID</b> - the network the new vents join.</li>
+			<li><b>Kill traps on</b> - the game's own vents can pull a player standing under one up into it, when the alien is in it. Off by default (the vents' <code>DisableKilltrapOnReset</code> is set), since your ceiling has no vent model for it to come out of.</li>
+			<li><b>Put them in</b> - the root, or the composite on display (placed once).</li>
+		</ul>
+	</section>
+
+	<section class="docs-section" id="build">
+		<h2 class="section-heading">Save and Build</h2>
+		<p>Vents only work through the navmesh: <a href="/docs/save-and-build/">Save and Build</a> with the navmesh baker on makes the backstage sheet over each network and the link up into each vent. Vents add no models, so they don't need the lighting baked again (<b>Options → Save/Build → Don't Rebuild Radiosity</b> keeps a big level's build quick). A plain Save doesn't bake them.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="checks">
+    <header class="docs-header">
+<h1 class="docs-heading">Level Check</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Every Save and Build, and <a href="/docs/level-check/">Level Check</a> at any time, checks the alien and its vents:</p>
+		<ul>
+			<li><b>The alien has no vents to retreat into</b> (crash) - its <b>Add vents...</b> fix opens the Alien Vents window.</li>
+			<li><b>The alien vents make no backstage</b> - a network with fewer than 3 vents. <b>Add vents...</b> adds the ones missing.</li>
+			<li><b>Alien vents stand in a line</b> - the backstage is a narrow strip along the line, not a sheet over the area.</li>
+			<li><b>Alien vents are all within 10 m of each other</b> - the alien has nowhere to break out to.</li>
+			<li><b>Alien vents are not in the navmesh yet</b> - Save and Build with the navmesh baker.</li>
+			<li><b>Alien vents stand off the navmesh</b> - the alien can't walk to them: move them so their floor point is on walkable floor.</li>
+		</ul>
+		<p><img src="img/level-check-alien.png" alt="The Level Check window with the finding 'The alien has no vents to retreat into' selected and its Add vents... button." style="max-width:100%;"></p>
+		<p>These only look at vents you placed or changed: the game's own levels keep the vents they ship with.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="testing">
+    <header class="docs-header">
+<h1 class="docs-heading">Testing in Game</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><img src="img/alien-into-vent.jpg" alt="A test room made with Create Level: the alien leaping up into a 6 m vent placed by Alien Vents in the corner of the room." style="max-width:100%;"></p>
+		<p>A test room made with <a href="/docs/create-level/">Create Level</a>, its vents placed by Alien Vents: the alien hunting the player climbs into the nearest vent, crosses the room unseen in the ceiling, and drops out of another vent near where it heard the player.</p>
+		<p>With the <a href="/docs/debug-menu/">Debug Menu</a> on, the alien's state says when it is in the vents (<code>ai.flags</code>: <i>backstage</i>, and <i>in_backstage_transition</i> while it climbs in or drops out), and <b>Alien → backstage target</b> draws where it is heading. A vent's <code>reached_top</code> and <code>reached_bottom</code> pins fire when the alien has climbed into it and dropped out of it: link them to a <a href="/docs/debug-text/">DebugText</a> to see which vents it uses.</p>
+		<p>To send the alien into the vents from your script, as the game's own missions do: a <code>TriggerBindCharacter</code> whose <code>characters</code> links to the alien's <code>npc_reference</code>, its <code>bound_trigger</code> to an <code>NPC_WithdrawAlien</code>'s <code>trigger</code> (<code>time_to_force</code> 0 sends it at once, <code>permanent</code> off lets it come back; its <code>cancel</code> brings it back).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE adds vents with <code>add_alien_vents</code> (the spots found, or <code>spots</code> it gives; <code>count</code>, <code>spacing</code>, <code>kind</code>, <code>network_id</code>, <code>killtraps</code>, <code>region</code>; <code>dry_run</code> lists the spots and what would be brought in) and checks them with <code>check_alien_vents</code> (every vent, each network's sheet, what the navmesh has baked, the problems). <code>check_level</code> and <code>fix_level_check</code> report and fix the Level Check findings above.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/level-check/">Level Check</a> - what will crash the game or not work in it</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - baking the navmesh</li>
+			<li><a href="/docs/composite-porting/">Composite Porting</a> - bringing composites in from other levels</li>
+			<li><a href="/docs/create-level/">Create Level</a> - a test room to try the alien in</li>
+			<li><a href="/docs/debug-menu/">Debug Menu</a> - the alien's state in game</li>
+		</ul>
+    </section>
+</article>
+
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

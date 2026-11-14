@@ -166,6 +166,7 @@
 		<p>Opened from <b>Set Havok...</b>, the window starts with the mapping's current proxy selected. Select another (a new import is already selected) and click <b>Select Compound</b>, or double-click its row, to give it to the mapping and close the window. <b>Clear</b> beside <b>Set Havok...</b> takes the proxy off the mapping again.</p>
 		<p>Opened from <b>View</b>, there's nothing to assign to, so <b>Select Compound</b> is hidden and a double-click only selects the row.</p>
 		<p>The proxy goes into the world wherever the mapping's entity is: <a href="/docs/save-and-build/#gen-physics">Save and Build</a> places a copy of it there, as it does for the level's own collision.</p>
+		<p>A new Collision Mapping is for collision that is both walked on and shot at, which the game keeps as two entities, as the shipped levels do. So once a ModelReference's mapping has a proxy, OpenCAGE adds a collision-only ModelReference beside it, named after it with <code>_Ballistic</code> on the end, at the same place. The entity keeps the collision you walk on, and the <code>_Ballistic</code> one holds the collision that bullets, footstep sounds and the game's zone checks use, on its own copy of the proxy. Changing the mapping's proxy, material or material mapping keeps it in step; removing the mapping deletes it.</p>
 	</section>
 </article>
 

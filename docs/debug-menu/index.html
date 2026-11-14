@@ -269,6 +269,7 @@
 		<h2 class="section-heading">The Window</h2>
 		<ul>
 			<li><b>Moving it.</b> Drag the window by its title bar, <b>Debug Menu (F7 or Escape closes it)</b>, or by its bottom-right corner to resize it. It starts in the top-left corner. On a screen 1000 pixels tall or more, its text is drawn larger.</li>
+			<li><b>Window modes and resolutions.</b> The window and everything else the menu draws are part of the game's picture, laid out in its pixels at the resolution chosen in the game's graphics settings, so they follow every change of resolution and window mode. In borderless, where the game stretches its picture to fill the monitor, they are stretched with it, and the mouse still lands where you point. The menu's windows keep their place on the screen when the resolution changes.</li>
 			<li><b>Your keyboard and mouse are the window's.</b> While it's open, your mouse cursor is shown and the game doesn't see your keyboard or mouse, so you can click through the window without the player moving. A gamepad still reaches the game.</li>
 			<li><b>The game keeps running.</b> To hold it while you look, tick <b>Pause while this window is open</b> in <a href="#game-speed">Game &gt; Tools</a>, or press <b>Pause</b> there. While the game is paused, changes that act on characters (the <a href="#control">Control</a> tab, the alien's setup, the AI actions) wait until it runs again or steps.</li>
 			<li><b>Notes along the top of the screen.</b> A few things put a short line at the top of the screen, such as a save kept back or the scripts held at a breakpoint. They stack, so none covers another.</li>
@@ -309,6 +310,7 @@
 			<li><b>Draw calls and primitives</b>, <b>GPU frame time</b> and <b>Memory and address space</b>: the game's draw calls a frame, how long the graphics card takes over a frame (with GPU timing on in <a href="#perf-timing">Performance &gt; Timing</a>), and the game's memory with how much of its address space is left. See <a href="#performance">Performance</a>.</li>
 		</ul>
 		<p>The frame-time graph from <a href="#perf-frame">Performance &gt; Frame</a> goes under these lines.</p>
+		<p>Under the lines, <b>Display</b> shows the size of the picture the game draws and the size of the window it's shown in, with the window mode and resolution from the game's graphics settings. The two sizes only differ in borderless, where the window covers the monitor and the picture is stretched to fill it. For testing, the <code>display.mode</code> and <code>display.resolution</code> commands switch the window mode and resolution the way the game's options do, without saving them, so the game starts as before next time.</p>
 		<p><img src="img/info.jpg" alt="The game in TECH_HUB with the Info lines in the top-left corner: Level PRODUCTION\TECH_HUB; Zone ZNE_TRAINS_UNUSED, 11 of 176 zones loaded; the loaded zones by name; the player's position and facing; speed 0.00 m/s; health 1000 of 1000, standing, partially lit; the camera's position and direction; 75.1 fps; the game clock at 42.4 s; no alien; no characters." style="max-width:100%;width:1180px"></p>
 	</section>
 
@@ -319,7 +321,7 @@
 		<table class="table table-bordered">
 			<thead><tr><th>Tab</th><th>Switches and values</th><th>Commands</th></tr></thead>
 			<tbody>
-				<tr><td>Info</td><td><code>info.level</code>, <code>info.zone</code>, <code>info.zones_loaded</code>, <code>info.position</code>, <code>info.speed</code>, <code>info.state</code>, <code>info.camera</code>, <code>info.frame</code>, <code>info.clock</code>, <code>info.alien</code>, <code>info.characters</code>, <code>info.draws</code>, <code>info.gpu</code>, <code>info.memory</code>, one for each line in the order above</td><td></td></tr>
+				<tr><td>Info</td><td><code>info.level</code>, <code>info.zone</code>, <code>info.zones_loaded</code>, <code>info.position</code>, <code>info.speed</code>, <code>info.state</code>, <code>info.camera</code>, <code>info.frame</code>, <code>info.clock</code>, <code>info.alien</code>, <code>info.characters</code>, <code>info.draws</code>, <code>info.gpu</code>, <code>info.memory</code>, one for each line in the order above</td><td><code>display.status</code> (the picture and window sizes, the mode and resolutions, where the overlay has the mouse), <code>display.choices</code> (the modes and resolutions on offer), <code>display.mode</code> (<code>windowed</code>, <code>borderless</code> or <code>fullscreen</code>), <code>display.resolution</code> (e.g. <code>1280x720</code>, for the current mode); the last two aren't saved</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -355,6 +357,7 @@
 			<li><b>Awareness / menace</b>: how aware it is of the player, from Unaware upwards, or for the alien its menace.</li>
 			<li><b>Alertness, aggression</b>, <b>Mood</b> and <b>Branch</b>: the behaviour branch it's in, such as an idle job, a search or an attack.</li>
 		</ul>
+		<p id="character-slots">Above the table, <b>N / 18 character slots in use</b> shows how full the game's pool of characters is. A dead character keeps its slot until it is despawned, and a 19th character crashes the game, so the line turns red at 17 (two spawns racing for the last slot crash it too) and says so at 18. Despawn bodies, or spawn fewer characters at once, before it gets there.</p>
 		<p>Click a character to select it. Its details appear under <b>Selected</b>, in sections you can fold:</p>
 		<ul>
 			<li><b>Who</b>: its name and class; its unique id, and the ids of the Character entity it was spawned from and the composite instance that entity is in; the behaviour tree it runs; and where it is.</li>

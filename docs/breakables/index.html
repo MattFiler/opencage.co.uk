@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Breakables</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to make a placed model break into physics debris when it is shot, hit or told to by a script, with OpenCAGE's Make Breakable, and how to cut a model into spawnable physics pieces with Fracture into Debris.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Breakables" />
+	<meta name="twitter:description" content="How to make a placed model break into physics debris when it is shot, hit or told to by a script, with OpenCAGE's Make Breakable, and how to cut a model into spawnable physics pieces with Fracture into Debris." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#window"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Make Breakable</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#made"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>What It Makes</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#script"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Breaking It From Script</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#debris"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Fracture into Debris</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#limits"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Breakables</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Crates that splinter when they're shot, a barrel that bursts, a panel that falls apart when your script says so: <b>Make Breakable</b> cuts a placed model into chunky pieces and wires it up so that, when it breaks, the model disappears and the pieces fly out from where they were, fall and settle as physics debris.</p>
+		<p>Right-click a <code>ModelReference</code> in the entity list and choose <b>Make Breakable...</b> To cut a model into pieces without wiring anything up, right-click it in the <a href="/docs/model-editor/">Model Editor</a> and choose <b>Fracture into Debris...</b> (see <a href="#debris">below</a>).</p>
+		<p><img src="img/breakable-in-game.png" alt="In game: a stack of cardboard boxes on a pallet, then the moment it breaks with its pieces bursting out, the pieces in the air, and the pieces settled on the floor around where it stood." style="max-width:100%;width:760px"></p>
+	</section>
+</article>
+
+<article class="docs-article" id="window">
+    <header class="docs-header">
+<h1 class="docs-heading">Make Breakable</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><img src="img/make-breakable-window.png" alt="The Make Breakable window for packagingbox_4_01: 6 pieces, cut 11, cut faces Dark inside with the inner skin, mass from size, thrown out at 2.5 m/s, breaks when shot or hit with damage at least 20, pistol and shotgun hits round it, and a preview of the six pieces pushed apart, each in its own colour." style="max-width:100%;width:600px"></p>
+		<p>The window cuts the model as you change the settings and shows the pieces pushed apart, each in its own colour with its cut faces darker. Nothing in the level changes until you press <b>Make Breakable</b>.</p>
+		<ul>
+			<li><b>Pieces</b>: how many, 2 to 16. Every piece becomes a live physics body when the model breaks, so a dozen is plenty. A piece that would hold almost nothing (a few stray triangles) is merged into its neighbours, so you can get one or two fewer than you asked for.</li>
+			<li><b>Cut</b> and <b>Another Way</b>: the same number always cuts the model the same way. Press <b>Another Way</b> until you like the pieces.</li>
+			<li><b>Cut faces</b>: what the inside looks like. <b>Dark inside</b> paints every cut face with the darkest colour of the model's own texture along that cut: a dark, hollow-looking inside. <b>Texture inside</b> carries the model's texture flat across the cut at the same scale, so solid things (wood, concrete, cardboard) look solid all the way through.</li>
+			<li><b>Inner skin</b>: most game models have no faces where their parts meet, so some cuts can't be closed. The inner skin is a copy of the surface a few millimetres inside it, drawn in the inside colour, so a piece never shows its hollow inside through a gap.</li>
+			<li><b>Mass</b>: leave <b>Mass from size</b> ticked to give each piece a mass from its own volume, or untick it and give the weight of all the pieces together.</li>
+			<li><b>Thrown out at</b>: how fast each piece leaves as it appears, outwards from the model's middle and a little up. 0 lets them just drop.</li>
+			<li><b>Breaks when shot or hit</b> and its <b>damage</b>: how much one hit has to do. Untick it to break the model only from your script.</li>
+			<li><b>Also pistol / shotgun hits anywhere round it</b>: also break on a bullet that lands inside the model's bounding sphere.</li>
+			<li><b>Pieces go after</b>: seconds after the break the pieces are removed again (0 keeps them).</li>
+		</ul>
+		<p>Making it can't be undone in full: the piece models, their collision and their physics are added to the level like an import. The script changes are ordinary undo steps.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="made">
+    <header class="docs-header">
+<h1 class="docs-heading">What It Makes</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Each piece is a physics prop of its own, built the way the game's moving props are (see <a href="/docs/physics-editor/#spawned">Physics Props That Move</a>), in a composite <code>Breakables\&lt;name&gt;_Debris\&lt;name&gt;_NN</code>:</p>
+		<ul>
+			<li>a <code>ModelReference</code> drawing the piece's own model (in the level's models as <code>DEBRIS\&lt;name&gt;\&lt;name&gt;_NN</code>, with the original's materials on it), marked <code>is_debris</code> as the game's own broken pieces are, and keyed by its body's name so a spawned copy finds it;</li>
+			<li>collision made from the piece's own triangles, ballistic and ghosted until the piece appears, as the game's props have it;</li>
+			<li>a <code>PhysicsSystem</code> with one body: the piece's convex hull, at most 64 corners;</li>
+			<li>a <code>ThinkOnce</code> called <code>Kick</code> that gives it a <code>PhysicsApplyImpulse</code> outwards as it appears.</li>
+		</ul>
+		<p>The model itself goes into a composite of its own, <code>Breakables\&lt;name&gt;</code>, placed where it was (links into it are kept). That composite holds, for every piece, an <code>is_template</code> instance of it placed where the piece sits in the whole model and an <code>AssetSpawner</code> that spawns it, and the break itself: a <code>LogicOnce</code> called <code>BreakOnce</code>. When it fires, the model hides and disables (its collision goes with it, and so does any collision-only partner beside it, such as the game's <code>Collision01_COL</code>), the composite's <b>Broken</b> pin fires, and a tenth of a second later (a <code>LogicDelay</code> called <code>SpawnDelay</code>, so the model's collision is gone first) every spawner spawns its piece. The pieces cost nothing until then.</p>
+				<p>Save &amp; Build to take it into the game.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="script">
+    <header class="docs-header">
+<h1 class="docs-heading">Breaking It From Script</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The breakable composite has two pins: <b>Break</b>, a method to call, and <b>Broken</b>, which fires once it has broken. Link a trigger, a timer or anything else to <b>Break</b> on its instance, and link <b>Broken</b> to whatever should happen after (an alarm, an objective, a door). It breaks once; calling <b>Break</b> again does nothing.</p>
+		<p>Shots and hits reach it the way they reach the game's breakable bottles: the model's <code>on_damaged</code> through a <code>WEAPON_DamageFilter</code> with the damage you chose, plus an <code>AreaHitMonitor</code> round it when <b>Also pistol / shotgun hits</b> is ticked. Edit or remove those entities like any others.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="debris">
+    <header class="docs-header">
+<h1 class="docs-heading">Fracture into Debris</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>In the <a href="/docs/model-editor/">Model Editor</a>, right-click the model and choose <b>Fracture into Debris...</b>. The same window cuts the model, and <b>Make Debris Pieces</b> makes only the piece composites (<code>Breakables\&lt;model&gt;_Debris</code>), placing nothing. Use them for effects of your own: place an instance of a piece marked <code>is_template</code>, and an <code>AssetSpawner</code> with <code>allow_physics</code> ticked whose <code>asset</code> is linked to that instance spawns the piece when its <code>spawn</code> is called. The piece appears where the <i>template instance</i> is placed, not where the spawner is (the game's own vending machines work the same way). To put a piece back where it was in the whole model, place its template instance at the piece's pivot relative to the model (the AI tool <code>fracture_model</code> reports every pivot).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="limits">
+    <header class="docs-header">
+<h1 class="docs-heading">Limits</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li>Only a static model breaks: not a character, not a model that is already a physics prop, not a brush, and not one made only of glass or decals.</li>
+			<li>The pieces are cut from what the model draws up close (its first LOD).</li>
+			<li>Characters walk through physics debris, as they do through all of the game's moving props: debris never blocks anyone.</li>
+			<li>The direction the pieces are thrown is worked out for the model as it is placed. If you place more copies of the breakable at other angles, their pieces are still thrown the first way.</li>
+			<li>A few models with thin walls built from separate parts (some bins) leave a cut face open here and there; the inner skin hides it.</li>
+			<li>Anything else with physics standing where the model stands throws the pieces out hard as they appear. The game's oil barrel, for one, carries a burn effect with a physics body of its own in its middle: take that out of the composite, or break a model without one.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/physics-editor/#spawned">Physics Props That Move</a>: how the game's moving props are built</li>
+			<li><a href="/docs/model-editor/">Model Editor</a>: Fracture into Debris</li>
+			<li><a href="/docs/scripting-intro/">Scripting</a>: wiring the Break and Broken pins</li>
+			<li>AI assistants: <code>make_breakable</code> does the same as the window (with <code>dry_run</code> to see the cut first, and <code>preview</code> for a picture of the pieces), <code>fracture_model</code> makes the pieces only, and <code>list_breakables</code> lists the level's breakables</li>
+		</ul>
+	</section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

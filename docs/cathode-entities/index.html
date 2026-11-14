@@ -10541,6 +10541,8 @@
 </section>
 <section class="docs-section" id="SimpleWater"><h2 class="section-heading">SimpleWater</h2>
 <p>Inherits from <a class="scrollto" href="#Box"><strong>Box</strong></a></p>
+<p>A SimpleWater is drawn with a renderable, the water plane and its water material, held in its <code>resource</code>. Without one the game crashes as the level loads, so OpenCAGE gives a new SimpleWater one when it is made, from the palette, Add Entity or an AI assistant: the renderable of a SimpleWater the level already has, or else the level's water plane with a water material. Where the level has neither, it refuses and suggests porting a retail water instead. The <a href="/docs/level-check/">Level Check</a> flags a SimpleWater with no renderable as a crash, and its Fix copies one.</p>
+<p>OpenCAGE also shows <code>disable_size_culling</code> (<b>Don't cull when far away</b>) on it, a checkbox the game's own definition doesn't have: Save &amp; Build marks the water's draw list entry not to be culled by size, as retail ModelReferences can be. Without it, a big sea or lake vanishes once its centre is a couple of hundred metres from the camera, however close its edge is. The <a href="/docs/level-check/">Level Check</a> points out a water 60 m or more across that doesn't have it.</p>
 <h5>States:</h5>
 <ul>
 <li><code style="background:#8e1073;color:white;" title="Name">deleted</code> <code style="background:#412b69;color:white;" title="Datatype">variable: <strong style="color:white;">bool</strong></code> <code title="Default value">default: <strong>false</strong></code></li>

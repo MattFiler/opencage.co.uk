@@ -93,6 +93,7 @@
 
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#creating"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Creating a Level</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#test-room"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Playable Test Room</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#contents"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>What a New Level Contains</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#after"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>After Creating It</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#tips"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Tips &amp; Caveats</a></li>
@@ -133,13 +134,37 @@
 		<p class="text-muted small"><i>The Create Level dialog with a name entered and a pick from BSP_TORRENS queued for import: one composite ticked, and the seven it instances counted with it.</i></p>
 		<ul>
 			<li><b>Level name</b> — letters, digits and underscores, up to 32 characters. <a href="/docs/launch-game/">Launch Game</a> boots the game straight into a level by writing its name into the game executable, where there's room for 42 characters; new levels keep to 32. It's stored upper-case, and a name that already exists is refused — as is the last part of an existing level's name (<code>BSP_TORRENS</code>, from <code>PRODUCTION/BSP_TORRENS</code>), a name with a <code>DATA/ENV/&lt;NAME&gt;</code> folder left over from a failed create, or one that already has backups.</li>
-			<li><b>Composites to import (optional)</b> — click <b>Choose...</b> to open the composite picker (titled <b>Choose Composites To Import</b>, shown below). Pick a source level from the <b>Level</b> list on the left, tick the composites you want in the tree (folders tick everything in them; there's a search box with a <b>Search</b> button, which narrows the tree when you press it or <b>Enter</b>, plus <b>Check all</b> / <b>Uncheck all</b>), then switch to another level and tick more if you like — a single pick can span any number of levels. Composites they instance are ticked and greyed for you, since they come along regardless, and the line beside <b>OK</b>, under the composite tree, keeps count ("8 composites from 1 level (1 ticked, 7 instanced by those)"). <b>OK</b> takes you back to the dialog, where the list under <b>Composites to import</b> shows one line per source level with its count; <b>Clear</b> empties it. With nothing chosen, the level starts with just GLOBAL, PAUSEMENU and the required assets.</li>
+			<li><b>Composites to import (optional)</b> — click <b>Choose...</b> to open the composite picker (titled <b>Choose Composites To Import</b>, shown below). Pick a source level from the <b>Level</b> list on the left, tick the composites you want in the tree (folders tick everything in them; there's a search box with a <b>Search</b> button, which narrows the tree when you press it or <b>Enter</b>, plus <b>Check all</b> / <b>Uncheck all</b>), then switch to another level and tick more if you like — a single pick can span any number of levels. Composites they instance are ticked and greyed for you, since they come along regardless, and the line beside <b>OK</b>, under the composite tree, keeps count ("8 composites from 1 level (1 ticked, 7 instanced by those)"). <b>OK</b> takes you back to the dialog, where the list under <b>Composites to import</b> shows one line per source level with its count, and the composites you ticked in it beneath; <b>Clear</b> empties it. With nothing chosen, the level starts with just GLOBAL, PAUSEMENU and the required assets.</li>
 			<li><b>Create Level</b> — Alien: Isolation is closed if it's running, then a progress window follows each stage: creating the level, porting each source level's composites, and saving. A <b>Complete</b> message tells you what arrived ("Created 'MY_FIRST_LEVEL' with 8 imported composites!"), and the new level loads in the editor.</li>
 		</ul>
 		<p>The picker is the same <b>Import from Level</b> dialog described under <a href="/docs/composite-porting/#import">Composite Porting</a>, minus the <b>Overwrite composites already here</b> option — a level that doesn't exist yet has no composites to overwrite — and with <b>OK</b> in place of <b>Import</b>, since nothing is ported until the level is created. <b>Overwrite existing assets</b> is still offered, for when picks from several levels bring same-named models or textures. <b>Open composite after import</b> is shown too, but has no effect here: the new level is loaded as soon as it's created, and opens on its root composite. Ticking it only sets the default for the <a href="/docs/composite-porting/#import">Import Composites</a> windows. Composites you've saved as <code>.ocp</code> packages can be brought in once the level exists — <a href="/docs/composite-porting/#import-no-level">even before it's opened</a>.</p>
 		<p><img src="img/choose-composites.jpg" alt="The Choose Composites To Import picker: a list of levels on the left and a folder tree of that level's composites on the right, with one composite ticked and the summary line beside OK counting the composites it instances." style="max-width:100%;width:762px"></p>
 		<p class="text-muted small"><i>The picker with BSP_TORRENS chosen and Android_Impact_Generators ticked. The line beside OK counts the seven composites it instances as well — they're ticked and greyed in the tree (out of view here), since they come along regardless.</i></p>
     </section>
+</article>
+
+<article class="docs-article" id="test-room">
+    <header class="docs-header">
+<h1 class="docs-heading">Playable Test Room</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Tick <b>Make playable test room</b> to start with a level you can play straight away. Two composites join the import list, under their source levels and marked <i>(for the test room)</i>, so you can see what's coming in:</p>
+		<p><img src="img/create-level-test-room.png" alt="The Create Level dialog with Make playable test room and Ceiling lights ticked, a room size of 16 x 16 x 5, and the import list showing DisplayModel:RIPLEY_FP under PRODUCTION/FRONTEND and SpawnPositionSelect under PRODUCTION/SCI_HUB, each marked for the test room." style="max-width:100%;width:465px"></p>
+		<ul>
+			<li><code>DisplayModel:RIPLEY_FP</code> from <b>FRONTEND</b> — the player's first-person body.</li>
+			<li><code>Archetypes\Script\Mission\SpawnPositionSelect</code> from <b>SCI_HUB</b> — the player and its spawn logic, with the three composites it places. FRONTEND doesn't have it, so it comes from SCI_HUB.</li>
+		</ul>
+		<p>Untick the option and they leave the list again, unless you'd added them yourself, in which case they stay. If you untick either of them in the picker, the option turns off, since the room can't be made without them.</p>
+		<p>Once the level is created and opens, OpenCAGE builds the room in its root composite:</p>
+		<ul>
+			<li><b>Floor, ceiling and four walls</b> — six <a href="/docs/level-viewer/#brushes">brushes</a> (<code>Room_Floor</code>, <code>Room_Ceiling</code>, <code>Room_Wall_North</code> and so on), half a metre thick, in the grey grid material, with a line every metre that meets at the corners. The floor and walls have solid collision you can walk on, and they sound like a metal floor underfoot. The ceiling's collision is ballistic only: shots and the torch stop at it, but nothing walks on it, so the navmesh stays off the roof. They're ordinary brushes, so you can resize them with the viewport handles or retexture them in the Brush Editor.</li>
+			<li><b>Ceiling lights</b> — a grid of lights just under the ceiling, about 8 m apart (four in the default room), warm and cool in turn. Untick <b>Ceiling lights</b> for a dark room to light yourself.</li>
+			<li><b>A player start</b> — a SpawnPositionSelect in the middle of the floor, facing the north (+Z) wall, set as the spawn a fresh start uses.</li>
+			<li><b>A navmesh seed</b> — a NavMeshReachabilitySeedPoint on the floor, to mark the floor as the walkable area the room is for. A level without seeds keeps only its largest walkable area, so if you add floors that don't connect to this one, add seeds there too.</li>
+		</ul>
+		<p><b>Room size</b> is the space inside the walls: width (X) × length (Z) × height. It's 16 × 16 × 5 m by default, and can be 2 to 128 m across and 2.5 to 32 m high. The whole room is one undo step, <b>Build test room</b>. The level is then saved and built, ready for <a href="/docs/launch-game/">Launch Game</a>.</p>
+	</section>
 </article>
 
 <article class="docs-article" id="contents">
@@ -181,7 +206,7 @@
 
 	<section class="docs-section" style="padding-top:0;">
 		<ul>
-			<li><b>Start from something that stands up.</b> Importing a composite with floor and wall geometry (and its collision) at creation time is the quickest way to a level you can actually load into and walk around after a build.</li>
+			<li><b>Start from something that stands up.</b> A <a href="#test-room">playable test room</a> is the quickest way to a level you can load into and walk around. Importing a composite with floor and wall geometry (and its collision) at creation time works too, once you've built it.</li>
 			<li><b>Levels are keyed by folder name.</b> The game's text-database and package lists refer to a level by its folder, so pick a name you'll keep.</li>
 			<li><b>The base is the campaign variant.</b> FRONTEND carries the campaign versions of the shared sound and material tables; a level meant to sit alongside the DLC challenge maps will still work, but starts from the campaign data.</li>
 			<li><b>Back it up like any other level.</b> Once it exists, the <a href="/docs/backup-manager/">Backup Manager</a> can snapshot it before builds.</li>

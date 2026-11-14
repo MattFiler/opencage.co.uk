@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Character Looks</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to make new looks for characters from existing ones with OpenCAGE: tinted variants, parts skinned to the rig (a gun in the hand), display models that keep working when copied or renamed, first-person bodies and the player's model.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Character Looks" />
+	<meta name="twitter:description" content="How to make new looks for characters from existing ones with OpenCAGE: tinted variants, parts skinned to the rig (a gun in the hand), display models that keep working when copied or renamed, first-person bodies and the player's model." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#variants"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Look Variants</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#tint">Tinting</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#held">Parts Skinned to the Rig</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#wear">Wearing a Variant</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#shape"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Copying &amp; Renaming</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#first-person"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>First-Person Bodies</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#player-model"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Player's Model</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#limits"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Character Looks</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A character's look is a <b>display model</b>: a composite named <code>DisplayModel:&lt;NAME&gt;</code> holding the model references that draw the body (and a hit-collision part bullets hit), plus a skeleton entity that ties them to the character's rig. A <a href="/docs/cathode-entities/#Character">Character</a> wears it by naming it in its <code>display_model</code> parameter, without the prefix. The game finds it by that name alone, so a display model has to be shaped exactly as the game's own are.</p>
+		<p>This page covers the tools for making new looks from existing ones: a <a href="#variants">variant</a> (a red ally, a character holding its own gun), keeping display models working when they are <a href="#shape">copied or renamed</a>, and a <a href="#first-person">first-person body</a> the <a href="#player-model">player</a> can wear. To bring a new character in from a model file, see <a href="/docs/model-editor/#import-rebind">Rebinding onto a Game Skeleton</a> first.</p>
+		<p>All of them are on the right-click menu of a <code>DisplayModel:</code> composite in the Composite Browser, under <b>Character Look</b>.</p>
+		<p><img src="img/character-looks-in-game.jpg" alt="In game: three versions of the same character side by side in a corridor - in the middle the original, on the left a copy with a red tinted outfit, on the right a copy holding a second pistol in its left hand." style="max-width:100%;width:760px"></p>
+	</section>
+</article>
+
+<article class="docs-article" id="variants">
+    <header class="docs-header">
+<h1 class="docs-heading">Look Variants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Right-click a display model and choose <b>Character Look &gt; Make Variant (tint, held part)...</b> to make a copy of it under a new name. The copy keeps every part of the original and gets the ids the game needs (see <a href="#shape">Copying &amp; Renaming</a>), so it can be worn straight away. <b>Check</b> shows what will be made; <b>Make</b> makes it.</p>
+		<p><img src="img/make-variant.png" alt="The Make Variant window: the new display model's name, a Tint it box with a colour swatch and the list of materials to tint, the held part's file, bone, part name, scale, offset and rotation, and the report of a check." style="max-width:100%;width:680px"></p>
+	</section>
+
+	<section class="docs-section" id="tint">
+		<h2 class="section-heading">Tinting</h2>
+		<p>Tick <b>Tint it</b> and pick a colour. Each material the variant's body draws with is copied as <code>&lt;variant&gt;\&lt;material&gt;</code> with its <code>DIFFUSE_TINT</code> multiplied by the colour, and the variant's parts draw the copies, so the original character is unchanged. Untick materials in the list to leave them as they are: tint the clothes and keep the skin, for example. The hit-collision part is never tinted.</p>
+		<p>A material whose shader has no <code>DIFFUSE_TINT</code> can't be tinted this way; the report says which. The copies are ordinary level materials: edit them further in the <a href="/docs/material-editor/">Material Editor</a>.</p>
+	</section>
+
+	<section class="docs-section" id="held">
+		<h2 class="section-heading">Parts Skinned to the Rig</h2>
+		<p>Tick <b>Hold a part skinned to its rig</b> and pick a model file (FBX, glTF, OBJ...) to give the variant something that follows one bone in every animation: a gun in the hand, a holstered pistol, a lamp on the head. <b>Character Look &gt; Add Part Skinned To This Rig...</b> adds one to an existing display model instead.</p>
+		<ul>
+			<li><b>Bone</b>: the bone it follows, e.g. <code>RIGHTWEAPONBONE</code> or <code>LEFTWEAPONBONE</code> for a hand, <code>HEAD</code>, <code>SPINE3</code> for the back, <code>HIPS</code>.</li>
+			<li>Model the part about the bone. A weapon is modelled as the game's own third-person weapons are, X down the barrel, and then needs no offset at all; anything else can be moved with <b>Offset</b> and <b>Rotation</b> (in the bone's frame) and <b>Scale</b>.</li>
+			<li>The part is moved into the rig's rest pose, every vertex weighted to that bone, and imported as the model importer does, with materials generated for a skinned mesh. It is drawn by a new model reference in the display model and listed in its animated model, which is what makes it follow the bone.</li>
+			<li>To give a character one of the game's own weapons, export the weapon's third-person model from the <a href="/docs/model-editor/">Model Editor</a>, move the <code>.cs2meta.json</code> written beside it aside (so materials that skin are made for the part rather than the level's own being reused), and give it the position and rotation its model reference has in the weapon's <code>Base_TP</code> composite - for the pistol, rotation <code>-90, 51.05, 128.95</code>. A part whose materials don't skin stays at the rest pose; the report says so.</li>
+		</ul>
+		<p><img src="img/held-part-in-game.jpg" alt="In game, from the character's left: the game's own third-person pistol held in its left hand, added as a part skinned to the left weapon bone; its own weapon stays in the right hand." style="max-width:100%;width:680px"></p>
+	</section>
+
+	<section class="docs-section" id="wear">
+		<h2 class="section-heading">Wearing a Variant</h2>
+		<p>Set <code>display_model</code> to the variant's name without <code>DisplayModel:</code> on the Character, or on the NPC archetype's pin, and set <code>custom_character_type</code> to <code>NONE</code> (otherwise a human NPC dresses itself from the level's accessory sets and ignores the display model). Then <a href="/docs/save-and-build/">Save &amp; Build</a>.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="shape">
+    <header class="docs-header">
+<h1 class="docs-heading">Copying &amp; Renaming</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Every display model the game ships has the same shape, and a character wearing one that differs gets no animated model and crashes the game as it spawns:</p>
+		<ul>
+			<li>the composite's id is the hash of its name after <code>DisplayModel:</code> (the game hashes the <code>display_model</code> string to find it);</li>
+			<li>its skeleton entity (an <code>EnvironmentModelReference</code>) has the composite's own id, and an animated-model resource with the shipped id;</li>
+			<li>that animated model is its own - no two display models share one - and lists exactly the parts the display model draws.</li>
+		</ul>
+		<p>OpenCAGE keeps this shape for you: <b>Duplicate</b> in the Composite Browser (and Create Composite Variant) gives a copied display model its own ids and its own animated model, and <b>Rename</b> moves a display model to the id its new name hashes to. Both undo and redo as one step.</p>
+		<p><b>Character Look &gt; Check / Fix Shape</b> compares a display model with the shipped shape and offers to put it right, for one copied or renamed outside OpenCAGE or by an older version.</p>
+		<p>Renaming a display model doesn't rewrite the characters that name it: change their <code>display_model</code> too. <a href="/docs/level-check/">Level Check</a> finds a character asking for a display model the level doesn't have.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="first-person">
+    <header class="docs-header">
+<h1 class="docs-heading">First-Person Bodies</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The player's camera sits in the character's head, so a whole body worn by the player fills the view with the inside of its own head and neck. The game's own first-person body, Ripley's, has those cut away. <b>Make First-Person Body...</b> makes a cut copy of any body skinned to a character rig, the same way:</p>
+		<ul>
+			<li>the head, neck and clavicles go: every vertex led by <code>HEAD</code>, <code>NECK</code> or a shoulder bone, or carrying more than a quarter of their weight;</li>
+			<li>the upper torso goes except a front panel at the chest, as on Ripley's (the heights follow the rig's hips and neck, so any character rig works);</li>
+			<li>arms, hands, legs and the lower torso stay, and so does the hit-collision part;</li>
+			<li>whole triangles go, and the kept vertices are copied exactly. <b>Keep triangles with one corner in the cut</b> is kinder to a low-polygon body whose large triangles reach from the chest to the collar.</li>
+		</ul>
+		<p>Open it from the right-click menu of a display model in the Composite Browser, or of a model in the <a href="/docs/model-editor/">Model Editor</a>. The preview shows the body front and side with what goes in red and the eye (the <code>HEAD</code> bone) in green. <b>Make</b> adds the cut copy of the model and a new display model for it, with the source's hit collision copied in; the original body is not changed.</p>
+		<p><img src="img/first-person-body.png" alt="The Make First-Person Body window: an imported character drawn front and side with its head, neck, shoulders and upper back in red, the new display model's name, the options, and the report of the cut." style="max-width:100%;width:760px"></p>
+	</section>
+</article>
+
+<article class="docs-article" id="player-model">
+    <header class="docs-header">
+<h1 class="docs-heading">The Player's Model</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The player's Character wears <code>PLAYER_FP</code>, which means whichever model the level's <code>Global</code> composite registers for the outfit being worn: <code>FlightSuit</code> (Ripley's flight suit, <code>RIPLEY_FP</code>), <code>Spacesuit</code> and <code>FlightSuit_1</code>. <b>Character Look &gt; Use As Player Model</b> points <code>FlightSuit</code> at the display model (one undo step), and <b>Make First-Person Body</b> can do it as it makes the body.</p>
+		<p>The player is on the <code>FEMALEFP</code> rig (<code>SPACESUITFP</code> in the spacesuit), so a body for the player has to be on that rig: <a href="/docs/model-editor/#import-rebind">rebind</a> a character onto <code>FEMALEFP</code> when you import it, then make its first-person body.</p>
+		<p><img src="img/player-view-body.jpg" alt="In game, the player looking down, twice: on the left wearing an imported character's whole body, with the inside of its mouth, teeth and headset filling the bottom of the view; on the right wearing the first-person body made from it, with only its camouflage trousers and boots below." style="max-width:100%;width:900px"></p>
+		<p class="text-muted small"><i>The player wearing an imported character as a whole body (left) and as the first-person body made from it (right), looking down.</i></p>
+	</section>
+</article>
+
+<article class="docs-article" id="limits">
+    <header class="docs-header">
+<h1 class="docs-heading">Limits</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li>A held part is a look, not a working weapon: an NPC's real weapon still hangs off its gameplay skeleton and fires from there.</li>
+			<li>Materials and models made by these tools are level assets: they are not undone with the script changes, and they stay in the level if the display model is deleted.</li>
+			<li>A display model deleted after it was copied leaves its animated model in the level's table; it does no harm.</li>
+			<li>The first-person cut works on the rest pose: a body that moves far from it (long hair, a cape) may need its extra bones added to the cut.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/model-editor/#import-rebind">Rebinding onto a Game Skeleton</a>: bringing a character in from a model file</li>
+			<li><a href="/docs/character-editor/">Character Editor</a>: the accessory sets human NPCs dress from</li>
+			<li><a href="/docs/material-editor/">Material Editor</a>: editing the tinted copies</li>
+			<li>AI assistants: <code>create_display_variant</code>, <code>add_held_part</code>, <code>check_display_models</code>, <code>make_first_person_body</code> (with <code>dry_run</code> and <code>picture</code> to see the cut first) and <code>set_player_model</code> do the same as the windows</li>
+		</ul>
+	</section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

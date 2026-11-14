@@ -80,7 +80,8 @@
         </div><!--//branding-->
     </header><!--//header-->
 	<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
-	
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#spare-records"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Used By &amp; Spare Records</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#impact_physics"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Impact Physics</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#projectiles"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Projectiles</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#fuel"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Fuel</a></li>
@@ -120,6 +121,20 @@
 				<img src="img.png" alt="The Ammo editor in OpenCAGE." width="100%">
 			</div>
 		</div>
+	</section>
+
+	<section class="docs-section" id="spare-records">
+		<h2 class="section-heading">Used By &amp; Spare Records</h2>
+		<p>Ammo types are global: every level of the game, and every mod's level, reads the same files, so a change here changes the base game for every weapon that fires that ammo. The banner across the top of the editor says so. The list of ammo types is also fixed: the game knows them by number (<code>AMMO_TYPE</code>), so a new one can't be added. To give a weapon of your own its own ammo, take a type nothing uses instead.</p>
+		<p><b>Used By...</b> on the banner shows, for the selected type, everything that uses it, and <b>Spare Records...</b> lists the types nothing uses. Both open the same window, which reads:</p>
+		<p><img src="spare-records.png" alt="The Ammo Types: Used By / Spare window: the GLOBAL banner, Look in: Every level on disk, the list of ammo types with what each is built on and its uses (SMG_DUM_DUM in green as spare), and on the right SMG_NORMAL's uses level by level, each a composite pin's default that its instance overrides, marked reaches nothing." style="max-width:100%;width:997px"></p>
+		<ul>
+			<li>the types built on it: a type's file can name another as its template, and takes from it every value it doesn't set itself (<code>PISTOL_NORMAL_NPC</code> is built on <code>PISTOL_NORMAL</code>);</li>
+			<li>the pickups that give it (<code>GBL_ITEM</code>'s ammo items, such as the incendiary shells);</li>
+			<li>every level's script: weapons' default ammo, damage checks, filters and anything else set to that type. A composite parameter's default only counts where an instance of the composite keeps it: retail's bolt gun script defaults to <code>SMG_NORMAL</code>, but its one instance sets its own.</li>
+		</ul>
+		<p><b>Look in</b> picks every level on disk, the game's own levels, or the open level only. Reading every level takes a few seconds the first time; the results are kept until a level's script changes, so the next look is immediate. The open level is read as it is now, unsaved changes included.</p>
+		<p>On the game's own levels the spare ammo types are <code>SMG_NORMAL</code>, <code>SMG_DUM_DUM</code>, <code>ACID_BURST_LARGE</code>, <code>EMP_BURST_SMALL</code> and <code>PUSH</code>. The game's code can still use a type no data names (a shove may use <code>PUSH</code>), so try a spare one in game before you rely on it. The <a href="/docs/configs/attributes/#spare-records">Attributes</a> editor has the same banner and window for character attribute sets. AI assistants ask the same with <code>find_spare_config_records</code>.</p>
 	</section>
 
 	<section class="docs-section" id="impact_physics">

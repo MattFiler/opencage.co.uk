@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Level Check</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE's Level Check: what in a level will crash the game or silently not work in it (the character cap, texture memory, sound banks, reflections and more), with fixes.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Level Check" />
+	<meta name="twitter:description" content="OpenCAGE's Level Check: what in a level will crash the game or silently not work in it (the character cap, texture memory, sound banks, reflections and more), with fixes." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#window"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Level Check Window</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#fixing">Fixing a Finding</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#dismissing">Dismissing a Finding</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#checks"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>What It Checks</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#character-cap">The Character Cap</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#textures">Texture Memory</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#script-checks">Script Checks</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#retail">Retail Levels</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Level Check</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Some mistakes in a level don't show up until you play it: the game crashes the moment a nineteenth character spawns, a sound bank silently never loads, a reflection draws black shapes, textures go blocky. Each of the checks in the <b>Level Check</b> is one of those, found the hard way while building big custom levels, so that you find out in the editor instead of after an hour in game.</p>
+		<p>It runs by itself at the end of every <a href="/docs/save-and-build/">Save and Build</a>, and you can run it at any time from <b>File → Level Check...</b> (just under Save and Build Level). It only reads the level: nothing changes until you press a <b>Fix</b> button.</p>
+		<p>If a build finds anything you haven't dismissed, the Level Check window opens on what it found. If any of it will crash the game, a message box says so as well, so you see it before the game is launched.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="window">
+    <header class="docs-header">
+<h1 class="docs-heading">The Level Check Window</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>The window lists what the check found in the open level, most serious first:</p>
+		<ul>
+			<li><b>CRASH</b> (in red): the game will crash, or can.</li>
+			<li><b>Won't work</b>: something in the level silently doesn't work in game.</li>
+			<li><b>Check</b>: likely to go wrong, worth a look.</li>
+		</ul>
+		<p>Select a finding to read what happens in game, why, and what to do about it, with the list of entities (or textures, or sound banks) it comes from. <b>Go To</b> (or double-clicking the finding) opens the composite of the first one and selects the entity. <b>Check Now</b> runs the check again on the level as it is now, saved or not.</p>
+		<p>The line under the buttons sums up the level: how many characters it can have alive at once out of the game's 18, and roughly how much texture memory it needs at once out of the game's texture heap.</p>
+		<p>The window stays open while you work, so you can fix things in the editor and press Check Now to see them go.</p>
+	</section>
+
+	<section class="docs-section" id="fixing">
+		<h2 class="section-heading">Fixing a Finding</h2>
+		<p>Where the fix is mechanical, the finding has a <b>Fix</b> button saying what it does - "Link a VariableString to it", "Tick unique_material on 4 emitters", "Remove the dead tracks". A fix is an ordinary edit to the level's script: it appears in the undo history as <b>Level Check: ...</b>, Undo puts it back, and a Save and Build takes it into the game.</p>
+		<p>One fix is different: <b>Raise the texture heap to 512 MB</b> changes the game's own <code>DATA\ENGINE_SETTINGS.XML</code>, not the level. That is <b>global</b> - every level uses it, and a mod exported with its config changes carries it to everyone who plays it - so OpenCAGE asks first. <a href="/docs/configs/">Reset Configs</a> (Graphics) puts the shipped 300 MB back.</p>
+	</section>
+
+	<section class="docs-section" id="dismissing">
+		<h2 class="section-heading">Dismissing a Finding</h2>
+		<p>Every check is a rule of thumb, and some can't tell what your script does at runtime. If a finding doesn't apply to your level - your script never has all of those characters alive at once, say - press <b>Dismiss</b>. A Save and Build won't mention it again for that level. Tick <b>Show dismissed</b> to see dismissed findings, and <b>Bring Back</b> to undo a dismissal.</p>
+		<p>Dismissals are kept on your PC (in <code>OpenCAGE Level Check.json</code> beside OpenCAGE's settings), per game install and level. They are never written into the level, so they don't travel with a mod.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="checks">
+    <header class="docs-header">
+<h1 class="docs-heading">What It Checks</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<table class="table table-striped">
+			<thead><tr><th>Check</th><th>What goes wrong in game</th><th>Fix</th></tr></thead>
+			<tbody>
+				<tr><td>Character cap</td><td>The level places more than 17 Characters: the game holds 18 (the player and corpses included) and crashes on the 19th.</td><td>-</td></tr>
+				<tr><td>Alien without vents</td><td>An alien that can spawn with no PathfindingAlienBackstageNode crashes the game the first time it retreats. File → Alien Vents adds them (see <a href="/docs/alien-vents/">Alien Vents</a>).</td><td>Add vents</td></tr>
+				<tr><td>Alien vents it can't use</td><td>Vents you placed that the alien can't travel between: a network with fewer than 3 (no backstage is baked over them), or all in a line (a narrow strip, not a sheet); all within 10 m of each other (a flamed alien has nowhere to break out to); not in the navmesh yet (Save and Build with the navmesh baker); or off the navmesh, where the alien can't walk to them (see <a href="/docs/alien-vents/#checks">Alien Vents</a>).</td><td>Add vents</td></tr>
+				<tr><td>Animation memory</td><td>The animation sets the level's characters use don't fit the game's resident animation memory: those characters never spawn.</td><td>Allow larger animation memory (global)</td></tr>
+				<tr><td>NPC with no display model</td><td>An NPC's display_model names a DisplayModel composite the level doesn't have, and the level has no character accessory set for it (what custom characters such as retail's 'NPC' are built from): the game can't make the character, and it never appears.</td><td>-</td></tr>
+				<tr><td>Texture memory</td><td>The textures that stream at once don't fit the texture heap: some draw blocky.</td><td>Raise the heap to 512 MB (global)</td></tr>
+				<tr><td>Sound bank never loads</td><td>A SoundLoadBank with the bank only typed on its sound_bank pin loads nothing.</td><td>Link a VariableString</td></tr>
+				<tr><td>Sound bank memory</td><td>The banks the level loads at the start pass the ~20.5 MB pool: the next bank silently doesn't load.</td><td>-</td></tr>
+				<tr><td>Black planar reflections</td><td>Water or a mirror reflects geometry, but no light is flagged include_in_planar_reflections: the reflection draws black.</td><td>Flag the lights</td></tr>
+				<tr><td>SimpleWater: no model, or culled far away</td><td>A SimpleWater with no model (one made with Add Entity) crashes the game as the level loads. One 60 m or more across without disable_size_culling (Don't cull when far away) vanishes in the distance.</td><td>Copy another water's model; tick disable_size_culling</td></tr>
+				<tr><td>Emitters sharing an id</td><td>A duplicated composite placed beside its original: emitters with one id corrupt each other (hard white quads).</td><td>-</td></tr>
+				<tr><td>Emitters sharing a material</td><td>Emitters copied from one emitter into your own composites, coloured differently, share one material: their colours bleed.</td><td>Tick unique_material</td></tr>
+				<tr><td>Animation converges to no marker</td><td>A CMD_PlayAnimation with convergence on and no Marker: an error-log line, and the clip plays where the character stands.</td><td>Turn convergence off</td></tr>
+				<tr><td>Fake sense with no position</td><td>An NPC_FakeSense with FakePosition not linked: the NPC never reacts.</td><td>-</td></tr>
+				<tr><td>Random delay that never varies</td><td>RandomFloat.Result linked to LogicDelay.delay doesn't vary the delay: use retail's RandomDelay.</td><td>-</td></tr>
+				<tr><td>Dead animation tracks</td><td>CAGEAnimation tracks bound to deleted entities: they key nothing, and the animation grows with every delete and re-create.</td><td>Remove the dead tracks</td></tr>
+				<tr><td>Animation inside a keyed instance</td><td>A CAGEAnimation (or RotateInTime / RotateAtSpeed) inside a composite instance another CAGEAnimation keys stays frozen at time 0.</td><td>-</td></tr>
+					<tr><td>Instances of missing composites</td><td>An entity instances a composite the level doesn't have (one an import didn't bring, or one that was deleted): the game skips it, so its links and what it stood for never happen. Import the composite again under the same ID to bring it back (see <a href="/docs/composite-porting/#missing-composites">Missing Composites</a>).</td><td>-</td></tr>
+				<tr><td>Outside the physics world</td><td>Triggers, physics bodies or characters more than 512 m from the origin are outside the game's Havok world: no collision, no trigger.</td><td>-</td></tr>
+				<tr><td>Physics props that won't move</td><td>A moving physics prop placed straight into the level hangs asleep where it is put. One an AssetSpawner spawns needs its ModelReferences keyed by its bodies' names, each with collision of its own, or the game logs "Unable to create physics system" and it never appears (see <a href="/docs/physics-editor/#spawned">Physics Props That Move</a>).</td><td>Spawn it, as retail's are; key the bodies by name</td></tr>
+				<tr><td>NPC voices through walls</td><td>NPCs but no SoundEnvironmentMarker: the sound bake builds no sound network, so voices carry through walls.</td><td>-</td></tr>
+				<tr><td>Off the navmesh</td><td>The player's start is off the level's navmesh (as last built): the game moves the player onto the nearest navmesh, a ceiling or roof say. Without a NavMeshReachabilitySeedPoint the navmesh bake keeps only the largest walkable area, so add one on each floor the player and NPCs use.</td><td>-</td></tr>
+				<tr><td>Pins the game cannot find</td><td>Composite pins saved in an order the game can't search (by an older OpenCAGE): links through them don't work. Saving the level fixes it.</td><td>Save the level</td></tr>
+			</tbody>
+		</table>
+	</section>
+
+	<section class="docs-section" id="character-cap">
+		<h2 class="section-heading">The Character Cap</h2>
+		<p>Alien: Isolation keeps every character - the player, each NPC and alien, and each corpse until it is despawned - in one pool of <b>18</b>. A spawn only checks that a slot is free without reserving it, so a nineteenth character, or two spawns racing for the last slot, crashes the game. Keep the total at 17 or under at every moment.</p>
+		<p>The check counts the Characters your level places: each one is a character the script can have alive at once (respawning the same Character reuses its slot once its corpse is despawned). It can't see what your script does at runtime - an intro actor despawned before the player spawns, one of two aliens picked at random - so it says the level <i>can</i> reach that many, lists where each comes from, and leaves it to you to dismiss it if your script keeps them apart. Characters spawning together as the level starts (spawn_on_reset) are counted on their own: more than 18 of those always crashes.</p>
+		<p>The game's own levels place more than 18 Characters in places and keep them apart by mission flow, so on a retail level the check only speaks up when you've added Characters on top of what it shipped with.</p>
+		<p>In game, the <a href="/docs/debug-menu/">Debug Menu</a>'s character list shows the characters alive (and dead) at that moment.</p>
+	</section>
+
+	<section class="docs-section" id="textures">
+		<h2 class="section-heading">Texture Memory</h2>
+		<p>The game streams each drawn texture's full-size version into a fixed amount of memory, the <b>Streaming Texture Heap Size</b> in <code>DATA\ENGINE_SETTINGS.XML</code> (300 MB as shipped). Whatever doesn't fit is drawn from its small 128 px copy, which looks blurry and blocky. A zone's textures are released when the zone unloads; a level with one zone never releases any, so all of its textures have to fit at once.</p>
+		<p>The check adds up the textures the level's models draw in each zone, plus those drawn everywhere and those no placed model draws (characters, weapons and effects, counted everywhere to be safe), as the game counts them, and compares the biggest zone with the heap. It lists the biggest textures, which are usually where to start: import big texture sets with <b>Compact textures</b> (below), use smaller images, or split the level into zones. Raising the heap to 512 MB is the last resort, and the most it can go: the heap is part of the 32-bit game's own memory, and 768 MB took it past 2 GB.</p>
+		<p><b>Compact textures</b> is a tick box in the model import window. It encodes the colour, specular, dirt and AO maps as DXT1 (DXT5 where the base colour's alpha cuts the surface out) instead of BC7: half the memory, as most of the game's own world textures are. Normal maps are unchanged. Under it, the window says how much texture memory the import adds and how full the level's heap would be.</p>
+		<p><b>Texture streaming slots</b> (<code>texture_slots</code>) checks the number of streamed textures, not their bytes. The game holds about 1,020 streamed textures at full size at once, however big the heap is, because the heap has only 1,024 block handles and the gaps between textures use them too. The check counts the streamed textures the level can ask for at once: the busiest zone plus the zones linked to it and what is drawn everywhere, or every drawable streamed texture in a level with one zone. Past <b>1,000</b> it is reported as broken, and past <b>850</b> as a warning, since the player, weapons and effects take slots from the global textures too. The fix keeps every streamed texture of 256 px or less loaded, which frees their slots at the memory cost it shows. See <a href="/docs/texture-editor/#streaming">Keep Loaded &amp; Texture Streaming</a>.</p>
+	</section>
+
+	<section class="docs-section" id="script-checks">
+		<h2 class="section-heading">Script Checks</h2>
+		<p>The checks that look for scripting mistakes (convergence with no marker, a fake sense with no position, random delays, dead animation tracks, animations inside keyed instances, instances of missing composites, emitters sharing a material) look only at the composites you made, brought in or changed with OpenCAGE, which the level remembers. The game's own composites play as they shipped, even where they do some of these things themselves.</p>
+		<p>The level-wide checks (the character cap, texture and sound memory, reflections, the physics world, the sound network, the navmesh, pin order, sound banks that never load, emitter ids) look at everything the level places.</p>
+	</section>
+
+	<section class="docs-section" id="retail">
+		<h2 class="section-heading">Retail Levels</h2>
+		<p>Run on the game's own levels as they ship, the Level Check reports nothing, except where the game itself does what a check looks for: on ENG_TOWPLATFORM, a SoundLoadBank in the M33 mission has its <code>EVA_SUIT</code> bank typed on it and nothing else loads that bank, so the game never loads it there either. Dismiss it if you are working on that level. The game's own levels place far more Characters than 18 in places, and keep them apart by mission flow, so the character cap compares a retail level with what it shipped with (see <a href="#character-cap">The Character Cap</a>).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE runs the same check with <code>check_level</code> (all checks, or those named), which also returns the figures behind them: characters, texture memory per zone with the biggest textures, sound banks, reflections. <code>fix_level_check</code> applies a finding's fix (a global one only with <code>global: true</code>), or dismisses or brings back a finding. <code>set_texture_heap</code> reads or sets the heap. <code>save_level</code> with a build lists what the check found as <code>level_warnings</code>.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - the build the Level Check runs after</li>
+			<li><a href="/docs/model-editor/">Model Editor</a> - importing models, and Compact textures</li>
+			<li><a href="/docs/debug-menu/">Debug Menu</a> - characters, texture streaming and sound in game</li>
+			<li><a href="/docs/sound-events/">Sound Events</a> - sound banks and the level's sound package</li>
+			<li><a href="/docs/configs/">Configs</a> - the graphics settings, and Reset Configs</li>
+		</ul>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

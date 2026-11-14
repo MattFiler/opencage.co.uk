@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Cinematic Shot Builder</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to build a multi-shot cutscene in OpenCAGE from a shot list - cameras, moves, lens, focus and timing, wired the way Alien: Isolation needs them to cut cleanly, with working depth of field.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Cinematic Shot Builder" />
+	<meta name="twitter:description" content="How to build a multi-shot cutscene in OpenCAGE from a shot list - cameras, moves, lens, focus and timing, wired the way Alien: Isolation needs them to cut cleanly, with working depth of field." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#shots"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Shot List</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#camera">Camera and Moves</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#lens">Lens and Focus</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#timing">Starting, Ending, Cues</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#built"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>What it Builds</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#clips"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Characters in Shot</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#limits"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Limits</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Cinematic Shot Builder</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A cutscene in Alien: Isolation is scripting: cameras, a <code>CAGEAnimation</code> keying them, links that switch from one camera to the next, depth-of-field and motion-blur settings, and something to start it. Getting those right by hand is fiddly, and several ways of doing it that look right in the editor misbehave in game. The <b>Cinematic Shot Builder</b> (<b>Create Entity &gt; Create Cinematic...</b> above a composite's flowgraph, which builds into that composite) builds a whole multi-shot cutscene from a <b>shot list</b>, wired the way the game needs it.</p>
+		<p><img src="img/window.jpg" alt="The Cinematic Shot Builder: name, composite, start, end, hide HUD, motion blur off, depth of field; the shot list on the left (Add, Copy, Remove, Up, Down, From Viewport); the selected shot's camera, lens and focus settings on the right; Plan, Build, Preview Shot, Read Back, Open, Save As; the report below." style="max-width:100%;width:760px"></p>
+		<p><b>Plan</b> only reports (the timing of every shot, the keys, the events); <b>Build</b> makes or updates the cutscene as one undo step - Save and Build to see it in game. The shot list last built on a level opens with the window, and <b>Save As</b> / <b>Open</b> keep shot lists as files. The AI assistant tools are <code>build_cinematic</code> and <code>get_cinematic</code>.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="shots">
+    <header class="docs-header">
+<h1 class="docs-heading">The Shot List</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Shots play one after the other, each for its <b>Duration</b>. Points are written <code>x, y, z</code> in the level's space, or as an entity's name (its resting position). <b>From Viewport</b> puts the selected shot's camera where the viewport camera is, looking where it looks.</p>
+	</section>
+
+	<section class="docs-section" id="camera">
+		<h2 class="section-heading">Camera and Moves</h2>
+		<ul>
+			<li><b>Static</b>: held at <b>Position</b>. <b>Dolly</b>: from Position to <b>To</b>. <b>Path</b>: through Position and the <b>Path</b> points on a smooth curve (<b>Bank</b> tilts it into the turns like a flying camera). <b>Orbit</b>: round <b>Orbit Centre</b> at a radius and height, from one bearing to another.</li>
+			<li><b>Look At</b> a point or an entity (empty: along the move; an orbit looks at its centre); <b>Look To</b> pans the look point over the shot; <b>Rotation</b> fixes the view when nothing is looked at; <b>Roll</b> tilts it.</li>
+			<li><b>Ease</b> how moves, pans, zooms and focus pulls start and stop; <b>Shake</b> adds a slow handheld wander (0.5-1.5 degrees reads as handheld).</li>
+		</ul>
+	</section>
+
+	<section class="docs-section" id="lens">
+		<h2 class="section-heading">Lens and Focus</h2>
+		<ul>
+			<li><b>Fov</b> (vertical, degrees) and <b>Fov To</b> for a zoom over the shot. <b>Clip Planes</b>: MACRO .001-10 m, CLOSE .02-100 m, MID .05-1000 m (the default), WIDE .25-5000 m, ULTRA 1-10000 m - a shot of something far away needs WIDE.</li>
+			<li><b>Focus</b> on a point, an entity or a distance (empty: the look point); the focus distance follows the camera as it moves. <b>Focus To</b> racks focus to another point over the shot. <b>FNum</b> is the aperture (2 shallow, 8 deep) and <b>Focal Length</b> the depth-of-field lens (empty: the one that gives the shot's fov on a 35 mm frame; longer blurs more).</li>
+		</ul>
+	</section>
+
+	<section class="docs-section" id="timing">
+		<h2 class="section-heading">Starting, Ending, Cues</h2>
+		<ul>
+			<li><b>Starts</b>: <code>level_start</code> starts it when the composite has loaded and the delay has passed (a camera brought up while the level is still loading is lost); <code>none</code> leaves it to you - link anything to <code>&lt;name&gt;_Begin.trigger</code>; or type an output such as <code>PlayerTriggerBox_1.on_entered</code>.</li>
+			<li><b>End</b>: <code>return</code> hands the view back to the player (with a blend out, if set); <code>hold</code> stays on the last shot; <code>loop</code> plays it again. <code>&lt;name&gt;_End.triggered</code> fires at the end: link the rest of the level's script from there.</li>
+			<li><b>Events</b> in a shot become output pins on the timeline to link from; <b>Cues</b> call entities' pins at set times (<code>[{"time": 2.5, "call": "Door_1.open"}]</code>).</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="built">
+    <header class="docs-header">
+<h1 class="docs-heading">What it Builds</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Everything is named <code>&lt;name&gt;_...</code> in the chosen composite; building again with the same name updates it in place (links you made into <code>_Begin</code>, out of <code>_End</code> and out of your events stay):</p>
+		<ul>
+			<li><code>_Timeline</code>, one <code>CAGEAnimation</code> keying every camera with sparse Bezier keys (only where the move needs one), plus the cut events.</li>
+			<li><b>One <code>CameraResource</code> per shot</b> (<code>_Cam01</code>, <code>_Cam02</code>...). A camera's fov fed by a float reaches it a frame or two late, so a cut made inside one camera's keys shows the new position with the old lens; separate cameras cut cleanly. Each cut brings the next camera up and lets the previous one go 0.05 s later. Before its cut a camera holds its first pose, so the frame it comes up on is already right. A zooming shot's camera reads a keyed float (<code>_Cam02_Fov</code>).</li>
+			<li><b>Depth of field</b>: a <code>DepthOfFieldSettings</code> (<code>_DOF</code>, priority 500) whose focus, focal length, f-number and intensity come from four linked, keyed <code>VariableFloat</code>s - keying the settings entity's own values never reaches the game's depth-of-field stack. Intensity stays 1 (it is a blend weight, not a blur strength; the lens makes the blur), and each shot's values change 35 ms after its cut so the old shot's last frame never takes the new focus.</li>
+			<li><b>Motion blur off</b> while it plays (a <code>HighSpecMotionBlurSettings</code> with no blur at priority 1000), the <b>HUD hidden</b> (<code>Force_UI_Visibility</code>), and the start: <code>_Begin</code>, and for <code>level_start</code> a <code>ZoneLoaded</code> and a delay.</li>
+		</ul>
+		<p><img src="img/ingame-shot2.jpg" alt="In game: the second shot of a test cinematic - a posed figure framed by the shot's camera, in focus at its distance." style="max-width:100%;width:760px"></p>
+		<p><b>Preview Shot</b> shows the selected shot's camera at its start, middle and end in the viewport (Build first; the viewport must be on). <b>Read Back</b> lists what was built, the events and what they call, and whether the timeline will play.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="clips">
+    <header class="docs-header">
+<h1 class="docs-heading">Characters in Shot</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A character's clip plays on its own clock, and on a slow frame it falls behind a <code>CAGEAnimation</code>. <b>Clip sync</b> locks clips to the timeline instead: for each <code>CMD_PlayAnimation</code> listed (<code>[{"entity": "Anim_1", "at": 1.0, "start": "Bind_1.trigger"}]</code>) the builder keys a clock that reads 0 at <code>at</code> and runs at <code>rate</code> (from <code>clip_start</code> into the clip), links it to the command's <code>ExternalTime</code>, and calls <code>start</code> (for example the character's <code>TriggerBindCharacter</code>) at that moment. The clip then never drifts from the camera, and slow-motion is a rate below 1. Keep the clip's own setup (marker, character binding) as for any scripted clip.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="limits">
+    <header class="docs-header">
+<h1 class="docs-heading">Limits</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li>Looking at or following an entity uses where it rests, not where an animation moves it.</li>
+			<li>Cuts happen on events, which the game shows a frame or two after the timeline passes them; the depth-of-field step is held to match.</li>
+			<li>The builder owns the timeline's tracks and events: edits made to <code>_Timeline</code> by hand are replaced on the next build (change the shot list instead).</li>
+			<li>Uncapped frame rates can show a camera and moving models a fraction of a frame apart; Launch Game's Cap FPS keeps cutscenes steady.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/cage-animation-editor/">CAGEAnimation Editor</a> - editing the timeline's keys by hand, and its Path Tools (fly along a path, ride along, simplify keys).</li>
+			<li><a href="/docs/animation-editor/#bake-pose">Animation Editor: Baking a Pose</a> - a character frozen in a pose for a shot.</li>
+			<li><a href="/docs/launch-game/">Launch Game</a> - Cap FPS and Live Link for trying a cutscene in the running game.</li>
+		</ul>
+	</section>
+</article>
+
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>
