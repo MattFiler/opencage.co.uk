@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Loading Missions</title>
+    
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to load into a specific Alien: Isolation mission: the map to load and the debug checkpoint to trigger, by mission and by map.">
+    <meta name="author" content="Matt Filer">    
+    <link rel="shortcut icon" href="/favicon.ico"> 
+	
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Loading Missions" />
+	<meta name="twitter:description" content="How to load into a specific Alien: Isolation mission: the map to load and the debug checkpoint to trigger, by mission and by map." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+    
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->  
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.mission-table {
+			width: 100%;
+			margin-bottom: 0.25rem;
+		}
+		.mission-table td {
+			vertical-align: top;
+			padding: 0.55rem 0.75rem 0.55rem 0;
+			border-bottom: 1px solid rgba(0,0,0,0.06);
+		}
+		.mission-table tr:last-child td {
+			border-bottom: none;
+		}
+		.mission-table td:first-child {
+			white-space: nowrap;
+			width: 4.5rem;
+			font-weight: 600;
+		}
+		.mission-table code {
+			font-size: 0.9em;
+		}
+		.mission-cut {
+			opacity: 0.75;
+		}
+		.map-table-wrap {
+			overflow-x: auto;
+		}
+		.map-table {
+			width: 100%;
+			margin-bottom: 0.25rem;
+		}
+		.map-table th {
+			text-align: left;
+			font-weight: 600;
+			padding: 0.5rem 0.75rem 0.5rem 0;
+			border-bottom: 2px solid rgba(0,0,0,0.12);
+		}
+		.map-table td {
+			vertical-align: top;
+			padding: 0.55rem 0.75rem 0.55rem 0;
+			border-bottom: 1px solid rgba(0,0,0,0.06);
+		}
+		.map-table tr:last-child td {
+			border-bottom: none;
+		}
+		.map-table td:first-child {
+			white-space: nowrap;
+		}
+		.map-table code, .mission-table code {
+			word-break: break-all;
+		}
+		.map-none {
+			opacity: 0.7;
+			font-style: italic;
+		}
+    </style>
+
+</head> 
+
+<body class="docs-page">    
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>    
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+    
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+    
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#by-mission"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>By Mission</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#by-map"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>By Map</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Loading Missions</li>
+	  </ol>
+	</nav>
+</article>
+    
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>To play a specific mission, load the map it takes place on, then trigger that mission's debug checkpoint to put the level into the mission's state.</p>
+		<p>Missions are split into parts, one for each map they visit. Mission 4, for example, plays over two maps, so it has a part 1 and a part 2, and each part has a checkpoint on its own map. A few maps start straight into their mission and need no checkpoint; they're marked below.</p>
+		<p>The checkpoints are in the game's pause menu under <b>Load Game → Trigger Debug Checkpoint</b>, and in the <a href="/docs/debug-menu/#checkpoints">Debug Menu</a>. Trigger only one checkpoint each time a level loads: to try another mission on the same map, reload the level first.</p>
+		<p>You can also load a mission from one of your saves in the main menu, but a save holds the state of the level's scripting entities, so if you've changed the level's scripts in OpenCAGE it is likely to cause problems. A debug checkpoint is the safer route: it starts the mission part from a clean state, with every item you need for it.</p>
+		<p>Related: <a href="/docs/level-names/">Level Names</a>, <a href="/docs/mission-ids/">Mission IDs</a>.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="by-mission">
+    <header class="docs-header">
+<h1 class="docs-heading">By Mission</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<table class="mission-table">
+			<tr id="mission-1">
+				<td>1</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M01">"Closing the Book"</a></div>
+					<div>Load <code>BSP_Torrens</code></div>
+				</td>
+			</tr>
+			<tr id="mission-2">
+				<td>2</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M04">"Welcome to Sevastopol"</a></div>
+					<div>Load <code>HAB_Airport</code>, trigger <code>M4Pt01_FromExterior</code></div>
+				</td>
+			</tr>
+			<tr id="mission-3">
+				<td>3</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M06">"Encounters"</a></div>
+					<div>Load <code>TECH_Hub</code>, trigger <code>M06Pt02_FromTransitTunnel</code></div>
+				</td>
+			</tr>
+			<tr id="mission-4">
+				<td>4</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M07">"Seegson Communications"</a></div>
+					<div>Part 1: load <code>TECH_Comms</code>, trigger <code>M07Pt01_FromTechHub</code></div>
+					<div>Part 2: load <code>TECH_Hub</code>, trigger <code>M07Pt02_FromComms</code></div>
+				</td>
+			</tr>
+			<tr id="mission-5">
+				<td>5</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M09">"The Quarantine"</a></div>
+					<div>Part 1: load <code>SCI_Hub</code>, trigger <code>M09Pt01_FromTechHub</code></div>
+					<div>Part 2: load <code>SCI_HospitalUpper</code>, trigger <code>M09Pt02_FromSciHub</code></div>
+				</td>
+			</tr>
+			<tr id="mission-6">
+				<td>6</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M10">"The Outbreak"</a></div>
+					<div>Load <code>SCI_HospitalLower</code>, trigger <code>M10Pt01_FromHospitalUpper</code></div>
+				</td>
+			</tr>
+			<tr id="mission-7">
+				<td>7</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M11">"Seegson Synthetics"</a></div>
+					<div>Load <code>SCI_AndroidLab</code>, trigger <code>M11_Pt01_FromHospitalLower</code></div>
+				</td>
+			</tr>
+			<tr id="mission-8">
+				<td>8</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M12">"Haven"</a></div>
+					<div>Part 1: load <code>SCI_Hub</code>, trigger <code>M12Pt01_From_M11</code></div>
+					<div>Part 2: load <code>HAB_ShoppingCentre</code>, trigger <code>M12Pt03_FromTrans</code></div>
+				</td>
+			</tr>
+			<tr id="mission-9">
+				<td>9</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M13">"Beacon"</a></div>
+					<div>Part 1: load <code>BSP_LV426_Pt01</code></div>
+					<div>Part 2: load <code>BSP_LV426_Pt02</code></div>
+				</td>
+			</tr>
+			<tr id="mission-10">
+				<td>10</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M14">"The Trap"</a></div>
+					<div>Part 1: load <code>HAB_ShoppingCentre</code>, trigger <code>M14Pt01_MlHQ_Surveillance</code> (the second letter of <code>MlHQ</code> is a lowercase L)</div>
+					<div>Part 2: load <code>TECH_Hub</code>, trigger <code>M14Pt02_FromShoppingCentre</code></div>
+					<div>Part 3: load <code>TECH_RnD</code>, trigger <code>M14Pt03_Lobby</code></div>
+					<div>Part 4: load <code>TECH_RnD_HzdLab</code>, trigger <code>M14Pt04_FromFreightShaft</code></div>
+				</td>
+			</tr>
+			<tr id="mission-11">
+				<td>11</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M16">"Hazard Containment"</a></div>
+					<div>Part 1: load <code>HAB_Airport</code>, trigger <code>M16Pt01_FromSpaceEjectLab</code></div>
+					<div>Part 2: load <code>HAB_ShoppingCentre</code>, trigger <code>M16Pt02_FromAirport</code></div>
+				</td>
+			</tr>
+			<tr id="mission-12">
+				<td>12</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M21">"Synthetic Solution"</a></div>
+					<div>Part 1: load <code>SCI_Hub</code>, trigger <code>M21Pt01_FromShoppingCentre</code></div>
+					<div>Part 2: load <code>SCI_AndroidLab</code>, trigger <code>M21_Pt02_FromSciHub</code></div>
+				</td>
+			</tr>
+			<tr id="mission-13">
+				<td>13</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M22">"Consultation"</a></div>
+					<div>Load <code>TECH_MuthrCore</code>, trigger <code>M22Pt01_FromScience</code></div>
+				</td>
+			</tr>
+			<tr id="mission-14">
+				<td>14</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M25">"The Descent"</a></div>
+					<div>Part 1: load <code>ENG_ReactorCore</code>, trigger <code>M25Pt01_FromReactorCore</code></div>
+					<div>Part 2: load <code>ENG_Alien_Nest</code></div>
+					<div>Part 3: load <code>ENG_ReactorCore</code>, trigger <code>M25Pt03_FromAlienNest</code></div>
+				</td>
+			</tr>
+			<tr id="mission-15">
+				<td>15</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M27">"The Message"</a></div>
+					<div>Part 1: load <code>SCI_Hub</code>, trigger <code>M27Pt01_FromReactor</code></div>
+					<div>Part 2: load <code>SCI_HospitalLower</code>, trigger <code>M27Pt02_FromSCI_Hub</code></div>
+					<div>Part 3: load <code>Solace</code></div>
+				</td>
+			</tr>
+			<tr id="mission-16">
+				<td>16</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M30">"Transmission"</a></div>
+					<div>Load <code>TECH_Comms</code>, trigger <code>M30_Pt01_FromAnesidora</code></div>
+				</td>
+			</tr>
+			<tr id="mission-17">
+				<td>17</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M32">"Desolation"</a></div>
+					<div>Part 1: load <code>HAB_CorporatePent</code>, trigger <code>M32Pt01_FromComms</code></div>
+					<div>Part 2: load <code>HAB_Airport</code>, trigger <code>M32Pt02_FromHabitation</code></div>
+				</td>
+			</tr>
+			<tr id="mission-18">
+				<td>18</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M33">"Tomorrow, Together"</a></div>
+					<div>Load <code>ENG_TowPlatform</code></div>
+				</td>
+			</tr>
+			<tr id="mission-19">
+				<td>19</td>
+				<td>
+					<div><a href="/docs/mission-ids/#M34">"Isolation"</a></div>
+					<div>Load <code>BSP_Torrens</code>, trigger <code>EPILOGUE_FromAirlock</code></div>
+				</td>
+			</tr>
+		</table>
+    </section>
+</article>
+
+<article class="docs-article" id="by-map">
+    <header class="docs-header">
+<h1 class="docs-heading">By Map</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>What each map loads into on its own, and the mission checkpoints it has.</p>
+		<div class="map-table-wrap">
+		<table class="map-table">
+			<thead>
+				<tr><th>Map</th><th>Loads into</th><th>Mission checkpoints</th></tr>
+			</thead>
+			<tbody>
+				<tr id="BSP_LV426_Pt01"><td><code>BSP_LV426_Pt01</code></td><td>Mission 9 (part 1)</td><td class="map-none">None needed</td></tr>
+				<tr id="BSP_LV426_Pt02"><td><code>BSP_LV426_Pt02</code></td><td>Mission 9 (part 2)</td><td class="map-none">None needed</td></tr>
+				<tr id="BSP_Torrens"><td><code>BSP_Torrens</code></td><td>Mission 1</td><td><div>Mission 19: <code>EPILOGUE_FromAirlock</code></div></td></tr>
+				<tr id="ENG_Alien_Nest"><td><code>ENG_Alien_Nest</code></td><td>Mission 14 (part 2)</td><td class="map-none">None needed</td></tr>
+				<tr id="ENG_ReactorCore"><td><code>ENG_ReactorCore</code></td><td class="map-none">No mission</td><td><div>Mission 14 (part 1): <code>M25Pt01_FromReactorCore</code></div><div>Mission 14 (part 3): <code>M25Pt03_FromAlienNest</code></div></td></tr>
+				<tr id="ENG_TowPlatform"><td><code>ENG_TowPlatform</code></td><td>Mission 18</td><td class="map-none">None needed</td></tr>
+				<tr id="HAB_Airport"><td><code>HAB_Airport</code></td><td class="map-none">No mission</td><td><div>Mission 2: <code>M4Pt01_FromExterior</code></div><div>Mission 11 (part 1): <code>M16Pt01_FromSpaceEjectLab</code></div><div>Mission 17 (part 2): <code>M32Pt02_FromHabitation</code></div></td></tr>
+				<tr id="HAB_CorporatePent"><td><code>HAB_CorporatePent</code></td><td class="map-none">No mission</td><td><div>Mission 17 (part 1): <code>M32Pt01_FromComms</code></div></td></tr>
+				<tr id="HAB_ShoppingCentre"><td><code>HAB_ShoppingCentre</code></td><td class="map-none">No mission</td><td><div>Mission 8 (part 2): <code>M12Pt03_FromTrans</code></div><div>Mission 10 (part 1): <code>M14Pt01_MlHQ_Surveillance</code></div><div>Mission 11 (part 2): <code>M16Pt02_FromAirport</code></div></td></tr>
+				<tr id="SCI_AndroidLab"><td><code>SCI_AndroidLab</code></td><td class="map-none">No mission</td><td><div>Mission 7: <code>M11_Pt01_FromHospitalLower</code></div><div>Mission 12 (part 2): <code>M21_Pt02_FromSciHub</code></div></td></tr>
+				<tr id="SCI_HospitalLower"><td><code>SCI_HospitalLower</code></td><td class="map-none">No mission</td><td><div>Mission 6: <code>M10Pt01_FromHospitalUpper</code></div><div>Mission 15 (part 2): <code>M27Pt02_FromSCI_Hub</code></div></td></tr>
+				<tr id="SCI_HospitalUpper"><td><code>SCI_HospitalUpper</code></td><td class="map-none">No mission</td><td><div>Mission 5 (part 2): <code>M09Pt02_FromSciHub</code></div></td></tr>
+				<tr id="SCI_Hub"><td><code>SCI_Hub</code></td><td class="map-none">No mission</td><td><div>Mission 5 (part 1): <code>M09Pt01_FromTechHub</code></div><div>Mission 8 (part 1): <code>M12Pt01_From_M11</code></div><div>Mission 12 (part 1): <code>M21Pt01_FromShoppingCentre</code></div><div>Mission 15 (part 1): <code>M27Pt01_FromReactor</code></div></td></tr>
+				<tr id="Solace"><td><code>Solace</code></td><td>Mission 15 (part 3)</td><td class="map-none">None needed</td></tr>
+				<tr id="TECH_Comms"><td><code>TECH_Comms</code></td><td class="map-none">No mission</td><td><div>Mission 4 (part 1): <code>M07Pt01_FromTechHub</code></div><div>Mission 16: <code>M30_Pt01_FromAnesidora</code></div></td></tr>
+				<tr id="TECH_Hub"><td><code>TECH_Hub</code></td><td class="map-none">No mission</td><td><div>Mission 3: <code>M06Pt02_FromTransitTunnel</code></div><div>Mission 4 (part 2): <code>M07Pt02_FromComms</code></div><div>Mission 10 (part 2): <code>M14Pt02_FromShoppingCentre</code></div></td></tr>
+				<tr id="TECH_MuthrCore"><td><code>TECH_MuthrCore</code></td><td class="map-none">No mission</td><td><div>Mission 13: <code>M22Pt01_FromScience</code></div></td></tr>
+				<tr id="TECH_RnD"><td><code>TECH_RnD</code></td><td class="map-none">No mission</td><td><div>Mission 10 (part 3): <code>M14Pt03_Lobby</code></div></td></tr>
+				<tr id="TECH_RnD_HzdLab"><td><code>TECH_RnD_HzdLab</code></td><td class="map-none">No mission</td><td><div>Mission 10 (part 4): <code>M14Pt04_FromFreightShaft</code></div></td></tr>
+			</tbody>
+		</table>
+		</div>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div> 
+	    </div>
+    </div><!--//docs-wrapper-->
+   
+       
+    <!-- Javascript -->          
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>  
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+    
+    
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script> 
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>      
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script> 
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script> 
+
+</body>
+</html> 

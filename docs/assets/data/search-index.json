@@ -20190,6 +20190,54 @@
         "title":  "M29"
     },
     {
+        "url":  "/docs/loading-missions/",
+        "description":  "How to load into a specific Alien: Isolation mission: the map to load and the debug checkpoint to trigger, by mission and by map.",
+        "type":  "page",
+        "category":  "Useful Info",
+        "keywords":  [
+            "debug checkpoint",
+            "trigger debug checkpoint",
+            "load mission",
+            "mission state"
+        ],
+        "title":  "Loading Missions"
+    },
+    {
+        "url":  "/docs/loading-missions/#intro",
+        "description":  "On Loading Missions",
+        "type":  "symbol",
+        "category":  "Loading Missions",
+        "keywords":  [
+            "intro",
+            "loading missions"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/loading-missions/#by-mission",
+        "description":  "On Loading Missions",
+        "type":  "symbol",
+        "category":  "Loading Missions",
+        "keywords":  [
+            "by-mission",
+            "checkpoints",
+            "loading missions"
+        ],
+        "title":  "By Mission"
+    },
+    {
+        "url":  "/docs/loading-missions/#by-map",
+        "description":  "On Loading Missions",
+        "type":  "symbol",
+        "category":  "Loading Missions",
+        "keywords":  [
+            "by-map",
+            "maps",
+            "loading missions"
+        ],
+        "title":  "By Map"
+    },
+    {
         "url":  "/docs/multiple-game-installs/",
         "description":  "How to use OpenCAGE with multiple Alien: Isolation installs, including non-Windows versions.",
         "type":  "page",
