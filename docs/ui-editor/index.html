@@ -208,6 +208,7 @@
 	<section class="docs-section" style="padding-top:0;">
 		<p>A change made in Edit UI changes the game's UI everywhere: every level, the main campaign included. A level can instead carry <b>its own versions</b> of the game's UI movies - the radial menu, the HUD, the motion tracker's screen, the pause menu and the rest - which the game uses only while that level is played. Every other level, and the main campaign, keeps the game's own UI.</p>
 		<p>That's how a custom level, or a mod, gets a UI of its own. The game opens movies such as the radial menu itself, so until now the only way to change them was to change them for every level.</p>
+		<p>What else a level needs from the game while it is played - more texture memory, characters that don't collide with each other, its own loading movies - it keeps the same way, in its <a href="/docs/level-launch-settings/">Level Launch Settings</a>.</p>
     </section>
 
 	<section class="docs-section" id="level-ui-files">
@@ -224,6 +225,7 @@
 			<li>the computer terminal, keypad, access tuner, rewire, reaction and minigame screens, the video player on in-world screens, and the main menu, title, splash, brightness and credits screens</li>
 		</ul>
 		<p>Start from the game's own version: export it (here in Edit UI, or with <b>Export Game's...</b> in the window below), change it with a tool such as JPEXS, and give it to the level. A level's movie can still use the game's own images, as it's read from the same place in <code>UI.PAK</code> as the game's.</p>
+		<p>Files a level's own movies load themselves go in the level's <code>UI\FILES</code> folder: a launch puts each into UI.PAK as <code>DATA/UI/LV/&lt;its path&gt;</code> with the movies, and takes it out with them. <a href="/docs/map-assets/">Generate Map Assets</a> uses it for the map page and the floors.</p>
     </section>
 
 	<section class="docs-section" id="level-ui-window">

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: AI Markup</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE&#39;s AI markup tool: place the game&#39;s search jobs, area sweep jobs, melee cover and corpse traps over a level&#39;s navmesh, laid out the way the game&#39;s own levels lay them out, so its alien has spots to search and sweep and its androids walls and desks to throw the player against.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: AI Markup" />
+	<meta name="twitter:description" content="OpenCAGE&#39;s AI markup tool: place the game&#39;s search jobs, area sweep jobs, melee cover and corpse traps over a level&#39;s navmesh, laid out the way the game&#39;s own levels lay them out, so its alien has spots to search and sweep and its androids walls and desks to throw the player against." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#kinds"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Kinds of Markup</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#search">Search Jobs</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#sweep">Area Sweep Jobs</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#highcover">Melee High Cover</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#lowcover">Melee Low Cover</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#corpsetrap">Corpse Traps</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#placing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Placing Markup</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#spots">How Spots Are Chosen</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#options">Options</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#compare"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Comparing With the Game's Levels</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#testing"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Testing in Game</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">AI Markup</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>When the alien loses track of the player it doesn't wander at random: it goes to <b>search spots</b> near where it last sensed them and looks around, and while it stalks it moves between <b>sweep spots</b> over the area. Androids that grab the player next to a wall throw them against it, and next to a desk throw them onto it; an android set to play dead grabs the player who comes close. None of these spots come from the navmesh bake - they are composites the level places by hand, and the game's NPCs find them by position.</p>
+		<p>A level you build yourself has none of them, so its alien has nowhere to search and nothing to sweep. <b>Utilities → Place AI Markup</b> places them for you, over the navmesh, the way the game's own levels lay them out.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="kinds">
+    <header class="docs-header">
+<h1 class="docs-heading">The Kinds of Markup</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>All five are the game's own composites. Nothing links to them: each holds a job and a task, or a melee context, with a position, and the AI gathers the ones near it when it needs one. They aren't shipped with OpenCAGE, so when your level doesn't have one yet it is brought in from a level of your game install that has it (<code>PRODUCTION/TECH_COMMS</code> has all five), the way <a href="/docs/composite-porting/">Import Composites From Level</a> does. That can't be undone; the markup you place can.</p>
+	</section>
+
+	<section class="docs-section" id="search">
+		<h2 class="section-heading">Search Jobs</h2>
+		<p><code>Archetypes\Jobs\SearchJob</code> - a <code>JOB_SystematicSearch</code> with its task at the composite's position. An NPC that has lost its target performs a <b>systematic search</b>: it visits the search spots round the place it last sensed the target (a <code>NPC_SuspiciousItem</code> searches within <code>SystematicSearchRadius</code>, 8 m by default) and looks round at each. This is the alien's search once the player has hidden, and the search humans and androids do too.</p>
+	</section>
+
+	<section class="docs-section" id="sweep">
+		<h2 class="section-heading">Area Sweep Jobs</h2>
+		<p><code>Archetypes\Jobs\AreaSweepJob</code> - a <code>JOB_AreaSweep</code> with its task at the composite's position. These are the spots an NPC sweeps over while it hunts through an area: the alien's <i>area sweep</i> when it stalks the player on foot.</p>
+	</section>
+
+	<section class="docs-section" id="highcover">
+		<h2 class="section-heading">Melee High Cover</h2>
+		<p><code>Archetypes\Jobs\MeleeContext\MeleeContext_HighCover</code> - an <code>NPC_MeleeContext</code> of type <code>ANDROID_HIGH_COVER_GRAPPLE</code>, with a converge position and a radius (<code>USE_RADIUS</code>, 3 m). When an android grabs the player within that radius it plays the grapple that throws them against the wall: the context stands 2.5 m back from a high wall, facing it, so the animation lines up with the wall. Only levels with androids need it. Its <a href="/docs/composite-markup/">markup</a> in the viewport draws a line along the floor to a T where the wall's face goes.</p>
+	</section>
+
+	<section class="docs-section" id="lowcover">
+		<h2 class="section-heading">Melee Low Cover</h2>
+		<p><code>Archetypes\Jobs\MeleeContext\MeleeContext</code> - an <code>NPC_MeleeContext</code> of type <code>ANDROID_LOW_COVER_GRAPPLE</code> (its default: the composite leaves the type unset), with a converge position and a radius. An android that grabs the player here throws them onto a surface in front of it - a desk, a bed, a counter. The context stands 1.25 m back from the surface's face, facing it, as its <a href="/docs/composite-markup/">markup</a>'s line and T show. Only levels with androids need it; the game places it in its hospital, comms and penthouse levels.</p>
+	</section>
+
+	<section class="docs-section" id="corpsetrap">
+		<h2 class="section-heading">Corpse Traps</h2>
+		<p><code>Archetypes\Jobs\MeleeContext\MeleeContext_CorpseTrap</code> - an <code>NPC_MeleeContext</code> of type <code>ANDROID_CORPSE_TRAP_GRAPPLE</code>, with a radius of 1.5 m (<code>USE_RADIUS</code>). An <code>Android_NPC</code> or <code>Android_Heavy_NPC</code> whose <code>is_corpse_trap_on_start</code> is on lies on the floor playing dead until the player comes close, then grabs them: the corpse traps beside it are where that grab plays out. Every android the game sets to play dead has one to four of them in its own composite, a median 0.9 m from it (0.6 to 1.26 m), on its floor, each facing away from it; no other android has any. <b>A level needs them for each android set to play dead</b>, so the tool adds them by default.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="placing">
+    <header class="docs-header">
+<h1 class="docs-heading">Placing Markup</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Save and Build your level once first (the tool finds spots on its navmesh), then open <b>Utilities → Place AI Markup</b>.</p>
+		<ol>
+			<li>The top of the window says what the level has of each kind: how many, how many are yours, their spacing, and any that stand off the navmesh. It also says how many androids play dead, and warns about any with no corpse traps.</li>
+			<li>Tick the kinds you want and press <b>Find Spots</b>. <b>Corpse traps</b> are ticked to begin with, as the level needs them. The spots appear in the list with how far each is from the edge of the walkable floor (for melee cover, which way it faces and how far its wall or surface is; for a corpse trap, the android it guards).</li>
+			<li>Untick any you don't want, then press <b>Place Ticked Markup</b>. They are placed in the composite shown under <b>Put them in</b> (the root, or the one on display), named <code>SearchJob_1</code>, <code>AreaSweepJob_1</code>, <code>MeleeContext_HighCover_1</code>, <code>MeleeContext_1</code> and so on, on a flowgraph page called <i>AIMarkup</i>. Corpse traps go in the composite of the android they guard instead, as the game's do, named <code>MeleeContext_CorpseTrap_1</code> and so on. It's all one step on the undo history.</li>
+		</ol>
+		<p>No bake is needed: the markup works as soon as the level is saved. Placed markup is ordinary entities: move it with the <a href="/docs/level-viewer/">Viewport</a> gizmo, delete it, or set its <code>filter</code> pin off to keep a spot unused until your script turns it on.</p>
+	</section>
+
+	<section class="docs-section" id="spots">
+		<h2 class="section-heading">How Spots Are Chosen</h2>
+		<p>The rules come from measuring where the game's own levels put their markup:</p>
+		<ul>
+			<li><b>Search and sweep jobs</b> stand on standing-height floor that the alien, androids or humans walk (not the tops of crates, not doorways that start closed), at least 0.35 m from the edge of the walkable floor. The game's own sit a median 0.85 m from it - off the walls, but not always in the middle of a room. The tool samples the floor, prefers the more open spots (up to 1.2 m from the edge, with a little chance mixed in so a room's spots aren't all in its middle) and keeps each spot the kind's <b>spacing</b> from the others of its kind on the same floor. Search and sweep spots are chosen separately, so they interleave, and now and then share a spot, as the game's do.</li>
+			<li><b>High cover</b> stands 2.5 m back from the face of a wall, and faces it - the distance its <a href="/docs/composite-markup/">markup</a>'s line and T show. Measured in the collision, the game's own levels put their high cover a median 2.5 to 2.57 m from the wall in front of it; on the navmesh that is about 2.15 m back from the edge of the floor, as the walkable floor stops short of a wall. The tool finds the wall past the floor's edge in the collision and puts the spot 2.5 m from its face (to within 0.1 m), so how far short of the wall your navmesh stops doesn't move it. The floor must run straight up to the wall across the width of the throw, and the wall must be there at waist and head height - a railing, a low counter or a drop doesn't count. Facings within a few degrees of a multiple of 45 are squared up, as the game's are.</li>
+			<li><b>Low cover</b> stands 1.25 m back from the face of a surface, and faces it. Measured in the collision, the game's own low cover faces a desk, bed or counter whose top is 0.65 to 1.4 m up (a median 0.9 m), whose face is a median 1.3 m away (most 1.15 to 1.45 m), whose top runs on at least a quarter of a metre, with a metre or more of room over it. The tool finds such a surface past the edge of the floor in the collision - solid at knee height, upright up to its top, nothing standing on it, room above - and puts the spot 1.25 m from its face (to within 0.1 m), facing it, with the floor clear up to it. The game centres its low cover on the surface (nine times in ten within 0.15 m of the middle of its face), so the tool moves each spot to the middle of the face too, and prefers wider surfaces.</li>
+			<li><b>Corpse traps</b> go round each android set to play dead that has none of its own (none within 2 m of it in its composite): up to three, 0.9 m from it and 120 degrees apart, the first in front of it, each facing away from it at its floor height, as the game's face. A spot must be on the navmesh androids walk with nothing in the collision between it and the android; a blocked one turns up to 45 degrees or moves in or out a little, and where there is no room it is left out, so an android against a wall may get one or two.</li>
+		</ul>
+		<p>The tool reads the navmesh as the last Save and Build made it, and the collision as it is now.</p>
+	</section>
+
+	<section class="docs-section" id="options">
+		<h2 class="section-heading">Options</h2>
+		<ul>
+			<li><b>Spacing</b> - the least distance between two of a kind: 5.5 m for search and sweep jobs, 4.5 m for high cover and 5 m for low cover, which gives about as many as the game's own levels have over the same floor. The game's denser maps space them nearer 4 m.</li>
+			<li><b>Corpse traps</b> - on by default: an android set to play dead with no corpse traps is missing markup the level needs.</li>
+			<li><b>Keep clear of the level's own markup</b> - new spots keep their kind's spacing from the markup the level already has, so you can fill in only the areas that lack it.</li>
+			<li><b>Indoors only</b> - leaves out floor with no ceiling over it in the collision. The game puts its markup where its NPCs hunt, which is indoors; a level with a large outdoor area usually wants this on. Anything roofed counts as indoors - a porch, a canopy, a walkway under a gantry - so it is not a substitute for choosing the area.</li>
+			<li><b>Put them in</b> - the root, or the composite on display (placed once).</li>
+		</ul>
+		<p>The game's own levels only mark up the areas their NPCs hunt in - a third of the walkable floor, typically - and no level of the game has more than about 600 search, sweep and hiding-spot jobs in all. A large level marked up from end to end can have far more than that, so place markup only where your alien or androids go: an <a href="/docs/ai-assistants/">AI assistant</a> can pass a <code>region</code> for each area in turn (each call keeps clear of what the one before placed), or untick the spots you don't want before placing them.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="compare">
+    <header class="docs-header">
+<h1 class="docs-heading">Comparing With the Game's Levels</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p><b>Compare With Level's Own</b> checks the tool against a level that already has markup - one of the game's own, for example. For each kind the level places, it finds spots again over the floor round that markup (within 6 m of it), ignoring the markup itself, and says how the two compare: how many each has, their spacing and distance from the floor's edge, and how many of the level's spots have one of the tool's within 2.5 m (1 m and the same facing for high and low cover). For corpse traps it places them again round each android playing dead that has some, and counts the level's with one of the tool's within 0.5 m facing the same way. It changes nothing.</p>
+		<p>The tool matches the game's levels on how many spots there are, how far apart and how far from the walls. <i>Which</i> spot in a room a designer picked, or which wall, is a matter of taste no rule reproduces, so a match share of around 60% for search and sweep jobs - near what spots spread evenly over the same floor would get - is as expected. High cover lines up with the game's own walls and facings about a fifth of the time: far more often than chance, but the game's designers chose only some of the walls that qualify. Low cover is the same: on the game's four levels with low cover the tool finds a few more over the same floor, and about a quarter of the game's own have one of the tool's within 1 m, facing the same way (15 to 43% by level), where spots at random would two times in a hundred; most of the rest face a desk the game left out, or another side of the same one. Corpse traps sit on the right floor, in the right composite and facing away from their android every time; round the game's eight androids playing dead, about half of the game's corpse traps have one of the tool's within 0.5 m. The game's designers put theirs on the side the player comes from, closer together than the tool's even spread. For the game's NPCs what matters is that the spots cover the floor they hunt over, as the game's own do.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="testing">
+    <header class="docs-header">
+<h1 class="docs-heading">Testing in Game</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Hide from the alien once it has seen you: it walks from search spot to search spot round where it lost you, stopping at each to look round, before it gives up. With the <a href="/docs/debug-menu/">Debug Menu</a> on, the alien's label shows its branch: a systematic search, or an area sweep while it stalks. A spot's task has <code>selected_by_npc</code> and <code>task_end</code> pins: link them to a <a href="/docs/debug-text/">DebugText</a> to see which spots an NPC takes.</p>
+	</section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+        <h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>An <a href="/docs/ai-assistants/">AI assistant</a> connected to OpenCAGE places markup with <code>place_ai_markup</code> (<code>kinds</code>: <code>search</code>, <code>sweep</code>, <code>highcover</code>, <code>lowcover</code>, <code>corpsetrap</code>, by default search, sweep and corpse traps; the spacings, <code>keep_clear_of_existing</code>, <code>indoors_only</code>, <code>region</code>, <code>composite</code>; <code>dry_run</code> lists the spots and what would be brought in; <code>spots</code> places spots it gives, a corpse trap going in the composite of the android playing dead beside it; <code>compare</code> runs the comparison above) and checks a level's markup with <code>check_ai_markup</code> (every piece, counts and spacing per kind, any that stand off the navmesh, and every android playing dead with how many corpse traps it has).</p>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+        <h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/alien-vents/">Alien Vents</a> - the vents the alien moves through backstage</li>
+			<li><a href="/docs/save-and-build/">Save and Build</a> - baking the navmesh the tool reads</li>
+			<li><a href="/docs/composite-porting/">Composite Porting</a> - bringing composites in from other levels</li>
+			<li><a href="/docs/composite-markup/">Composite Markup</a> - the shapes the viewport draws to show where each piece of markup stands</li>
+			<li><a href="/docs/debug-menu/">Debug Menu</a> - the alien's state in game</li>
+		</ul>
+    </section>
+</article>
+
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>

@@ -97,6 +97,7 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#possess-characters">Possess Characters</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#ui-mods"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>UI Tweaks</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#level-ui">The Level's Own UI</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#level-launch-settings">The Level's Launch Settings</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#crash-triage"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Crash Triage</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#crash-dumps">Crash Dumps</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#known-crashes-file">Adding Crashes</a></li>
@@ -299,6 +300,11 @@
 		<h2 class="section-heading">The Level's Own UI</h2>
 		<p>A level can carry its own versions of the game's UI movies - the radial menu, the HUD, the motion tracker's screen, the pause menu and more - kept in its own folder (see <a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a>). The line under the UI tweaks says which ones the level picked in <b>Load straight into</b> brings ("This level's own UI: Radial menu."), and <b>Edit...</b> opens that level's Level UI Overrides window.</p>
 		<p>Starting the game puts the level's movies in for that launch only: they come out again when the game closes, when anything else is started, or when OpenCAGE next starts, so every other level - the main campaign included - keeps the game's own UI. Where the level brings its own version of a menu one of the UI tweaks above also replaces, the level's is used, and the line says so ("Used instead of Debug Checkpoints").</p>
+    </section>
+
+	<section class="docs-section" id="level-launch-settings">
+		<h2 class="section-heading">The Level's Launch Settings</h2>
+		<p>A level can also say what it needs from the game while it is played - more texture memory, characters that don't collide with each other, its own loading movies, more animation memory - in its <a href="/docs/level-launch-settings/">Level Launch Settings</a>. The line under the UI tweaks lists them for the level picked. Starting the game into the level from here sets the game up so for that launch, and the game's own come back once it closes, so every other level keeps them. Every launch from here also stops the game crashing when too many characters spawn at once (see <a href="/docs/level-launch-settings/#characters">Characters at Once</a>).</p>
     </section>
 </article>
 

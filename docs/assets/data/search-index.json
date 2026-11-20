@@ -29561,6 +29561,169 @@
         "title":  "For AI Assistants"
     },
     {
+        "url":  "/docs/map-assets/",
+        "description":  "OpenCAGE\u0027s map generator: give your level a Tab map - floors found from the walk mesh, drawn in the game\u0027s map style, the map anchor, floor changes and map items set so the player arrow, icons and objectives land in the right places.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "map",
+            "tab map",
+            "hub",
+            "MapAnchor",
+            "Map_Floor_Change",
+            "MapItem",
+            "map_keyframe",
+            "floor",
+            "floors",
+            "Display_Element_On_Map",
+            "keyframe",
+            "generate map assets",
+            "HUB_MAP"
+        ],
+        "title":  "Map Assets"
+    },
+    {
+        "url":  "/docs/map-assets/#intro",
+        "description":  "On Map Assets: give a level the Tab map the player opens - floor plans, the player arrow, items and objectives",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "introduction"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/map-assets/#how-maps-work",
+        "description":  "The hub loads the map page, which loads one movie per floor named after its map keyframe; positions are measured from its start marker",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "how",
+            "the",
+            "tab",
+            "map",
+            "works"
+        ],
+        "title":  "How the Tab Map Works"
+    },
+    {
+        "url":  "/docs/map-assets/#anchor",
+        "description":  "MapAnchor: where the map\u0027s origin sits in the level",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "the",
+            "map",
+            "anchor"
+        ],
+        "title":  "The Map Anchor"
+    },
+    {
+        "url":  "/docs/map-assets/#floors",
+        "description":  "Map_Floor_Change trigger boxes switch the floor shown as the player moves between floors",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "floors"
+        ],
+        "title":  "Floors"
+    },
+    {
+        "url":  "/docs/map-assets/#items",
+        "description":  "MapItem icons show on the floor whose map_keyframe they carry; objectives show on every floor",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "map",
+            "items",
+            "and",
+            "objectives"
+        ],
+        "title":  "Map Items and Objectives"
+    },
+    {
+        "url":  "/docs/map-assets/#keyframes",
+        "description":  "A floor\u0027s keyframe must be one of GBL_ITEM\u0027s map_available_keyframes, so a custom level borrows unused ones",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "borrowed",
+            "keyframes"
+        ],
+        "title":  "Borrowed Keyframes"
+    },
+    {
+        "url":  "/docs/map-assets/#generating",
+        "description":  "Utilities > Generate Map Assets: find the floors, adjust them, generate",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "generating",
+            "the",
+            "map"
+        ],
+        "title":  "Generating the Map"
+    },
+    {
+        "url":  "/docs/map-assets/#finding-floors",
+        "description":  "Floors found from the walk mesh as last built; heights and names can be changed",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "finding",
+            "the",
+            "floors"
+        ],
+        "title":  "Finding the Floors"
+    },
+    {
+        "url":  "/docs/map-assets/#what-it-writes",
+        "description":  "The map page and floor movies in the level\u0027s UI\\FILES folder, the anchor, the floor boxes, map_keyframe on every map item",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "what",
+            "it",
+            "writes"
+        ],
+        "title":  "What It Writes"
+    },
+    {
+        "url":  "/docs/map-assets/#checks",
+        "description":  "Level Check: a map item on the wrong floor",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "level",
+            "check"
+        ],
+        "title":  "Level Check"
+    },
+    {
+        "url":  "/docs/map-assets/#testing",
+        "description":  "Launch through OpenCAGE: the level\u0027s map files go into UI.PAK at launch and come out after",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "testing",
+            "in",
+            "game"
+        ],
+        "title":  "Testing in Game"
+    },
+    {
+        "url":  "/docs/map-assets/#ai",
+        "description":  "generate_map_assets, check_map_items",
+        "type":  "symbol",
+        "category":  "Map Assets",
+        "keywords":  [
+            "for",
+            "ai",
+            "assistants"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
         "url":  "/docs/replace-weapon-model/",
         "description":  "Put a model of your own on a weapon or held item - first person, third person and pickup in one go - keeping its retail animation.",
         "type":  "page",
@@ -30468,5 +30631,458 @@
             "flowgraph"
         ],
         "title":  "Comment Boxes"
+    },
+    {
+        "url":  "/docs/level-launch-settings/",
+        "description":  "What a level needs from the game while it is played - texture memory, character collisions, loading movies, animation memory - used when it is launched from OpenCAGE.",
+        "type":  "page",
+        "category":  "Getting Started",
+        "keywords":  [
+            "level launch settings",
+            "launch settings",
+            "texture heap",
+            "texture memory",
+            "collisions",
+            "loading screen",
+            "loading movie",
+            "character limit",
+            "get_level_launch_settings",
+            "set_level_launch_settings"
+        ],
+        "title":  "Level Launch Settings"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#texture-memory",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "texture-memory",
+            "streaming texture heap",
+            "engine_settings",
+            "blocky textures",
+            "heap size",
+            "level launch settings"
+        ],
+        "title":  "Texture Memory"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#collisions",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "collisions",
+            "character collisions",
+            "npcs collide",
+            "walk through",
+            "stuck aliens",
+            "level launch settings"
+        ],
+        "title":  "Character Collisions"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#loading",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "loading",
+            "loading screen",
+            "loadscreen movie",
+            "playlist",
+            "gbl_item",
+            "usm",
+            "setnextloadingmovie",
+            "own loading movies",
+            "level movies",
+            "intro movie",
+            "level launch settings"
+        ],
+        "title":  "Loading Screen"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#animation-memory",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "animation-memory",
+            "animation heap",
+            "larger animation memory",
+            "level launch settings"
+        ],
+        "title":  "Animation Memory"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#characters",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "characters",
+            "character cap",
+            "18 characters",
+            "character limit",
+            "spawn crash",
+            "nineteenth character",
+            "level launch settings"
+        ],
+        "title":  "Characters at Once"
+    },
+    {
+        "url":  "/docs/launch-game/#level-launch-settings",
+        "description":  "On Launch Game",
+        "type":  "symbol",
+        "category":  "Launch Game",
+        "keywords":  [
+            "level-launch-settings",
+            "launch settings",
+            "texture heap",
+            "loading movies",
+            "launch game"
+        ],
+        "title":  "The Level\u0027s Launch Settings"
+    },
+    {
+        "url":  "/docs/ai-markup/",
+        "description":  "OpenCAGE\u0027s AI markup tool: place the game\u0027s search jobs, area sweep jobs, melee cover and corpse traps over a level\u0027s navmesh, laid out the way the game\u0027s own levels lay them out, so its alien has spots to search and sweep and its androids walls and desks to throw the player against.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "ai markup",
+            "SearchJob",
+            "AreaSweepJob",
+            "MeleeContext_HighCover",
+            "MeleeContext",
+            "MeleeContext_CorpseTrap",
+            "is_corpse_trap_on_start",
+            "corpse trap",
+            "low cover",
+            "JOB_SystematicSearch",
+            "JOB_AreaSweep",
+            "NPC_MeleeContext",
+            "search",
+            "sweep",
+            "systematic search",
+            "high cover",
+            "place ai markup",
+            "alien",
+            "android"
+        ],
+        "title":  "AI Markup"
+    },
+    {
+        "url":  "/docs/ai-markup/#intro",
+        "description":  "On AI Markup: the spots the alien searches at and sweeps over, and the walls androids throw the player against",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "introduction",
+            "ai markup"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/ai-markup/#kinds",
+        "description":  "On AI Markup: game composites holding a job, task or melee context with a position, found by the AI by position",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "kinds",
+            "job",
+            "task",
+            "ai markup"
+        ],
+        "title":  "The Kinds of Markup"
+    },
+    {
+        "url":  "/docs/ai-markup/#search",
+        "description":  "On AI Markup: Archetypes\\Jobs\\SearchJob, the spots an NPC searches round where it lost its target",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "search",
+            "SearchJob",
+            "JOB_SystematicSearch",
+            "systematic search",
+            "ai markup"
+        ],
+        "title":  "Search Jobs"
+    },
+    {
+        "url":  "/docs/ai-markup/#sweep",
+        "description":  "On AI Markup: Archetypes\\Jobs\\AreaSweepJob, the spots an NPC sweeps over while it hunts",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "sweep",
+            "AreaSweepJob",
+            "JOB_AreaSweep",
+            "area sweep",
+            "stalk",
+            "ai markup"
+        ],
+        "title":  "Area Sweep Jobs"
+    },
+    {
+        "url":  "/docs/ai-markup/#highcover",
+        "description":  "On AI Markup: MeleeContext_HighCover, where an android throws the player against a wall",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "highcover",
+            "MeleeContext_HighCover",
+            "NPC_MeleeContext",
+            "ANDROID_HIGH_COVER_GRAPPLE",
+            "melee",
+            "android",
+            "ai markup"
+        ],
+        "title":  "Melee High Cover"
+    },
+    {
+        "url":  "/docs/ai-markup/#lowcover",
+        "description":  "On AI Markup: MeleeContext, where an android throws the player onto a desk, bed or counter 1.25 m in front",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "lowcover",
+            "low cover",
+            "MeleeContext",
+            "NPC_MeleeContext",
+            "ANDROID_LOW_COVER_GRAPPLE",
+            "melee",
+            "android",
+            "ai markup"
+        ],
+        "title":  "Melee Low Cover"
+    },
+    {
+        "url":  "/docs/ai-markup/#corpsetrap",
+        "description":  "On AI Markup: MeleeContext_CorpseTrap round an android set to play dead (is_corpse_trap_on_start), which the level needs",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "corpsetrap",
+            "corpse trap",
+            "MeleeContext_CorpseTrap",
+            "is_corpse_trap_on_start",
+            "ANDROID_CORPSE_TRAP_GRAPPLE",
+            "play dead",
+            "android",
+            "ai markup"
+        ],
+        "title":  "Corpse Traps"
+    },
+    {
+        "url":  "/docs/ai-markup/#placing",
+        "description":  "On AI Markup: File - Place AI Markup, Find Spots, Place Ticked Markup",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "placing",
+            "place ai markup",
+            "find spots",
+            "ai markup"
+        ],
+        "title":  "Placing Markup"
+    },
+    {
+        "url":  "/docs/ai-markup/#spots",
+        "description":  "On AI Markup: the rules measured from the game\u0027s own levels - clearance, spacing, high cover 2.5 m back from the face of a high wall, low cover 1.25 m from a waist-high surface, corpse traps 0.9 m round the android",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "spots",
+            "clearance",
+            "spacing",
+            "ai markup"
+        ],
+        "title":  "How Spots Are Chosen"
+    },
+    {
+        "url":  "/docs/ai-markup/#options",
+        "description":  "On AI Markup: spacing, keep clear of the level\u0027s own markup, indoors only, where to put them",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "options",
+            "spacing",
+            "indoors only",
+            "ai markup"
+        ],
+        "title":  "Options"
+    },
+    {
+        "url":  "/docs/ai-markup/#compare",
+        "description":  "On AI Markup: Compare With Level\u0027s Own - the tool against a level that already has markup",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "compare",
+            "retail",
+            "ai markup"
+        ],
+        "title":  "Comparing With the Game\u0027s Levels"
+    },
+    {
+        "url":  "/docs/ai-markup/#testing",
+        "description":  "On AI Markup: watching the alien search and sweep in game",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "testing",
+            "debug menu",
+            "ai markup"
+        ],
+        "title":  "Testing in Game"
+    },
+    {
+        "url":  "/docs/ai-markup/#ai",
+        "description":  "On AI Markup: place_ai_markup and check_ai_markup",
+        "type":  "symbol",
+        "category":  "AI Markup",
+        "keywords":  [
+            "place_ai_markup",
+            "check_ai_markup",
+            "mcp",
+            "ai markup"
+        ],
+        "title":  "For AI Assistants"
+    },
+    {
+        "url":  "/docs/composite-markup/",
+        "description":  "OpenCAGE\u0027s composite markup: editor-only shapes the viewport draws at every instance of a composite to show what it is - where a job stands, how far from a wall a melee context goes. Built in for the game\u0027s job and melee composites, and yours to add to any composite. Never part of the game.",
+        "type":  "page",
+        "category":  "Scripting",
+        "keywords":  [
+            "composite markup",
+            "markup",
+            "OpenCAGE_Markup",
+            "edit markup",
+            "editor only",
+            "MeleeContext",
+            "MeleeContext_HighCover",
+            "BaseSearchJob",
+            "BaseAreaSweepJob",
+            "render filter",
+            "viewport"
+        ],
+        "title":  "Composite Markup"
+    },
+    {
+        "url":  "/docs/composite-markup/#intro",
+        "description":  "On Composite Markup: shapes drawn at every instance of a composite, for the editor only",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "introduction",
+            "composite markup"
+        ],
+        "title":  "Introduction"
+    },
+    {
+        "url":  "/docs/composite-markup/#builtin",
+        "description":  "On Composite Markup: the markup OpenCAGE ships for job, melee, container and fire composites",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "built-in",
+            "BaseSearchJob",
+            "BaseAreaSweepJob",
+            "BaseIdleJob",
+            "BaseFollow",
+            "Container",
+            "Fire_Volume",
+            "composite markup"
+        ],
+        "title":  "Built-In Markup"
+    },
+    {
+        "url":  "/docs/composite-markup/#melee",
+        "description":  "On Composite Markup: the melee contexts - the wall 2.5 m in front of high cover, the low cover 1.25 m in front",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "melee",
+            "MeleeContext",
+            "MeleeContext_HighCover",
+            "high cover",
+            "low cover",
+            "wall distance",
+            "composite markup"
+        ],
+        "title":  "Melee Contexts"
+    },
+    {
+        "url":  "/docs/composite-markup/#showing",
+        "description":  "On Composite Markup: the Markup render filter; markup is never selected or listed",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "render filters",
+            "markup filter",
+            "show",
+            "hide",
+            "composite markup"
+        ],
+        "title":  "Showing and Hiding"
+    },
+    {
+        "url":  "/docs/composite-markup/#own",
+        "description":  "On Composite Markup: Edit Markup in the Composite Browser - add shapes or import a mesh",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "edit markup",
+            "import mesh",
+            "add shape",
+            "composite browser",
+            "composite markup"
+        ],
+        "title":  "Adding Your Own"
+    },
+    {
+        "url":  "/docs/composite-markup/#shapes",
+        "description":  "On Composite Markup: box, cylinder, cone, sphere, arrow, ring, FRONT label and mesh",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "shapes",
+            "arrow",
+            "ring",
+            "front label",
+            "mesh",
+            "composite markup"
+        ],
+        "title":  "Shapes"
+    },
+    {
+        "url":  "/docs/composite-markup/#game",
+        "description":  "On Composite Markup: never written into a composite or seen by the game, and no part of a mod",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "game",
+            "mods",
+            "commands.pak",
+            "composite markup"
+        ],
+        "title":  "What the Game Sees"
+    },
+    {
+        "url":  "/docs/composite-markup/#ai",
+        "description":  "On Composite Markup: list_composite_markup, add_composite_markup and remove_composite_markup",
+        "type":  "symbol",
+        "category":  "Composite Markup",
+        "keywords":  [
+            "list_composite_markup",
+            "add_composite_markup",
+            "remove_composite_markup",
+            "mcp",
+            "composite markup"
+        ],
+        "title":  "For AI Assistants"
     }
 ]

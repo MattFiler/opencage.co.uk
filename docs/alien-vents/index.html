@@ -127,7 +127,7 @@
 	<section class="docs-section" style="padding-top:0;">
 		<p>The alien moves through the ceiling. It climbs up into a vent, travels unseen, and drops out of another vent somewhere else - to hunt, to escape when it is flamed, to leave when the script sends it away. In your own level it can only do that through <b>vents</b>: the game's vent composites, placed under ceilings, and the backstage navmesh a Save and Build bakes from them.</p>
 		<div class="docs-caveat"><p><b>A level with an alien and no vents crashes the game</b> the first time the alien retreats - when it is flamed, sent away by the script, or after an ambush - because it asks for the nearest vent and there is none. <a href="/docs/level-check/">Level Check</a> and Save and Build say so.</p></div>
-		<p><b>File → Alien Vents...</b> finds spots for vents, places the game's own vent composites there, and checks that the alien will be able to use them.</p>
+		<p><b>Utilities → Calculate Alien Vents</b> finds spots for vents, places the game's own vent composites there, and checks that the alien will be able to use them.</p>
     </section>
 </article>
 
@@ -170,7 +170,7 @@
     </header>
 
 	<section class="docs-section" style="padding-top:0;">
-		<p>Save and Build your level once first (the helper looks for spots on its navmesh), then open <b>File → Alien Vents...</b> - or, if Level Check says <i>"The alien has no vents to retreat into"</i>, press its <b>Add vents...</b> button.</p>
+		<p>Save and Build your level once first (the helper looks for spots on its navmesh), then open <b>Utilities → Calculate Alien Vents</b> - or, if Level Check says <i>"The alien has no vents to retreat into"</i>, press its <b>Add vents...</b> button.</p>
 		<p><img src="img/alien-vents-window.png" alt="The Alien Vents window: what the level has (its vents per network, the backstage sheet, the saved navmesh), the options, the spots found with their ceiling height, vent kind and facing, and the buttons Find Spots, Check Vents, Place Ticked Vents and Save and Build." style="max-width:100%;"></p>
 		<ol>
 			<li>The top of the window says what the level has: whether the alien can spawn without vents, its vents and networks, and what the saved navmesh has baked.</li>

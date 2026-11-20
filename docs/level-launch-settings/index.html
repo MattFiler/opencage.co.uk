@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>(function(){try{var t=localStorage.getItem("docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <title>OpenCAGE: Level Launch Settings</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else.">
+    <meta name="author" content="Matt Filer">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MattFiler" />
+	<meta name="twitter:title" content="OpenCAGE: Level Launch Settings" />
+	<meta name="twitter:description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else." />
+    <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
+    <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome JS-->
+    <script src="https://kit.fontawesome.com/e81c1695fe.js" crossorigin="anonymous"></script>
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/plugins/simplelightbox/simple-lightbox.min.css">
+
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/dark.css">
+
+    <style>
+        .docs-section li {
+            margin-top: -10px;
+			word-wrap: break-word;
+        }
+		.docs-section .section-heading {
+			word-wrap: break-word;
+		}
+		.docs-caveat {
+			border-left: 4px solid #c45c26;
+			background: rgba(196, 92, 38, 0.08);
+			padding: 0.85rem 1rem;
+			margin: 0 0 1.25rem 0;
+		}
+		.docs-caveat p {
+			margin: 0;
+		}
+		.docs-caveat + .docs-caveat {
+			margin-top: 0.75rem;
+		}
+    </style>
+
+</head>
+
+<body class="docs-page">
+    <header class="header fixed-top">
+<div class="branding docs-branding">
+            <div class="container-fluid position-relative py-2">
+                <div class="docs-logo-wrapper">
+					<button id="docs-sidebar-toggler" class="docs-sidebar-toggler docs-sidebar-visible me-2 d-xl-none" type="button">
+	                    <span></span>
+	                    <span></span>
+	                    <span></span>
+	                </button>
+	                <div class="site-logo"><a class="navbar-brand" href="/docs/index.html"><img class="logo-icon me-2" src="../assets/images/logo.png" alt="OpenCAGE Logo" height="48px"></a></div>
+                </div><!--//docs-logo-wrapper-->
+	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
+	                <div class="top-search-box d-none d-md-flex">
+		                <form class="search-form">
+				            <input type="text" placeholder="Search docs pages..." name="search" class="form-control search-input">
+				            <button type="submit" class="btn search-btn" value="Search"><i class="fas fa-search"></i></button>
+				        </form>
+	                </div>
+					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
+						<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+			            <li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+		            </ul><!--//social-list-->
+		            <a href="https://store.steampowered.com/app/3367530/OpenCAGE/" class="btn btn-primary d-none d-lg-flex">Download</a>
+	            </div><!--//docs-top-utilities-->
+            </div><!--//container-->
+        </div><!--//branding-->
+    </header><!--//header-->
+
+<div class="docs-wrapper"><div id="docs-sidebar" class="docs-sidebar"><nav id="docs-nav" class="docs-nav navbar"><ul class="section-items list-unstyled nav flex-column pb-3">
+
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#intro"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Introduction</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#window"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>The Window</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#texture-memory">Texture Memory</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#collisions">Character Collisions</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#loading">Loading Screen</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#animation-memory">Animation Memory</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#characters">Characters at Once</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#how"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>How It Works</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
+<li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
+
+</ul></nav></div>
+<div class="docs-content"><div class="container">
+
+<article class="docs-article" style="margin-bottom: -17px; padding-bottom: 0px;">
+	<nav class="breadcrumb_parent">
+	  <ol class="breadcrumb" style="margin-top: -7px; padding-bottom: 4px;">
+		<li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Level Launch Settings</li>
+	  </ol>
+	</nav>
+</article>
+
+<article class="docs-article" id="intro">
+    <header class="docs-header">
+<h1 class="docs-heading">Introduction</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Some of what a level needs from the game isn't in the level at all: how much memory the game keeps for textures, whether characters bump into each other, and which movies play while the level loads are all set for the whole game. Change them by hand and every other level - the main campaign and other people's mods included - changes with them.</p>
+		<p><b>Level Launch Settings</b> let a level state them for itself. They are kept with the level, so a mod made from it carries them, and they are used only when the game is launched into that level from OpenCAGE (<a href="/docs/launch-game/">Launch Game</a>, or <a href="/docs/installing-mods/#launch-mod">Launch Mod</a> for a mod's players). Once the game closes, the game's own settings come back, so every other level, and the game started any other way, run exactly as they ship.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="window">
+    <header class="docs-header">
+<h1 class="docs-heading">The Window</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>Open <b>View → Level Config → Level Launch Settings</b> for the level you have open. Change what the level needs, and click <b>Save</b>. The settings are used from the next launch into the level; a game launched before keeps what it started with.</p>
+		<p><img src="img/level-launch-settings.png" alt="The Level Launch Settings window for LLS_TEST: texture memory ticked at 896 MB, NPCs set not to collide with each other, the player still colliding with NPCs, the NOSTROMO loading playlist picked, animation memory unticked, and a note on the 18 characters the game holds at once, with Save and Close at the bottom." width="100%"></p>
+		<p class="text-muted small"><i>A level asking for a bigger texture heap, NPCs that walk through each other and the Nostromo's loading movies.</i></p>
+		<p>The line at the bottom says what the game is set up with right now: a level's settings stay in while the game launched into it runs, and come out again once it closes.</p>
+    </section>
+
+	<section class="docs-section" id="texture-memory">
+		<h2 class="section-heading">Texture Memory</h2>
+		<p>The game streams full-size textures into a fixed amount of memory, its <b>streaming texture heap</b>. Textures that don't fit are drawn from their small 128 pixel copies, which look blurry and blocky. The heap is set in the game's <code>DATA\ENGINE_SETTINGS.XML</code> (300 MB as the game ships) and used by every level, so raising it there for one big level raises it for all of them.</p>
+		<p>Tick <b>Texture memory</b> and give the size the level needs. A launch into the level gives the game a heap of at least that size - the larger of the level's value and the player's own - and every other level keeps the player's. <a href="/docs/level-check/">Level Check</a>'s <b>Texture memory</b> check estimates what a level needs, and offers to set it.</p>
+		<p>The game is 32-bit, and reserves the heap from its own memory as it starts: keep it as small as the level allows (up to 1024 MB can be set; past 896 MB, test the level in game). For the same reason the heap is fixed once the game is running: a level the game moves on to with a SwitchLevel keeps the heap the game was launched with.</p>
+		<p>The streaming system also has a fixed number of texture slots (1024): a level that streams more textures than that at once draws the rest blocky whatever the heap. Level Check's <b>Texture slots</b> check counts them, and <a href="/docs/texture-editor/#streaming">keeping small textures loaded</a> frees slots.</p>
+    </section>
+
+	<section class="docs-section" id="collisions">
+		<h2 class="section-heading">Character Collisions</h2>
+		<p>Characters normally block each other: two NPCs can't stand in the same place, and the player can't walk through an NPC. In a cramped level with many characters - several aliens in narrow corridors, say - that can leave them stuck on each other.</p>
+		<ul>
+			<li>Untick <b>NPCs collide with each other</b> and NPCs (humans, androids, aliens) walk through each other.</li>
+			<li>Untick <b>The player collides with NPCs</b> and the player and NPCs walk through each other.</li>
+		</ul>
+		<p>Only the bodies characters move with stop colliding. Shots, melee, the flamethrower, grabs and the alien's attacks still hit, as they use the characters' own hit shapes; the world, doors, triggers, lockers and ragdolls are unchanged, and NPCs still steer around each other as they walk.</p>
+    </section>
+
+	<section class="docs-section" id="loading">
+		<h2 class="section-heading">Loading Screen</h2>
+		<p>As a level loads, the game plays a <b>playlist</b> of loading movies chosen from a list built into the game: each campaign level has its own, and any other level gets Torrens'. Scripts can pick another one for the next load with a <b>SetNextLoadingMovie</b> entity, before a SwitchLevel.</p>
+		<p>Tick <b>Loading screen</b> and pick a playlist for the level: any movie or image playlist in the game's <code>DATA\GBL_ITEM.BML</code>. The window lists them, and the line under it says which one the level plays as the game ships. It plays as the level loads:</p>
+		<ul>
+			<li>from a launch into the level (Launch Game, Launch Mod),</li>
+			<li>from the main menu's level select,</li>
+			<li>from a checkpoint in another level.</li>
+		</ul>
+		<p>A SwitchLevel into the level plays what the script last chose with SetNextLoadingMovie, as the game does, and a restart after death plays the loading screen's usual footage, as in the game. While the level's settings are in, any other level the game doesn't name gets the same playlist.</p>
+		<p>A playlist name the game's list doesn't have is at most 25 characters. Whatever a playlist's own settings say, the game stops it once the level has loaded (after at least five seconds of the movie playing).</p>
+		<h3 id="own-movies">The Level's Own Movies</h3>
+		<p>A level can also carry its own loading movies. Tick <b>Loading screen: play the level's own movies</b>, click <b>Add</b> and pick a <code>.usm</code> file (the CRI Sofdec video the game plays; Scaleform's video encoder and CRI's Sofdec encoder make them). The movie is copied into the level's folder, as <code>DATA\ENV\PRODUCTION\MY_LEVEL\MOVIES\MY_MOVIE.USM</code>, and plays in the order of the list. Up to eight can be listed.</p>
+		<p>By default the movies loop until the level has loaded, as the game's own loading footage does. Tick <b>Play them to the end</b> for an intro: the level waits until the last movie has finished, and once the level has loaded the player can hold a button to skip.</p>
+		<p>The game's own loading screen always stops its movies once the level has loaded, whatever a playlist's settings say, so to play them to the end the launch also changes the loading screen slightly, for that launch only: a playlist that doesn't loop holds the screen until its last movie ends, and the tip box no longer shows over loading movies. It comes out with the rest once the game closes. With Launch Game's <b>Quicker Loadscreen</b> on, no loading movies show at all: its loading screen has none (a level's own loading screen, from <a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a>, goes over it).</p>
+		<p>Launching into the level copies the movies in with the game's own, adds a playlist of them to <code>DATA\GBL_ITEM.BML</code> and plays it as the level loads. Once the game closes, the copies and the playlist are taken out again, and <code>GBL_ITEM.BML</code> goes back to exactly what it was. Because the movies live in the level's folder, a mod made from the level carries them, and the Mod Manager never counts the launch's copies or playlist as a change of yours.</p>
+		<p><b>Remove</b> takes a movie off the list but leaves its file in the level's <code>MOVIES</code> folder; the window warns about any file there that isn't listed, as a mod made from the level carries it anyway. Delete the file to leave it out.</p>
+		<p>To have movies play for many levels, or for levels loaded without OpenCAGE, give them a playlist of the game's own instead: put them in <code>DATA\UI\MOVIES</code> and list them with <a href="/docs/configs/loadscreen-movies/">Loadscreen Movies</a>, or in a <code>GBL_ITEM.BML</code> your mod carries.</p>
+    </section>
+
+	<section class="docs-section" id="animation-memory">
+		<h2 class="section-heading">Animation Memory</h2>
+		<p>A character only spawns once its animation set's clips fit in the game's animation memory beside every other set in use; one that doesn't fit never spawns, without an error. Levels with custom animation sets or new animation contexts may need more. Tick <b>Animation memory</b> and launches into the level double it, as <a href="/docs/launch-game/">Launch Game</a>'s <b>Allow larger animation memory</b> does for every level; every other level keeps the player's own choice.</p>
+    </section>
+
+	<section class="docs-section" id="characters">
+		<h2 class="section-heading">Characters at Once</h2>
+		<p>The game holds <b>18 characters at once</b>: the player, every NPC and alien, and every corpse that hasn't been despawned yet. That number can't be raised - the game sizes its character, AI and animation tables to it.</p>
+		<p>Past it, the game crashes: a spawn checks for a free slot without keeping it, so characters spawning at the same time can all take the last one. OpenCAGE's launches stop that, for every level:</p>
+		<ul>
+			<li>a spawn counts the characters still loading as taken, and when no slot is free it <b>waits</b>, as the game does when its slots are full: it despawns the corpse furthest out of view to make room, and spawns once a slot frees;</li>
+			<li>characters that start spawning in the same moment - many with <b>spawn_on_reset</b> as the level loads, say - can still find no slot left once they have loaded: those few are <b>left out</b> instead of crashing the game, and don't appear.</li>
+		</ul>
+		<p>So a level can't crash on too many characters any more, but it shouldn't rely on that: keep what spawns at once within 18, and spawn the rest as others are despawned.</p>
+		<p><a href="/docs/level-check/">Level Check</a>'s <b>Character cap</b> check warns when a level can have more than 18 characters at once.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="how">
+    <header class="docs-header">
+<h1 class="docs-heading">How It Works</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<p>A level's settings are kept in its own folder, as <code>LAUNCH_SETTINGS.JSON</code>: <code>DATA\ENV\PRODUCTION\MY_LEVEL\LAUNCH_SETTINGS.JSON</code>, or <code>DATA\ENV\MY_LEVEL\LAUNCH_SETTINGS.JSON</code> for a level made with <a href="/docs/create-level/">Create Level</a>. A level using the game's own settings has no file. Because the file lives with the level, a mod made from the level carries it, and its players get it when they install the mod.</p>
+		<p>Launching into the level sets the game's executable up as the settings say, the same way Launch Game's own options do. Once the game has closed (or anything else is launched, or OpenCAGE starts again after closing first), the game's own come back. The Steam, GOG and Epic versions of the game are all supported.</p>
+    </section>
+</article>
+
+<article class="docs-article" id="ai">
+    <header class="docs-header">
+<h1 class="docs-heading">For AI Assistants</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><code>get_level_launch_settings</code> (toolset <b>game</b>) - a level's settings (<code>texture_heap_mb</code>, <code>npc_collisions</code>, <code>player_npc_collisions</code>, <code>loading_playlist</code>, <code>loading_movies</code> and <code>loading_movies_to_end</code>, <code>larger_animation_memory</code>, and <code>game_playlist</code>, the playlist it plays as the game ships), the files in the level's <code>MOVIES</code> folder (<code>movie_files</code>), what the game is set up with now (<code>in_use</code>, with <code>loading_screen_changed</code> while movies play to the end), and how the character limit is handled; <code>list_playlists</code> lists the playlists the game has.</li>
+			<li><code>set_level_launch_settings</code> - change any of them (only the arguments given change; <code>texture_heap_mb</code> 0 and <code>loading_playlist</code> <code>""</code> go back to the game's own; <code>loading_movies</code> takes absolute paths to <code>.usm</code> files, copied into the level's <code>MOVIES</code> folder, or names of files already there, and <code>[]</code> for none); <code>dry_run</code> checks without writing.</li>
+			<li><code>launch_game</code> and <code>launch_mod</code> use them, and list what went in as <code>launch_settings</code>.</li>
+		</ul>
+	</section>
+</article>
+
+<article class="docs-article" id="related">
+    <header class="docs-header">
+<h1 class="docs-heading">Related Docs</h1>
+    </header>
+
+	<section class="docs-section" style="padding-top:0;">
+		<ul>
+			<li><a href="/docs/launch-game/">Launch Game</a> - launching into a level</li>
+			<li><a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a> - a level's own UI movies, used the same way</li>
+			<li><a href="/docs/installing-mods/#launch-mod">Launch Mod</a> - how a mod's players launch it</li>
+			<li><a href="/docs/level-check/">Level Check</a> - texture memory and character cap checks</li>
+			<li><a href="/docs/configs/loadscreen-movies/">Loadscreen Movies</a> - the game's loading playlists</li>
+		</ul>
+    </section>
+</article>
+
+			    <footer class="footer">
+				    <div class="container text-center py-5">
+                        <small class="copyright">OpenCAGE is a hobby project developed by <a class="theme-link" href="http://mattfiler.co.uk" target="_blank">Matt Filer</a> - it is not affiliated with Creative Assembly, SEGA, or Feral Interactive.</small><br>
+                        <small class="copyright">Alien: Isolation must be purchased and installed to use OpenCAGE.</small><br>
+                        <small class="copyright">Please see <a class="theme-link" href="https://github.com/MattFiler/OpenCAGE/blob/master/THIRD-PARTY-NOTICES.md" target="_blank">THIRD-PARTY-NOTICES.md</a> for any embedded library/code licenses.</small><br><br>
+                        <small class="copyright">Docs template designed with <span class="sr-only">love</span><i class="fas fa-heart" style="color: #fb866a;"></i> by <a class="theme-link" href="http://themes.3rdwavemedia.com/" target="_blank">Xiaoying Riley</a> for developers.</small>
+				        <ul class="social-list list-unstyled pt-4 mb-0">
+							<li class="list-inline-item"><a href="https://github.com/mattfiler/opencage"><i class="fab fa-github fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://twitter.com/mattfiler"><i class="fab fa-x-twitter fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://bsky.app/profile/mattfiler.co.uk"><i class="fab fa-bluesky fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://discord.gg/JJ4ECu9hpY"><i class="fab fa-discord fa-fw"></i></a></li>
+							<li class="list-inline-item"><a href="https://store.steampowered.com/app/3367530/OpenCAGE/"><i class="fab fa-steam fa-fw"></i></a></li>
+				        </ul><!--//social-list-->
+				    </div>
+			    </footer>
+		    </div>
+	    </div>
+    </div><!--//docs-wrapper-->
+
+
+    <!-- Javascript -->
+    <script src="../assets/plugins/popper.min.js"></script>
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-39768980-14"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-39768980-14');
+	</script>
+
+
+    <!-- Page Specific JS -->
+    <script src="../assets/plugins/smoothscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+    <script src="../assets/js/highlight-custom.js"></script>
+    <script src="../assets/plugins/simplelightbox/simple-lightbox.min.js"></script>
+    <script src="../assets/plugins/gumshoe/gumshoe.polyfills.min.js"></script>
+    <script src="../assets/js/docs.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/search.js"></script>
+
+</body>
+</html>
