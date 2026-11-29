@@ -9,14 +9,14 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else.">
+    <meta name="description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else - and its saves: their name on the load screen, kept apart from the campaign&#39;s.">
     <meta name="author" content="Matt Filer">
     <link rel="shortcut icon" href="/favicon.ico">
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@MattFiler" />
 	<meta name="twitter:title" content="OpenCAGE: Level Launch Settings" />
-	<meta name="twitter:description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else." />
+	<meta name="twitter:description" content="OpenCAGE&#39;s Level Launch Settings: what a level needs from the game while it is played - texture memory, whether characters collide with each other, its loading movies and animation memory - kept with the level, used when it is launched from OpenCAGE, and the game&#39;s own everywhere else - and its saves: their name on the load screen, kept apart from the campaign&#39;s." />
     <meta name="twitter:image" content="https://opencage.co.uk/docs/preview.png" />
     <meta property="og:image" content="https://opencage.co.uk/docs/preview.png" />
 
@@ -100,7 +100,8 @@
 <li class="nav-item"><a class="nav-link scrollto" href="#collisions">Character Collisions</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#loading">Loading Screen</a></li>
 <li class="nav-item"><a class="nav-link scrollto" href="#animation-memory">Animation Memory</a></li>
-<li class="nav-item"><a class="nav-link scrollto" href="#characters">Characters at Once</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#save-name">Save Name</a></li>
+<li class="nav-item"><a class="nav-link scrollto" href="#own-saves">Saves Apart</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#how"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>How It Works</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#ai"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>For AI Assistants</a></li>
 <li class="nav-item section-title"><a class="nav-link scrollto" href="#related"><span class="theme-icon-holder me-2"><i class="fas fa-scroll"></i></span>Related Docs</a></li>
@@ -125,6 +126,7 @@
 	<section class="docs-section" style="padding-top:0;">
 		<p>Some of what a level needs from the game isn't in the level at all: how much memory the game keeps for textures, whether characters bump into each other, and which movies play while the level loads are all set for the whole game. Change them by hand and every other level - the main campaign and other people's mods included - changes with them.</p>
 		<p><b>Level Launch Settings</b> let a level state them for itself. They are kept with the level, so a mod made from it carries them, and they are used only when the game is launched into that level from OpenCAGE (<a href="/docs/launch-game/">Launch Game</a>, or <a href="/docs/installing-mods/#launch-mod">Launch Mod</a> for a mod's players). Once the game closes, the game's own settings come back, so every other level, and the game started any other way, run exactly as they ship.</p>
+		<p>The window also gives the level's saves their name on the game's load screen (kept in the level itself, so it shows however the game is started), and keeps a custom level's saves apart from the campaign's, so playing it never costs a player their campaign progress.</p>
     </section>
 </article>
 
@@ -135,8 +137,8 @@
 
 	<section class="docs-section" style="padding-top:0;">
 		<p>Open <b>View → Level Config → Level Launch Settings</b> for the level you have open. Change what the level needs, and click <b>Save</b>. The settings are used from the next launch into the level; a game launched before keeps what it started with.</p>
-		<p><img src="img/level-launch-settings.png" alt="The Level Launch Settings window for LLS_TEST: texture memory ticked at 896 MB, NPCs set not to collide with each other, the player still colliding with NPCs, the NOSTROMO loading playlist picked, animation memory unticked, and a note on the 18 characters the game holds at once, with Save and Close at the bottom." width="100%"></p>
-		<p class="text-muted small"><i>A level asking for a bigger texture heap, NPCs that walk through each other and the Nostromo's loading movies.</i></p>
+		<p><img src="img/level-launch-settings.png" alt="The Level Launch Settings window for HH_SS_1Z, a copy of Hadley's Hope: texture memory, character collisions, the loading screen and animation memory left as the game has them; under Saves the save name Save %u - Hadley's Hope, shown as Save 1 - Hadley's Hope on the load screen, and Keep this level's saves apart from the campaign ticked, with the level's own save files CNTI00, CNTI01, MNTI and PROG_NTI_OC listed; Save and Close at the bottom." width="100%"></p>
+		<p class="text-muted small"><i>A custom level that keeps the game's own settings, names its saves and keeps them apart from the campaign's.</i></p>
 		<p>The line at the bottom says what the game is set up with right now: a level's settings stay in while the game launched into it runs, and come out again once it closes.</p>
     </section>
 
@@ -183,16 +185,26 @@
 		<p>A character only spawns once its animation set's clips fit in the game's animation memory beside every other set in use; one that doesn't fit never spawns, without an error. Levels with custom animation sets or new animation contexts may need more. Tick <b>Animation memory</b> and launches into the level double it, as <a href="/docs/launch-game/">Launch Game</a>'s <b>Allow larger animation memory</b> does for every level; every other level keeps the player's own choice.</p>
     </section>
 
-	<section class="docs-section" id="characters">
-		<h2 class="section-heading">Characters at Once</h2>
-		<p>The game holds <b>18 characters at once</b>: the player, every NPC and alien, and every corpse that hasn't been despawned yet. That number can't be raised - the game sizes its character, AI and animation tables to it.</p>
-		<p>Past it, the game crashes: a spawn checks for a free slot without keeping it, so characters spawning at the same time can all take the last one. OpenCAGE's launches stop that, for every level:</p>
+	<section class="docs-section" id="save-name">
+		<h2 class="section-heading">Save Name</h2>
+		<p>Every save on the game's load screen is named after the level it was made in, such as <i>Save 1 M5 - SciMed Tower</i>. A level names its saves itself, with a <a href="/docs/cathode-entities/#LevelInfo">LevelInfo</a> entity in its script: its <b>save_level_name_id</b> is the id of a string in the level's text, and that string - with the save's number and the mission number put in - is the name. A level without one names its saves <b>Unknown Level</b>, or, when the player came to it from another level in the same game, after that level.</p>
+		<p>Type the name in <b>Save name</b> and click <b>Save</b>. The first <code>%u</code> in it is the save's number and a second one the mission number, as in the game's own <i>Save %u M%u - SciMed Tower</i>: <i>Save %u - Hadley's Hope</i> shows as <i>Save 1 - Hadley's Hope</i>. The line under the box shows how it will read. A name can be up to 80 characters.</p>
+		<p>Unlike the settings above, the name is part of the level itself, so it shows however the game is started, in every version of the game. OpenCAGE writes the text into a text database of the level's own, <code>OC_SAVE_NAME</code> (in the level's <code>TEXT</code> folder, the same text in every language - the <a href="/docs/localisation-editor/">Localisation Editor</a> can translate it), and has the level's LevelInfo entities name it, adding one to the level's root composite if it has none. That script change is one undo step: save the level to keep it. Clear the box and click <b>Save</b> to take the name away again.</p>
+		<p>A save keeps the name it was made with. The load screen shows a save's name from its level's text when that level is the one loaded, and otherwise the name stored in the save itself - so a save keeps its name in the main menu, after the level's name is changed or taken away, in another mod's game, and without OpenCAGE. Saves made before the level had a name still show <i>Unknown Level</i>. The game's own levels name their saves already, and keep their names.</p>
+    </section>
+
+	<section class="docs-section" id="own-saves">
+		<h2 class="section-heading">Saves Apart From the Campaign</h2>
+		<p>The game keeps a player's saves in a handful of files: two checkpoint files it uses in turn (the <b>Load Current Save</b> and <b>Load Previous Save</b> of the Load Game screen), one mission save per mission, and a progression file that says which checkpoint is current and holds the game's options. A save made in any level - a save station or a checkpoint - takes the place of the older checkpoint and becomes the one <b>Continue</b> loads. So without help, two saves in a custom level leave a campaign player with none of their campaign checkpoints (their mission saves stay).</p>
+		<p><b>Keep this level's saves apart from the campaign</b> stops that. It is on for every level the game doesn't ship (a level made with <a href="/docs/create-level/">Create Level</a>, or a mod's), and off for the game's own levels. A launch into the level from OpenCAGE gives it save files of its own for that launch - its checkpoints, mission saves and progression under names made from a three character tag of the level's (the window lists them) - so:</p>
 		<ul>
-			<li>a spawn counts the characters still loading as taken, and when no slot is free it <b>waits</b>, as the game does when its slots are full: it despawns the corpse furthest out of view to make room, and spawns once a slot frees;</li>
-			<li>characters that start spawning in the same moment - many with <b>spawn_on_reset</b> as the level loads, say - can still find no slot left once they have loaded: those few are <b>left out</b> instead of crashing the game, and don't appear.</li>
+			<li>the campaign's save files are never written while the level is played, whatever happens: a crash or a quit can't reach them;</li>
+			<li><b>Continue</b> and <b>Load Game</b> show the level's own saves while it is played, and the level's saves load from them;</li>
+			<li>once the game closes the names go back, and the game started any other way sees the campaign's saves as they were.</li>
 		</ul>
-		<p>So a level can't crash on too many characters any more, but it shouldn't rely on that: keep what spawns at once within 18, and spawn the rest as others are despawned.</p>
-		<p><a href="/docs/level-check/">Level Check</a>'s <b>Character cap</b> check warns when a level can have more than 18 characters at once.</p>
+		<p>The level's own files sit beside the campaign's in the game's save folder, so Steam Cloud keeps them too. Two things work differently in a level's own saves: the options the game keeps with saves (gamma, subtitles, invert, mouse speed) start at their defaults the first time, then stay with the level; and the achievement stats the game counts in its progression are the level's own. Graphics settings and controls are shared.</p>
+		<p>Only launches from OpenCAGE (<a href="/docs/launch-game/">Launch Game</a>, <a href="/docs/installing-mods/#launch-mod">Launch Mod</a>) keep saves apart. If OpenCAGE closes before the game does and can't put the names back, it puts them back as it starts again; until then, the <b>Launch Game</b> window warns that the game would show that level's saves.</p>
+		<p>The game's DLC challenge maps (Salvage Mode, Survivor Mode) keep apart differently: the game never writes their saves to disk at all, so a save there lasts only until the game quits.</p>
     </section>
 </article>
 
@@ -202,7 +214,7 @@
     </header>
 
 	<section class="docs-section" style="padding-top:0;">
-		<p>A level's settings are kept in its own folder, as <code>LAUNCH_SETTINGS.JSON</code>: <code>DATA\ENV\PRODUCTION\MY_LEVEL\LAUNCH_SETTINGS.JSON</code>, or <code>DATA\ENV\MY_LEVEL\LAUNCH_SETTINGS.JSON</code> for a level made with <a href="/docs/create-level/">Create Level</a>. A level using the game's own settings has no file. Because the file lives with the level, a mod made from the level carries it, and its players get it when they install the mod.</p>
+		<p>A level's settings are kept in its own folder, as <code>LAUNCH_SETTINGS.JSON</code>: <code>DATA\ENV\PRODUCTION\MY_LEVEL\LAUNCH_SETTINGS.JSON</code>, or <code>DATA\ENV\MY_LEVEL\LAUNCH_SETTINGS.JSON</code> for a level made with <a href="/docs/create-level/">Create Level</a>. A level using the game's own settings has no file. Because the file lives with the level, a mod made from the level carries it, and its players get it when they install the mod. The <a href="#save-name">save name</a> isn't in this file: it is in the level's script and text, which a mod carries too.</p>
 		<p>Launching into the level sets the game's executable up as the settings say, the same way Launch Game's own options do. Once the game has closed (or anything else is launched, or OpenCAGE starts again after closing first), the game's own come back. The Steam, GOG and Epic versions of the game are all supported.</p>
     </section>
 </article>
@@ -214,8 +226,8 @@
 
 	<section class="docs-section" style="padding-top:0;">
 		<ul>
-			<li><code>get_level_launch_settings</code> (toolset <b>game</b>) - a level's settings (<code>texture_heap_mb</code>, <code>npc_collisions</code>, <code>player_npc_collisions</code>, <code>loading_playlist</code>, <code>loading_movies</code> and <code>loading_movies_to_end</code>, <code>larger_animation_memory</code>, and <code>game_playlist</code>, the playlist it plays as the game ships), the files in the level's <code>MOVIES</code> folder (<code>movie_files</code>), what the game is set up with now (<code>in_use</code>, with <code>loading_screen_changed</code> while movies play to the end), and how the character limit is handled; <code>list_playlists</code> lists the playlists the game has.</li>
-			<li><code>set_level_launch_settings</code> - change any of them (only the arguments given change; <code>texture_heap_mb</code> 0 and <code>loading_playlist</code> <code>""</code> go back to the game's own; <code>loading_movies</code> takes absolute paths to <code>.usm</code> files, copied into the level's <code>MOVIES</code> folder, or names of files already there, and <code>[]</code> for none); <code>dry_run</code> checks without writing.</li>
+			<li><code>get_level_launch_settings</code> (toolset <b>game</b>) - a level's settings (<code>texture_heap_mb</code>, <code>npc_collisions</code>, <code>player_npc_collisions</code>, <code>loading_playlist</code>, <code>loading_movies</code> and <code>loading_movies_to_end</code>, <code>larger_animation_memory</code>, and <code>game_playlist</code>, the playlist it plays as the game ships), the files in the level's <code>MOVIES</code> folder (<code>movie_files</code>), what the game is set up with now (<code>in_use</code>, with <code>loading_screen_changed</code> while movies play to the end), the level's <code>save_name</code> (its <code>text</code>, how it is <code>shown_as</code>, the string <code>id</code> and the LevelInfo <code>entities</code> naming it), and <code>own_saves</code> (whether its saves are kept apart from the campaign's, the <code>tag</code>, the <code>files</code> it saves to and those <code>found</code> in the save folders); <code>list_playlists</code> lists the playlists the game has.</li>
+			<li><code>set_level_launch_settings</code> - change any of them (only the arguments given change; <code>texture_heap_mb</code> 0 and <code>loading_playlist</code> <code>""</code> go back to the game's own; <code>loading_movies</code> takes absolute paths to <code>.usm</code> files, copied into the level's <code>MOVIES</code> folder, or names of files already there, and <code>[]</code> for none; <code>save_name</code> needs the level open, and <code>""</code> takes it away; <code>own_saves</code> true or false, or null for the default); <code>dry_run</code> checks without writing.</li>
 			<li><code>launch_game</code> and <code>launch_mod</code> use them, and list what went in as <code>launch_settings</code>.</li>
 		</ul>
 	</section>
@@ -232,6 +244,7 @@
 			<li><a href="/docs/ui-editor/#level-ui-overrides">Level UI Overrides</a> - a level's own UI movies, used the same way</li>
 			<li><a href="/docs/installing-mods/#launch-mod">Launch Mod</a> - how a mod's players launch it</li>
 			<li><a href="/docs/level-check/">Level Check</a> - texture memory and character cap checks</li>
+			<li><a href="/docs/localisation-editor/">Localisation Editor</a> - a level's text, the save name's included</li>
 			<li><a href="/docs/configs/loadscreen-movies/">Loadscreen Movies</a> - the game's loading playlists</li>
 		</ul>
     </section>

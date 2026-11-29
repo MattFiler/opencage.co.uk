@@ -30634,7 +30634,7 @@
     },
     {
         "url":  "/docs/level-launch-settings/",
-        "description":  "What a level needs from the game while it is played - texture memory, character collisions, loading movies, animation memory - used when it is launched from OpenCAGE.",
+        "description":  "What a level needs from the game while it is played - texture memory, character collisions, loading movies, animation memory - used when it is launched from OpenCAGE, and the name its saves show.",
         "type":  "page",
         "category":  "Getting Started",
         "keywords":  [
@@ -30645,7 +30645,7 @@
             "collisions",
             "loading screen",
             "loading movie",
-            "character limit",
+            "save name",
             "get_level_launch_settings",
             "set_level_launch_settings"
         ],
@@ -30715,20 +30715,37 @@
         "title":  "Animation Memory"
     },
     {
-        "url":  "/docs/level-launch-settings/#characters",
+        "url":  "/docs/level-launch-settings/#save-name",
         "description":  "On Level Launch Settings",
         "type":  "symbol",
         "category":  "Level Launch Settings",
         "keywords":  [
-            "characters",
-            "character cap",
-            "18 characters",
-            "character limit",
-            "spawn crash",
-            "nineteenth character",
+            "save-name",
+            "save name",
+            "unknown level",
+            "load screen",
+            "save_level_name_id",
+            "levelinfo",
             "level launch settings"
         ],
-        "title":  "Characters at Once"
+        "title":  "Save Name"
+    },
+    {
+        "url":  "/docs/level-launch-settings/#own-saves",
+        "description":  "On Level Launch Settings",
+        "type":  "symbol",
+        "category":  "Level Launch Settings",
+        "keywords":  [
+            "own-saves",
+            "saves apart",
+            "campaign saves",
+            "overwrite saves",
+            "save slots",
+            "continue",
+            "load game",
+            "level launch settings"
+        ],
+        "title":  "Saves Apart From the Campaign"
     },
     {
         "url":  "/docs/launch-game/#level-launch-settings",
