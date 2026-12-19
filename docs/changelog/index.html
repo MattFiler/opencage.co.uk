@@ -192,10 +192,14 @@
 			<li>Long character instance paths are easier to read in the Character Editor. The dropdown expands to fit them and scrolls horizontally for paths wider than the screen</li>
 			<li>OpenCAGE now explains when it can't write to the game folder, when Windows blocks a required file, or when Wine is using Mono instead of .NET Framework 4.8</li>
 			<li>Added <a href="/docs/composite-markup/">composite markup</a>. The Viewport draws coloured shapes for search jobs, area sweeps, melee positions and other composites that are hard to see. Right-click a composite in the Composite Browser and choose <b>Edit Markup</b> to add your own. These shapes are editor-only</li>
-			<li>Click a child's markup to select its composite instance. Markup in the open composite and markup in Deep Select or Advanced Deep Select let clicks pass through to the geometry behind them</li>
+			<li>Click markup to select the child composite, or <b>Ctrl+middle-click</b> it to step into the child. Selecting a parent also highlights markup in all its descendants</li>
+			<li>With <b>Deep Select</b>, keep clicking markup to work down the hierarchy to the marked instance. The next click passes through to the geometry behind it. <b>Advanced Deep Select</b> always ignores markup, as does clicking the open composite's own markup</li>
+			<li>Fixed markup sometimes becoming unselectable after moving between composite instances</li>
+			<li>The <a href="/docs/level-viewer/#measure">Measure</a> tool now works on greyed-out geometry outside the open composite, including when snapping to vertices. Hidden geometry is still ignored</li>
 			<li>Right-click a single entity in the <a href="/docs/level-viewer/#context-menu">Viewport</a> and choose <b>Find References</b> to see where it is used</li>
 			<li>Focusing a small model brings the camera closer. For a mesh with a clear front face, the camera now looks at that side, including on flat, one-sided models</li>
 			<li>Use the cog in <a href="/docs/level-viewer/#scene-filters">Render Filters</a> to reorder filters and add dividers. Fixed a crash when closing the order window</li>
+			<li>Removed the white backgrounds behind Render Filters icons in dark mode</li>
 			<li>Character previews in the 3D viewport now show which way the character faces: a visor on the head and an arrow at the feet</li>
 			<li>Added <a href="/docs/level-viewer/#brushes">brushes</a> for greyboxing: boxes and planes made and resized right in the Viewport, with collision. Create Level can make a <a href="/docs/create-level/#test-room">playable test room</a>, and <b>Create Collision to Match</b> gives any ModelReference collision made from what it draws</li>
 			<li>Fixed some models, including comms units, appearing invisible in the Viewport</li>
