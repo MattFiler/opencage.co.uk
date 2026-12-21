@@ -254,6 +254,13 @@
 			<li>Fixed large SimpleWater planes disappearing at a distance after a Save &amp; Build: a <code>disable_size_culling</code> parameter added to a SimpleWater now keeps it drawn at any distance, as it does for a ModelReference</li>
 			<li>Fixed a SimpleWater made with Add Entity crashing the game as the level loads: a new <a href="/docs/cathode-entities/#SimpleWater">SimpleWater</a> is now given the water model it needs</li>
 			<li>New <a href="/docs/model-editor/#import-scene">Import Scene</a> (<b>File</b> menu): bring a whole glTF, FBX, COLLADA or OBJ scene into a level in one step - repeated meshes shared as one model, with materials, matching collision, physics props, lights and groups - with a dry run first</li>
+			<li><b>File &gt; Export Scene</b> exports the open level as FBX, glTF, GLB, COLLADA or OBJ. The scene includes unsaved changes, places models with their instance materials and skips deleted instances
+			    <ul>
+			        <li>Each export gets its own level folder with the scene files together and textures in a <code>Textures</code> subfolder</li>
+			        <li>You can export collision and occlusion meshes as separate files and lights as a companion glTF file. Volumetric light meshes and decal projection cubes are left out of the main scene unless you tick their boxes</li>
+			        <li>Materials keep their texture tiling. glTF and GLB also distinguish transparent surfaces such as dusty glass from cutouts such as grilles</li>
+			    </ul>
+			</li>
 			<li>New <a href="/docs/sky-and-outdoor-lighting/">Sky and Outdoor Lighting</a> (Galaxy Editor): give a level a sky dome from any panorama picture, and light an outdoor area with a sun, sky fill and bounce that stay out of rooms</li>
 			<li>New <a href="/docs/z-fighting/">Find Z-Fighting</a>: find surfaces drawn over each other at the same depth that flicker in game - between placed models, or inside one model from the Model Editor - see each one, and push the top one out or sink the one under it</li>
 			<li>New <a href="/docs/replace-weapon-model/">Replace Weapon Model</a>: put your own model on a weapon or held item - in the player's hands, NPCs' hands and as the pickup - keeping its animation</li>
